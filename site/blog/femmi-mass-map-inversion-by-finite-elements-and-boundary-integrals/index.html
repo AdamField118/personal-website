@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEMMI: Mass Map Inversion by Finite Elements and Boundary Integrals — Adam Field</title>
+<meta name="description" content="A deep dive into FEMMI, my finite-element approach to weak-lensing mass reconstruction: why the boundary condition is the whole problem, why shear demands cubic P3 elements, how FEM-BEM coupling fixes the far field exactly, and how Morozov&#x27;s principle removes the last free parameter.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field — Blog">
+</head>
+<body>
+<header>
+<a class="name" href="/">Adam Field</a>
+<nav><a href="/blog/">Blog</a> <a href="/sims/">Simulations</a> <a href="/cv.pdf">CV</a></nav>
+</header>
+<main>
+<article>
+<h1>FEMMI: Mass Map Inversion by Finite Elements and Boundary Integrals</h1>
+<p class="byline"><time datetime="2026-07-06">July 6, 2026</time></p>
+
+<p>In my <a href="/blog/weak-lensing-investigating-dark-matter-in-galaxy-clusters/">companion post on the weak-lensing pipeline</a>, the final step was <strong>mass inversion</strong>: turning a catalog of measured galaxy shears $(gamma_1 , gamma_2)$ back into the projected mass map $kappa(bold(theta))$ that produced them. The standard tool there was the Kaiser-Squires (1993) Fourier inversion. This post is about <strong>FEMMI</strong> (Finite Element Mass Map Inversion), my independent research project that does the same job with a completely different numerical foundation, and why that foundation matters.</p>
+<p>The short version: Kaiser-Squires and every FFT-based method quietly assume the wrong boundary condition. FEMMI fixes the boundary exactly, uses cubic finite elements because shear is a second derivative, and selects its own regularization strength from the noise. Everything below is implemented in the <a href="https://github.com/AdamField118/FEMMI">FEMMI codebase</a>; the interactive demos are simplified illustrations of the real ideas.</p>
+<h2 id="the-forward-problem">1. The Forward Problem</h2>
+<p>A lens with convergence $kappa(bold(theta))$ produces a <strong>lensing potential</strong> $psi$ satisfying the 2D Poisson equation, not on a box, but on all of the plane, with a decay condition at infinity:</p>
+<p>$ nabla^2 psi = 2 kappa quad "in " RR^2 , wide psi(bold(theta)) -> 0 " as "|bold(theta) |->  infinity . wide bold((1)) $</p>
+<p>The shear we actually observe is the <strong>traceless Hessian</strong> of that potential:</p>
+<p>$ gamma_1 = 1/2 ((partial^2 psi)/(partial x^2) - (partial^2 psi)/(partial y^2)), wide gamma_2 = (partial^2 psi)/(partial x thin partial y) . wide bold((2)) $</p>
+<p>Equation (2) is the hinge of this entire post. <strong>Shear is a second derivative of the thing we solve for.</strong> That single fact dictates almost every design decision in FEMMI, from the element order to the boundary treatment. The exact solution of (1), using the 2D Laplacian Green’s function $G(upright(bold(x)) , upright(bold(y))) = 1/(2 pi) ln|upright(bold(x)) - upright(bold(y))|$, is the volume potential</p>
+<p>$ psi(upright(bold(x))) = 1/pi integral_(RR^2) ln|upright(bold(x)) - upright(bold(y))|thin kappa(upright(bold(y))) thin d^2 y . wide bold((3)) $</p>
+<p>The logarithm is the source of all our trouble: it decays <em>extremely</em> slowly. There is no finite radius beyond which $psi$ is negligibly small.</p>
+<h2 id="why-the-boundary-is-the-whole-problem">2. Why the Boundary Is the Whole Problem</h2>
+<p>Any practical solver has to work on a finite domain $Omega = [- L, L]^2$. The tempting move, and the one implicitly baked into FFT methods, is to impose $psi = 0$ on the box boundary $partial Omega$. This is wrong, and not in a subtle numerical sense: it encodes a different continuous operator than the physical one.</p>
+<p>Because the true $psi$ from equation (3) decays only logarithmically, it is <strong>nonzero at any finite boundary</strong>. Clamping it to zero introduces a systematic error $e = psi_"true" - psi_"FEM"$ that satisfies</p>
+<p>$ nabla^2 e = 0 quad "in" Omega, wide e|_(partial Omega) = psi_"true"|_(partial Omega) != 0. wide bold((4)) $</p>
+<p>This $e$ is a harmonic function with nonzero boundary data. By the <strong>maximum principle</strong>, a harmonic function attains its extrema on the boundary, but it is nonzero throughout the interior. The boundary error does not stay near the boundary; it bleeds inward across the entire domain. Since shear is the Hessian of $psi$ (equation 2), and $e$ has a nonzero Hessian wherever the boundary data varies with angle, this contamination shows up directly in the reconstructed mass. The MAP optimizer, trying to fit shear it cannot otherwise explain, compensates by <strong>inventing spurious mass near the boundary</strong>.</p>
+<p>The demo below lets you see this directly. The lens sits off-center (so the boundary data genuinely varies), and the heatmap shows the harmonic error field the Dirichlet truncation injects. Toggle to the FEM-BEM mode to see what the exact far-field treatment does to it.</p>
+<div class="demo" data-src="femmi-boundary-demo.js"></div>
+<p><em>Demo 1: The boundary truncation error. Clamping $psi = 0$ on a finite box injects a harmonic error (blue/red) that spreads through the interior by the maximum principle. Enlarging the box shrinks the contamination but never eliminates it, because the logarithmic tail is always nonzero. FEMMI’s FEM-BEM coupling sets this error to zero exactly, independent of box size.</em></p>
+<p>The deeper way to say this: the naive Dirichlet formulation violates the <strong>transmission condition</strong> at the boundary. Physically, the normal derivative of $psi$ must be continuous across $partial Omega$,</p>
+<p>$ [(partial psi)/(partial n)]_(partial Omega) = 0, wide bold((5)) $</p>
+<p>but replacing the boundary rows of the stiffness matrix with identity rows (which is what “impose $psi = 0$” means in a finite element code) does not respect the exterior harmonic extension. FEMMI enforces (5) exactly.</p>
+<h2 id="the-fix-fem-bem-coupling">3. The Fix: FEM-BEM Coupling</h2>
+<p>FEMMI’s central construction is a hybrid. Inside the domain, a finite element method solves $nabla^2 psi = 2 kappa$ where the mass actually lives. Outside, a <strong>boundary element method (BEM)</strong> represents the exterior solution, which is harmonic ($kappa = 0$ there) and decays at infinity, using only quantities defined on the boundary curve. The two are stitched together along $partial Omega$.</p>
+<p>The interior weak form is assembled with the <strong>Neumann stiffness matrix</strong> $K$, meaning no boundary rows are modified. The exterior contributes a Calderon operator built from the four classical boundary integral operators: the single-layer matrix $V_h$, the double-layer matrix $K_h$, and the boundary mass matrix $M_b$. The coupled system is the Johnson-Nedelec monolithic coupling,</p>
+<p>$ A_"coupled" = K + P^top C P, wide C = V_h^(-1) (frac(1, 2) M_b + K_h), wide bold((6)) $</p>
+<p>where $P$ restricts the interior degrees of freedom to the boundary. The Calderon preconditioner $C$ is assembled once and stored; each forward solve then costs two sparse triangular solves (one forward, one adjoint). The payoff is that the far-field condition $psi -> 0$ at infinity is imposed <em>without approximation</em>, and, as a bonus, the notorious <strong>mass-sheet degeneracy</strong> (the $kappa -> kappa + "const"$ ambiguity that plagues FFT methods) is resolved: the forward operator $F$ becomes injective, so the inverse problem has a genuinely unique solution once a single-node gauge pins down the additive constant in $psi$.</p>
+<h2 id="why-cubic-p3-elements">4. Why Cubic P3 Elements</h2>
+<p>Return to equation (2): shear is a second derivative of $psi$. This has an unforgiving consequence for the choice of finite element.</p>
+<ul>
+<li><strong>P1 (linear) elements</strong> are piecewise linear. Their second derivative is <em>identically zero</em>. A P1 discretization of $psi$ produces no shear at all.</li>
+<li><strong>P2 (quadratic) elements</strong> have piecewise-<em>constant</em> second derivatives: a staircase that does not converge to a smooth curve under mesh refinement.</li>
+<li><strong>P3 (cubic) elements</strong> have piecewise-<em>linear</em> second derivatives, which converge to the true shear at rate $O(h^2)$.</li>
+</ul>
+<p>FEMMI therefore uses the 10-node cubic P3 Lagrange element, which also delivers $O(h^4)$ accuracy in $L^2$ for the potential itself. The demo below makes the argument concrete: approximate a smooth potential slice with each element order and watch what happens to the recovered second derivative.</p>
+<div class="demo" data-src="femmi-p3-shear-demo.js"></div>
+<p><em>Demo 2: Why P3. The left panel fits a smooth potential slice with piecewise polynomials; the right panel shows the recovered second derivative (the shear). P1 gives zero, P2 gives a non-converging staircase, and only P3 produces a piecewise-linear approximation that tightens toward the true curve as you refine the mesh. This is not a tuning choice; it is forced by the physics of equation (2).</em></p>
+<h2 id="the-inverse-problem">5. The Inverse Problem</h2>
+<p>With a trustworthy forward operator $F : kappa |-> (gamma_1 , gamma_2)$ in hand, reconstruction is the <strong>maximum a posteriori (MAP)</strong> estimate. We minimize a Tikhonov-regularized least-squares functional,</p>
+<p>$ cal(L) (kappa) = bar.v.double F kappa - gamma_"obs" bar.v.double^2 + lambda thin kappa^top R thin kappa, wide R = M + ell^2 K, wide bold((7)) $</p>
+<p>where the regularization operator $R$ is a Matern-$frac(1, 2)$ prior with correlation length $ell$: it penalizes roughness while allowing physically motivated correlation structure to fill in gaps (this is what lets FEMMI inpaint across masked regions, such as the footprint of a bright cluster galaxy). The functional is minimized with L-BFGS, and the gradient comes from the <strong>adjoint</strong> of the coupled system,</p>
+<p>$ (partial cal(L))/(partial kappa) = - 4 M thin A_"coupled"^(-top) (S_1^top r_1 + S_2^top r_2) + 2 lambda R kappa, wide bold((8)) $</p>
+<p>where $S_1 , S_2$ are the shear operators (the discrete traceless Hessian) and $r_i = gamma_i - gamma_(i, "obs")$ is the residual. The adjoint solve reuses the same stored factorization as the forward solve, so each L-BFGS iteration is cheap.</p>
+<p>This places lensing inversion squarely in the framework of <strong>inverse scattering theory</strong>. The forward operator $F$ is compact (its singular values decay to zero), exactly as in the Born approximation for acoustic scattering. Compactness is precisely why the problem is ill-posed: small, high-frequency perturbations in the data (noise) map back to large perturbations in $kappa$ unless we regularize. FEMMI leans into this analogy, even implementing the Kirsch factorization method and the linear sampling method for parameter-free recovery of the <em>support</em> of the mass from the truncated SVD of $F$.</p>
+<h2 id="removing-the-last-free-parameter-morozovs-principle">6. Removing the Last Free Parameter: Morozov’s Principle</h2>
+<p>Equation (7) has a free knob, the regularization strength $lambda$. Too small and the reconstruction fits the noise; too large and it washes the mass out into a featureless blur. Kaiser-Squires hides this same knob inside the width of a smoothing kernel, chosen by hand. FEMMI chooses it automatically.</p>
+<p>The tool is <strong>Morozov’s discrepancy principle</strong> (Morozov 1966). The idea is simple and rigorous: do not fit the data more precisely than the noise allows. Pick the $lambda$ at which the residual equals the known noise level,</p>
+<p>$ D(lambda) = norm(F kappa_lambda - gamma_"obs")_"RMS" - c thin delta = 0, wide bold((9)) $</p>
+<p>where $delta$ is the noise level (estimated from the data via a median-absolute-deviation statistic) and $c$ is an order-unity safety factor. Because $D(lambda)$ is monotonic, a Brent root-find locates the crossing in roughly 15 to 25 forward solves. No hand-tuning, no eyeballing.</p>
+<p>The demo below is a one-dimensional stand-in for the full problem. The forward operator is a Gaussian blur (compact, just like $F$), and Tikhonov regularization acts as a spectral filter. Slide $lambda$ to feel the under- and over-smoothing regimes, then press “Auto λ” to let Morozov’s principle pick the crossing for you.</p>
+<div class="demo" data-src="femmi-morozov-demo.js"></div>
+<p><em>Demo 3: Morozov’s discrepancy principle. Left, the reconstruction (blue) against the true mass (grey) and noisy data (light red). Right, the discrepancy $D(lambda)$ rising monotonically; where it crosses the noise floor (dashed) is the automatically selected $lambda$. Push $lambda$ too low and you fit noise; too high and the two peaks merge. Increase the noise level and watch the optimal $lambda$ move.</em></p>
+<h2 id="where-femmi-stands">7. Where FEMMI Stands</h2>
+<p>On synthetic benchmarks (a Gaussian convergence field on a $20 times 20$ P3 mesh), FEMMI validates the theory: the Poisson solve converges at the predicted $O(h^4)$ in $L^2$, the forward shear operator at $O(h^2)$, and the automatic Morozov selection produces reconstructions competitive with, and on masked fields visibly better than, the FFT-based Kaiser-Squires baseline, which collapses near mask boundaries where FEMMI’s Matern prior propagates structure smoothly across the gap.</p>
+<p>The honest tradeoff is cost. FEMMI is far more expensive than a single FFT: it assembles boundary integral operators, factors a coupled system, and runs an iterative optimizer with automatic parameter selection on top. For a single cluster this is a non-issue; for a full survey with thousands of fields it is a real engineering question, and one of the reasons the neural-network components of my broader pipeline (ShearNet for shape measurement, DeconvNet for PSF removal) are attractive. FEMMI is the inversion stage of that end-to-end pipeline, and my current work is on scaling it and coupling it directly to catalog-native galaxy positions rather than binned shear grids.</p>
+<h2 id="conclusions">8. Conclusions</h2>
+<p>FEMMI is, at heart, an argument that the boundary condition is not a numerical detail but the core physics of mass inversion. The logarithmic far field of the lensing potential means that any method truncating to a box with $psi = 0$ solves the wrong problem, and pays for it with boundary-hugging artifacts. Solving the right problem requires three ingredients working together: an exact exterior representation via FEM-BEM coupling, cubic P3 elements because shear is a second derivative, and automatic regularization via Morozov’s principle so there is nothing left to hand-tune. The reward is a mass estimate with a unique solution (no mass-sheet degeneracy), graceful behavior across masks, and a clean connection to the mature mathematics of inverse scattering.</p>
+<p>If you want the full derivations, they are in the <a href="https://github.com/AdamField118/FEMMI/blob/main/MATH.md"><code>MATH.md</code></a> of the repository, and I am always happy to talk about any of it.</p>
+<hr>
+<h2 id="references">References</h2>
+<ol type="1">
+<li><p><strong>Kaiser, N. &amp; Squires, G. (1993).</strong> “Mapping the dark matter with weak gravitational lensing.” <em>ApJ</em>, 404, 441.</p></li>
+<li><p><strong>Morozov, V. A. (1966).</strong> “On the solution of functional equations by the method of regularization.” <em>Soviet Math. Doklady</em>, 7, 414.</p></li>
+<li><p><strong>Colton, D. &amp; Kress, R. (2013).</strong> <em>Inverse Acoustic and Electromagnetic Scattering Theory</em>, 3rd ed. Springer.</p></li>
+<li><p><strong>Steinbach, O. (2008).</strong> <em>Numerical Approximation Methods for Elliptic Boundary Value Problems.</em> Springer.</p></li>
+<li><p><strong>Kirsch, A. (1998).</strong> “Characterization of the shape of a scattering obstacle using the spectral data of the far-field operator.” <em>Inverse Problems</em>, 14, 1489.</p></li>
+<li><p><strong>Brenner, S. &amp; Scott, R. (2008).</strong> <em>The Mathematical Theory of Finite Element Methods</em>, 3rd ed. Springer.</p></li>
+<li><p><strong>FEMMI GitHub:</strong> <a href="https://github.com/AdamField118/FEMMI">github.com/AdamField118/FEMMI</a></p></li>
+</ol>
+<hr>
+<p><em>Questions or corrections? Email me at adfield@wpi.edu</em></p>
+
+</article>
+</main>
+<footer>
+<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/feed.xml">RSS</a></p>
+</footer>
+</body>
+</html>

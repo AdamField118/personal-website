@@ -1,0 +1,93 @@
+# adamfield.org
+
+Plain HTML and one stylesheet, served by nginx on a Raspberry Pi behind
+Cloudflare. Math is written in [Typst](https://typst.app) and typeset into
+inline SVG when the site is built, so equations need no JavaScript, no fonts,
+and no extra requests.
+
+```
+site/              the website itself: hand-written HTML (edit these)
+  index.html       home page
+  style.css        all of the styling
+  blog/<slug>/     one folder per post: index.html, plus its images and demos
+  sims/<slug>/     one folder per simulation: index.html, sim.js, thumbnail
+math.typ           Typst macros available in every equation
+build.py           site/ -> public/  (typesets math, writes feed + sitemap, checks links)
+deploy.sh          on the Pi: git pull, then build
+deploy/nginx.conf  nginx server blocks, including redirects from old URLs
+```
+
+## Writing
+
+**Math.** Inside any page, `$E = m c^2$` is inline math and `$ E = m c^2 $`
+(spaces just inside the dollars) is display math, exactly as in a `.typ` file.
+Put reusable definitions in `math.typ`. Write `\$` for a literal dollar sign.
+If an equation has a mistake, the build stops, names the page and equation,
+and leaves the live site untouched.
+
+**A new post.** Make `site/blog/<slug>/index.html` (copying an existing post is
+easiest). The build reads the title, date, and description straight from it:
+
+```html
+<title>Post title — Adam Field</title>
+<meta name="description" content="One-sentence summary for search and RSS.">
+...
+<h1>Post title</h1>
+<p class="byline"><time datetime="2026-12-01">December 1, 2026</time></p>
+```
+
+Then add it to `site/blog/index.html`; the build warns if you forget. The RSS
+feed and sitemap update themselves.
+
+**An interactive demo in a post.** Put the script next to the post and write
+
+```html
+<div class="demo" data-src="my-demo.js"></div>
+```
+
+The script finds its container with `document.currentScript.previousElementSibling`.
+It is downloaded only when the reader scrolls near it.
+
+**A simulation.** Make `site/sims/<slug>/` with `index.html`, `sim.js`, and a
+thumbnail, and add a card to `site/sims/index.html`.
+
+## Building
+
+```sh
+python3 build.py           # writes public/
+python3 build.py --serve   # ...and previews it at http://localhost:8000
+```
+
+Needs Python 3.9+ and the Typst CLI, 0.15 or newer. Nothing else.
+
+## Deploying on the Pi
+
+1. Install Typst. Download the release for your Pi from
+   <https://github.com/typst/typst/releases> (`uname -m` says `aarch64` →
+   `typst-aarch64-unknown-linux-musl`, `armv7l` → `typst-armv7-unknown-linux-musleabi`)
+   and copy the `typst` binary to `/usr/local/bin/`. Or: `cargo install --locked typst-cli`.
+2. Clone this repo and run `./deploy.sh`.
+3. Install `deploy/nginx.conf` (instructions at its top), with `root` pointing
+   at this repo's `public/`.
+
+After that, publishing is `./deploy.sh`. The build swaps in the new `public/`
+only once it has fully succeeded.
+
+## Cloudflare
+
+- If Cloudflare reaches the Pi through a tunnel (`cloudflared`), point it at
+  `http://localhost:80`. Otherwise use SSL mode **Full (strict)** with an
+  origin certificate.
+- **Caching → Browser Cache TTL: Respect Existing Headers.** nginx already sets
+  the right lifetimes: HTML revalidates on every visit; CSS and JS are cached
+  for a year (the build adds `?v=<hash>` to their URLs, so changes still show
+  up immediately); images and PDFs are cached for a week.
+- Turn off features that inject requests into every page:
+  **Scrape Shield → Email Address Obfuscation** (adds `email-decode.min.js` to
+  any page with an email link), **Web Analytics** automatic setup (adds the
+  `/cdn-cgi/rum` beacon; Cloudflare's dashboard analytics work without it),
+  and **Rocket Loader**.
+
+With those settings, the browser's Network tab shows the HTML and `style.css`
+for a first visit, only the HTML for later pages, and nothing at all while a
+page sits open. A post's demos appear in the list as you scroll to them.

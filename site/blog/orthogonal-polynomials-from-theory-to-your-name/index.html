@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orthogonal Polynomials: From Theory to Your Name — Adam Field</title>
+<meta name="description" content="A systematic derivation of orthogonal polynomials and their completeness, with an interactive tool to approximate your name using a complete set.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field — Blog">
+</head>
+<body>
+<header>
+<a class="name" href="/">Adam Field</a>
+<nav><a href="/blog/">Blog</a> <a href="/sims/">Simulations</a> <a href="/cv.pdf">CV</a></nav>
+</header>
+<main>
+<article>
+<h1>Orthogonal Polynomials: From Theory to Your Name</h1>
+<p class="byline"><time datetime="2025-11-15">November 15, 2025</time></p>
+
+<h2 id="introduction">Introduction</h2>
+<p>Following our study of special functions, asymptotic series, and Stirling’s formula (Boas Chapter 11), we now explore one of the most powerful tools in mathematical physics: <strong>orthogonal polynomials</strong>. These functions form complete sets that can represent <em>any</em> reasonable function—including, as we’ll see, your name written as a mathematical object.</p>
+<p>This discussion follows the methodology of Boas’s <em>Mathematical Methods in the Physical Sciences</em> (3rd Edition), Chapter 12.</p>
+<h2 id="inner-products-and-orthogonality">1. Inner Products and Orthogonality</h2>
+<h3 id="the-inner-product">1.1 The Inner Product</h3>
+<p>Following Boas (Section 12.1), we begin by defining an <strong>inner product</strong> for functions. For two functions $f(x)$ and $g(x)$ on an interval $[a, b]$ with weight function $w(x) > 0$, we define:</p>
+<p>$ chevron.l f, g chevron.r = integral_a^b f(x) g(x) w(x) thin d x $</p>
+<p>This is the continuous analog of the dot product for vectors. The weight function $w(x)$ allows us to emphasize different regions of the domain.</p>
+<h3 id="orthogonality">1.2 Orthogonality</h3>
+<p>Two functions $f$ and $g$ are <strong>orthogonal</strong> with respect to weight $w(x)$ if:</p>
+<p>$ chevron.l f, g chevron.r = 0 $</p>
+<p>A set of functions ${phi.alt_n (x)}_(n = 0)^infinity$ is <strong>orthogonal</strong> if:</p>
+<p>$ chevron.l phi.alt_n , phi.alt_m chevron.r = 0 quad "for all " n != m $</p>
+<p>If additionally $chevron.l phi.alt_n , phi.alt_n chevron.r = 1$ for all $n$, the set is <strong>orthonormal</strong>.</p>
+<h3 id="normalization">1.3 Normalization</h3>
+<p>For an orthogonal set, we can normalize each function:</p>
+<p>$ tilde(phi.alt)_n (x) = (phi.alt_n (x))/sqrt(chevron.l phi.alt_n comma phi.alt_n chevron.r) $</p>
+<p>The normalization constant involves integrals often expressible in terms of the Gamma function we studied in Chapter 11.</p>
+<h2 id="the-legendre-polynomials">2. The Legendre Polynomials</h2>
+<h3 id="definition">2.1 Definition</h3>
+<p>The <strong>Legendre polynomials</strong> $P_n (x)$ are orthogonal on $[- 1, 1]$ with weight function $w(x) = 1$. Following Boas (Section 12.2), they can be defined by <strong>Rodrigues’ formula</strong>:</p>
+<p>$ P_n (x) = 1/(2^n n!) (d^n)/(d x^n) [(x^2 - 1)^n] $</p>
+<p>The first few polynomials are:</p>
+<ul>
+<li>$P_0 (x) = 1$</li>
+<li>$P_1 (x) = x$</li>
+<li>$P_2 (x) = 1/2 (3 x^2 - 1)$</li>
+<li>$P_3 (x) = 1/2 (5 x^3 - 3 x)$</li>
+<li>$P_4 (x) = 1/8 (35 x^4 - 30 x^2 + 3)$</li>
+</ul>
+<h3 id="orthogonality-relation">2.2 Orthogonality Relation</h3>
+<p>The Legendre polynomials satisfy (Boas, Section 12.3):</p>
+<p>$ integral_(-1)^1 P_n (x) P_m (x) thin d x = cases(0 & "if " n != m, 2/(2 n + 1) & "if " n = m) $</p>
+<p>This orthogonality is fundamental to their use as a basis.</p>
+<h3 id="recurrence-relations">2.3 Recurrence Relations</h3>
+<p>The Legendre polynomials satisfy the three-term recurrence relation (Boas, Equation 12.15):</p>
+<p>$ (n + 1) P_(n + 1) (x) = (2 n + 1) x P_n (x) - n P_(n - 1) (x) $</p>
+<p>This allows efficient computation of high-degree polynomials.</p>
+<h2 id="completeness-and-function-expansion">3. Completeness and Function Expansion</h2>
+<h3 id="the-completeness-theorem">3.1 The Completeness Theorem</h3>
+<p>The key result (Boas, Section 12.4) is that orthogonal polynomials form a <strong>complete set</strong>: any piecewise continuous function $f(x)$ on $[a, b]$ can be represented as:</p>
+<p>$ f(x) = sum_(n = 0)^infinity a_n phi.alt_n (x) $</p>
+<p>where the series converges in the mean-square sense:</p>
+<p>$ lim_(N -> infinity) integral_a^b [f(x) - sum_(n = 0)^N a_n phi.alt_n (x)]^2 w(x) thin d x = 0 $</p>
+<h3 id="computing-the-coefficients">3.2 Computing the Coefficients</h3>
+<p>For an orthogonal set, the coefficients are found by exploiting orthogonality. Multiply both sides by $phi.alt_m (x) w(x)$ and integrate:</p>
+<p>$ integral_a^b f(x) phi.alt_m (x) w(x) thin d x = sum_(n = 0)^infinity a_n integral_a^b phi.alt_n (x) phi.alt_m (x) w(x) thin d x $</p>
+<p>By orthogonality, only the $n = m$ term survives:</p>
+<p>$ chevron.l f, phi.alt_m chevron.r = a_m chevron.l phi.alt_m , phi.alt_m chevron.r $</p>
+<p>Therefore:</p>
+<p>$ a_n = (chevron.l f, phi.alt_n chevron.r)/(chevron.l phi.alt_n , phi.alt_n chevron.r) = (integral_a^b f(x) phi.alt_n (x) w(x) thin d x)/(integral_a^b phi.alt_n^2 (x) w(x) thin d x) $</p>
+<p>This is the <strong>Fourier-Legendre coefficient</strong> for Legendre polynomials (Boas, Section 12.4).</p>
+<h3 id="partial-sums-and-convergence">3.3 Partial Sums and Convergence</h3>
+<p>The partial sum:</p>
+<p>$ S_N (x) = sum_(n = 0)^N a_n phi.alt_n (x) $</p>
+<p>is the <strong>best approximation</strong> to $f(x)$ in the least-squares sense using polynomials up to degree $N$. As $N -> infinity$, we have $S_N (x) -> f(x)$ in the mean-square sense.</p>
+<h3 id="properties-of-the-expansion">3.4 Properties of the Expansion</h3>
+<p>Following Boas (Section 12.5):</p>
+<ol type="1">
+<li><p><strong>Best approximation</strong>: The partial sum $S_N (x)$ minimizes the integral: $ integral_a^b [f(x) - p_N (x)]^2 w(x) thin d x $ over all polynomials $p_N (x)$ of degree at most $N$.</p></li>
+<li><p><strong>Parseval’s relation</strong>: For a complete orthonormal set: $ integral_a^b|f(x)|^2 w(x) thin d x = sum_(n = 0)^infinity|a_n|^2 $</p></li>
+<li><p><strong>Gibbs phenomenon</strong>: At discontinuities, the series may exhibit overshoot, analogous to Fourier series.</p></li>
+</ol>
+<h2 id="two-dimensional-extensions">4. Two-Dimensional Extensions</h2>
+<p>To represent images or text, we extend to two dimensions using <strong>tensor products</strong>. Following the same methodology:</p>
+<p>$ f(x, y) = sum_(m = 0)^infinity sum_(n = 0)^infinity a_(m n) phi.alt_m (x) psi_n (y) $</p>
+<p>For separable bases like Legendre polynomials:</p>
+<p>$ phi.alt_m (x) psi_n (y) = P_m (x) P_n (y) $</p>
+<p>The coefficients are:</p>
+<p>$ a_(m n) = (integral_(-1)^1 integral_(-1)^1 f(x, y) P_m (x) P_n (y) thin d x thin d y)/(integral_(-1)^1 P_m^2 (x) thin d x integral_(-1)^1 P_n^2 (y) thin d y) $</p>
+<p>Using the normalization $integral_(-1)^1 P_n^2 (x) thin d x = 2/(2 n + 1)$:</p>
+<p>$ a_(m n) = ((2 m + 1)(2 n + 1))/4 integral_(-1)^1 integral_(-1)^1 f(x, y) P_m (x) P_n (y) thin d x thin d y $</p>
+<h2 id="interactive-demonstration-your-name-in-orthogonal-polynomials">5. Interactive Demonstration: Your Name in Orthogonal Polynomials</h2>
+<p>Now we put theory into practice. The simulation below:</p>
+<ol type="1">
+<li>Takes your name as input</li>
+<li>Renders it as a function $f(x, y)$ on $[- 1, 1] times [- 1, 1]$</li>
+<li>Projects it onto the Legendre polynomial basis</li>
+<li>Reconstructs the image using partial sums up to degree $N$</li>
+<li>Displays your personal complete set of coefficients</li>
+</ol>
+<p>This demonstrates that orthogonal polynomials truly form a complete set—capable of representing even arbitrary text!</p>
+<div class="demo" data-src="orthogonal-name.js"></div>
+<h2 id="physical-applications">6. Physical Applications</h2>
+<p>Orthogonal polynomials appear throughout physics (Boas, Chapter 12):</p>
+<h3 id="legendre-polynomials">6.1 Legendre Polynomials</h3>
+<ul>
+<li><strong>Electrostatics</strong>: Multipole expansions of potentials</li>
+<li><strong>Quantum mechanics</strong>: Angular momentum eigenstates</li>
+<li><strong>Scattering theory</strong>: Partial wave expansions</li>
+</ul>
+<h3 id="hermite-polynomials">6.2 Hermite Polynomials</h3>
+<ul>
+<li><strong>Quantum harmonic oscillator</strong>: Energy eigenfunctions</li>
+<li><strong>Probability theory</strong>: Edgeworth expansions</li>
+<li><strong>Signal processing</strong>: Hermite-Gaussian beams</li>
+</ul>
+<p>They arise naturally because they are eigenfunctions of Sturm-Liouville differential equations.</p>
+<h3 id="laguerre-polynomials">6.3 Laguerre Polynomials</h3>
+<ul>
+<li><strong>Hydrogen atom</strong>: Radial wave functions</li>
+<li><strong>Quantum field theory</strong>: Coherent states</li>
+</ul>
+<h2 id="connection-to-previous-material">7. Connection to Previous Material</h2>
+<p>This material connects deeply to our earlier studies:</p>
+<h3 id="gamma-and-beta-functions-chapter-11">7.1 Gamma and Beta Functions (Chapter 11)</h3>
+<p>The normalization integrals for orthogonal polynomials often involve:</p>
+<p>$ integral_0^infinity x^n e^(-x) thin d x = n! = Gamma(n + 1) $</p>
+<p>For Hermite polynomials with weight $w(x) = e^(-x^2)$:</p>
+<p>$ integral_(-infinity)^infinity H_n^2 (x) e^(-x^2) thin d x = 2^n n! sqrt(pi) $</p>
+<p>The $sqrt(pi)$ factor comes from the Gaussian integral $Gamma(1 \/ 2) = sqrt(pi)$.</p>
+<h3 id="asymptotic-series-chapter-11">7.2 Asymptotic Series (Chapter 11)</h3>
+<p>For large $n$, Stirling’s formula gives the asymptotic behavior:</p>
+<p>$ n! ~ sqrt(2 pi n) (n/e)^n $</p>
+<p>This allows us to estimate the normalization for high-degree polynomials and understand convergence rates.</p>
+<h3 id="error-function">7.3 Error Function</h3>
+<p>The error function $"erf" (x)$ with weight $e^(-x^2)$ led us to Hermite polynomials, which are orthogonal with respect to that same Gaussian weight.</p>
+<h2 id="computational-considerations">8. Computational Considerations</h2>
+<p>When implementing these expansions numerically:</p>
+<h3 id="discrete-vs-continuous">8.1 Discrete vs Continuous</h3>
+<p>We approximate the continuous integral:</p>
+<p>$ a_n = (2 n + 1)/2 integral_(-1)^1 f(x) P_n (x) thin d x $</p>
+<p>with a discrete sum:</p>
+<p>$ a_n approx (2 n + 1)/2 dot.op 2/M sum_(i = 1)^M f(x_i) P_n (x_i) $</p>
+<p>where $x_i$ are uniformly spaced points in $[- 1, 1]$.</p>
+<h3 id="stability">8.2 Stability</h3>
+<p>The three-term recurrence relation is numerically stable for computing Legendre polynomials:</p>
+<p>$ P_(n + 1) (x) = ((2 n + 1) x P_n (x) - n P_(n - 1) (x))/(n + 1) $</p>
+<p>starting from $P_0 (x) = 1$ and $P_1 (x) = x$.</p>
+<h3 id="truncation-error">8.3 Truncation Error</h3>
+<p>The approximation error using $N$ terms satisfies:</p>
+<p>$ E_N = integral_(-1)^1 [f(x) - sum_(n = 0)^N a_n P_n (x)]^2 d x = sum_(n = N + 1)^infinity a_n^2 2/(2 n + 1) $</p>
+<p>This decreases as $N$ increases, demonstrating convergence.</p>
+<h2 id="conclusion">9. Conclusion</h2>
+<p>We have shown that orthogonal polynomials:</p>
+<ol type="1">
+<li>Form a complete orthogonal basis on their domain</li>
+<li>Allow any function to be expanded as a series</li>
+<li>Provide the best polynomial approximation in the least-squares sense</li>
+<li>Connect deeply to special functions through normalization</li>
+<li>Arise naturally in physical problems</li>
+</ol>
+<p>The interactive demonstration shows this isn’t just abstract mathematics—these functions can literally reconstruct arbitrary patterns, including your name! Each coefficient $a_(m n)$ in your complete set represents how much of that particular polynomial “mode” is needed to build your unique pattern.</p>
+<p>As Boas emphasizes throughout Chapter 12, orthogonal polynomials are not merely mathematical curiosities but essential tools for solving differential equations, evaluating integrals, and approximating functions in physics and engineering.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li>Boas, M. L. (2006). <em>Mathematical Methods in the Physical Sciences</em> (3rd ed.). Wiley. Chapter 12: Orthogonal Polynomials and Special Functions.</li>
+<li>Arfken, G. B., Weber, H. J., &amp; Harris, F. E. (2013). <em>Mathematical Methods for Physicists</em> (7th ed.). Academic Press.</li>
+<li>Jackson, J. D. (1999). <em>Classical Electrodynamics</em> (3rd ed.). Wiley. Chapter 3: Multipole Expansion.</li>
+<li>Szegö, G. (1939). <em>Orthogonal Polynomials</em>. American Mathematical Society.</li>
+</ol>
+<hr>
+<p><em>Thank you Professor Zozulya for the idea to make this code!</em></p>
+
+</article>
+</main>
+<footer>
+<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/feed.xml">RSS</a></p>
+</footer>
+</body>
+</html>

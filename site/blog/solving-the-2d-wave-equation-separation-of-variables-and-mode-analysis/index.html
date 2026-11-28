@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solving the 2D Wave Equation: Separation of Variables and Mode Analysis — Adam Field</title>
+<meta name="description" content="Analytical solution to the two-dimensional wave equation via separation of variables, with normal mode analysis and interactive visualization.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field — Blog">
+</head>
+<body>
+<header>
+<a class="name" href="/">Adam Field</a>
+<nav><a href="/blog/">Blog</a> <a href="/sims/">Simulations</a> <a href="/cv.pdf">CV</a></nav>
+</header>
+<main>
+<article>
+<h1>Solving the 2D Wave Equation: Separation of Variables and Mode Analysis</h1>
+<p class="byline"><time datetime="2025-11-28">November 28, 2025</time></p>
+
+<h2 id="abstract">Abstract</h2>
+<p>We derive the analytical solution to the two-dimensional wave equation on a rectangular domain using the method of separation of variables. The solution emerges as an infinite double sum of normal modes, each corresponding to a characteristic frequency determined by the domain geometry. We provide a complete mathematical derivation, physical interpretation of standing wave patterns, and an interactive demonstration that visualizes the rich dynamics of 2D wave propagation.</p>
+<h2 id="problem-statement">1. Problem Statement</h2>
+<p>Consider a rectangular membrane with sides of length $a$ and $b$, fixed at all edges. Let $u(x, y, t)$ represent the vertical displacement of the membrane at position $(x, y)$ and time $t$. The membrane’s motion is governed by the <strong>two-dimensional wave equation</strong>:</p>
+<p>$ u_(t t) = c^2 (u_(x x) + u_(y y)), wide bold((1)) $</p>
+<p>where $c in RR^+$ is the wave speed, determined by the tension and mass density of the membrane.</p>
+<p><strong>Boundary Conditions</strong> (fixed edges):</p>
+<p>$ u(0, y, t) = u(a, y, t) = 0, quad u(x, 0, t) = u(x, b, t) = 0, wide bold((2)) $</p>
+<p><strong>Initial Conditions</strong>:</p>
+<p>$ u(x, y, 0) = f(x, y), quad u_t (x, y, 0) = g(x, y), wide bold((3)) $</p>
+<p>where $f(x, y)$ is the initial displacement and $g(x, y)$ is the initial velocity.</p>
+<p><strong>Goal</strong>: Find $u(x, y, t)$ that satisfies (1), (2), and (3).</p>
+<h2 id="method-of-separation-of-variables">2. Method of Separation of Variables</h2>
+<h3 id="ansatz-product-solutions">2.1 Ansatz: Product Solutions</h3>
+<p>Following the method of separation of variables, we seek solutions of the special form:</p>
+<p>$ u(x, y, t) = X(x) Y(y) T(t), wide bold((4)) $</p>
+<p>where $X(x)$ depends only on $x$, $Y(y)$ depends only on $y$, and $T(t)$ depends only on $t$.</p>
+<p><strong>Key Insight</strong>: While not all solutions have this form, the wave equation is linear, so any superposition of such solutions is also a solution. We will find a complete set of separable solutions and combine them to satisfy arbitrary initial conditions.</p>
+<h3 id="substitution-and-separation">2.2 Substitution and Separation</h3>
+<p>Substituting (4) into (1):</p>
+<p>$ X(x) Y(y) T^(' ') (t) = c^2 [X^(' ') (x) Y(y) T(t) + X(x) Y^(' ') (y) T(t)] . $</p>
+<p>Dividing both sides by $c^2 X(x) Y(y) T(t)$:</p>
+<p>$ (T^(' ') (t))/(c^2 T(t)) = (X^(' ') (x))/(X(x)) + (Y^(' ') (y))/(Y(y)) . wide bold((5)) $</p>
+<p><strong>Separation Principle</strong>: The left side depends only on $t$, while the right side depends only on $x$ and $y$. For this equality to hold for all $x$, $y$, and $t$, both sides must equal the same constant. We denote this constant by $-lambda$ (the negative sign anticipates oscillatory solutions):</p>
+<p>$ (T^(' ') (t))/(c^2 T(t)) = - lambda, quad (X^(' ') (x))/(X(x)) + (Y^(' ') (y))/(Y(y)) = - lambda . wide bold((6)) $</p>
+<h3 id="further-separation-in-space">2.3 Further Separation in Space</h3>
+<p>The spatial equation can be separated further. Rearranging:</p>
+<p>$ (X^(' ') (x))/(X(x)) = - lambda - (Y^(' ') (y))/(Y(y)) . wide bold((7)) $</p>
+<p>Again by the separation principle, both sides must equal a constant, which we call $-mu$:</p>
+<p>$ (X^(' ') (x))/(X(x)) = - mu, quad (Y^(' ') (y))/(Y(y)) = - nu, wide bold((8)) $</p>
+<p>where $nu = lambda - mu$ (the separation constants must sum to $lambda$).</p>
+<h2 id="solving-the-spatial-equations">3. Solving the Spatial Equations</h2>
+<h3 id="the-x-equation-with-boundary-conditions">3.1 The $X$ Equation with Boundary Conditions</h3>
+<p>From equation (8), we have the eigenvalue problem:</p>
+<p>$ X^(' ') (x) + mu X(x) = 0, quad X(0) = X(a) = 0 . wide bold((9)) $</p>
+<p>This is the classic Sturm-Liouville problem. The general solution is:</p>
+<p>$ X(x) = A cos(sqrt(mu) x) + B sin(sqrt(mu) x) . $</p>
+<p>Applying $X(0) = 0$: This gives $A = 0$.</p>
+<p>Applying $X(a) = 0$: This gives $B sin(sqrt(mu) a) = 0$.</p>
+<p>For nontrivial solutions ($B != 0$), we require:</p>
+<p>$ sin(sqrt(mu) a) = 0 ==> sqrt(mu) a = m pi, quad m in NN . $</p>
+<p>Therefore, the eigenvalues and eigenfunctions are:</p>
+<p>$ mu_m = ((m pi)/a)^2 , quad X_m (x) = sin((m pi x)/a), quad m = 1, 2, 3, ... wide bold((10)) $</p>
+<h3 id="the-y-equation-with-boundary-conditions">3.2 The $Y$ Equation with Boundary Conditions</h3>
+<p>Similarly, for the $Y$ equation:</p>
+<p>$ Y^(' ') (y) + nu Y(y) = 0, quad Y(0) = Y(b) = 0 . wide bold((11)) $</p>
+<p>By the same analysis:</p>
+<p>$ nu_n = ((n pi)/b)^2 , quad Y_n (y) = sin((n pi y)/b), quad n = 1, 2, 3, ... wide bold((12)) $</p>
+<h3 id="the-eigenvalue-relationship">3.3 The Eigenvalue Relationship</h3>
+<p>Since $lambda = mu + nu$, for each pair $(m, n)$:</p>
+<p>$ lambda_(m n) = mu_m + nu_n = pi^2 ((m^2)/(a^2) + (n^2)/(b^2)) . wide bold((13)) $</p>
+<h2 id="solving-the-temporal-equation">4. Solving the Temporal Equation</h2>
+<h3 id="the-time-evolution">4.1 The Time Evolution</h3>
+<p>From equation (6):</p>
+<p>$ T^(' ') (t) + c^2 lambda_(m n) T(t) = 0 . wide bold((14)) $</p>
+<p>Define the <strong>characteristic frequency</strong>:</p>
+<p>$ omega_(m n) = c sqrt(lambda_(m n)) = c pi sqrt((m^2)/(a^2) + (n^2)/(b^2)) . wide bold((15)) $</p>
+<p>The general solution for $T(t)$ is:</p>
+<p>$ T_(m n) (t) = A_(m n) cos(omega_(m n) t) + B_(m n) sin(omega_(m n) t) . wide bold((16)) $</p>
+<p>This represents harmonic oscillation at frequency $omega_(m n)$.</p>
+<h3 id="normal-modes">4.2 Normal Modes</h3>
+<p>Combining spatial and temporal parts, each pair $(m, n)$ gives a <strong>normal mode</strong>:</p>
+<p>$ u_(m n) (x, y, t) = sin((m pi x)/a) sin((n pi y)/b) [A_(m n) cos(omega_(m n) t) + B_(m n) sin(omega_(m n) t)] . wide bold((17)) $</p>
+<p><strong>Physical Interpretation</strong>: Each mode $(m, n)$ is a standing wave pattern with:</p>
+<ul>
+<li>$m$ half-wavelengths in the $x$-direction</li>
+<li>$n$ half-wavelengths in the $y$-direction</li>
+<li>Oscillation frequency $omega_(m n)$</li>
+</ul>
+<h2 id="general-solution-via-superposition">5. General Solution via Superposition</h2>
+<h3 id="infinite-double-sum">5.1 Infinite Double Sum</h3>
+<p>By the <strong>superposition principle</strong> (linearity of the wave equation), the general solution is:</p>
+<p>$ boxed(u(x, y, t) = sum_(m = 1)^infinity sum_(n = 1)^infinity sin((m pi x)/a) sin((n pi y)/b) [A_(m n) cos(omega_(m n) t) + B_(m n) sin(omega_(m n) t)]) wide bold((18)) $</p>
+<p>This is a <strong>double Fourier series</strong> expansion in space, with time-dependent coefficients.</p>
+<h3 id="determining-coefficients-from-initial-conditions">5.2 Determining Coefficients from Initial Conditions</h3>
+<p>We must choose $A_(m n)$ and $B_(m n)$ to satisfy the initial conditions (3).</p>
+<p><strong>Initial Displacement</strong> ($t = 0$):</p>
+<p>$ u(x, y, 0) = sum_(m = 1)^infinity sum_(n = 1)^infinity A_(m n) sin((m pi x)/a) sin((n pi y)/b) = f(x, y) . wide bold((19)) $</p>
+<p><strong>Initial Velocity</strong> ($t = 0$):</p>
+<p>$ u_t (x, y, 0) = sum_(m = 1)^infinity sum_(n = 1)^infinity B_(m n) omega_(m n) sin((m pi x)/a) sin((n pi y)/b) = g(x, y) . wide bold((20)) $</p>
+<h3 id="orthogonality-and-fourier-coefficients">5.3 Orthogonality and Fourier Coefficients</h3>
+<p>The sine functions form an orthogonal set. Using the orthogonality relation:</p>
+<p>$ integral_0^a sin((m pi x)/a) sin((m' pi x)/a) d x = cases(0 & m != m', a/2 & m = m') $</p>
+<p>and similarly for $y$, we can extract the coefficients by multiplying (19) and (20) by $sin((m pi x)/a) sin((n pi y)/b)$ and integrating over the domain:</p>
+<p>$ A_(m n) = 4/(a b) integral_0^a integral_0^b f(x, y) sin((m pi x)/a) sin((n pi y)/b) d x thin d y, wide bold((21)) $</p>
+<p>$ B_(m n) = 4/(a b omega_(m n)) integral_0^a integral_0^b g(x, y) sin((m pi x)/a) sin((n pi y)/b) d x thin d y . wide bold((22)) $</p>
+<h2 id="physical-interpretation">6. Physical Interpretation</h2>
+<h3 id="standing-wave-patterns">6.1 Standing Wave Patterns</h3>
+<p>Each normal mode $u_(m n) (x, y, t)$ represents a <strong>standing wave</strong>:</p>
+<ul>
+<li><strong>Spatial pattern</strong>: $sin((m pi x)/a) sin((n pi y)/b)$ has $m times n$ nodal lines dividing the membrane into rectangular cells</li>
+<li><strong>Temporal oscillation</strong>: All points oscillate in phase (or opposite phase) at frequency $omega_(m n)$</li>
+<li><strong>Nodes</strong>: Points where displacement is always zero</li>
+</ul>
+<h3 id="characteristic-frequencies">6.2 Characteristic Frequencies</h3>
+<p>The frequencies $omega_(m n)$ are the <strong>natural frequencies</strong> or <strong>resonant frequencies</strong> of the membrane. They depend on:</p>
+<ul>
+<li><strong>Mode numbers</strong> $(m, n)$: Higher modes have higher frequencies</li>
+<li><strong>Geometry</strong>: Aspect ratio $a \/ b$ determines relative frequency spacing</li>
+<li><strong>Material properties</strong>: Wave speed $c$ (tension and density)</li>
+</ul>
+<p>For a <strong>square membrane</strong> ($a = b$), some modes are <strong>degenerate</strong>: different $(m, n)$ pairs can have the same frequency. For example, $(1, 2)$ and $(2, 1)$ have $omega_(1, 2) = omega_(2, 1)$.</p>
+<h3 id="fundamental-mode">6.3 Fundamental Mode</h3>
+<p>The <strong>fundamental mode</strong> $(m, n) = (1, 1)$ has the lowest frequency:</p>
+<p>$ omega_(1, 1) = c pi sqrt(1/(a^2) + 1/(b^2)) . $</p>
+<p>This mode has no internal nodes and represents the membrane oscillating as a single “drumhead.”</p>
+<h2 id="energy-considerations">7. Energy Considerations</h2>
+<h3 id="total-energy">7.1 Total Energy</h3>
+<p>The total energy of the membrane is the sum of kinetic and potential energies:</p>
+<p>$ E(t) = 1/2 integral_0^a integral_0^b [u_t^2 + c^2 (u_x^2 + u_y^2)] d x thin d y . $</p>
+<h3 id="energy-conservation">7.2 Energy Conservation</h3>
+<p>For the free oscillation (no external forces or damping), the total energy is conserved:</p>
+<p>$ (d E)/(d t) = 0 . $</p>
+<p>This can be verified by substituting the solution (18) and using the orthogonality of the modes.</p>
+<h3 id="modal-energy">7.3 Modal Energy</h3>
+<p>Each mode $(m, n)$ carries energy:</p>
+<p>$ E_(m n) = (a b)/4 (A_(m n)^2 + B_(m n)^2) omega_(m n)^2 . $</p>
+<p>The total energy is the sum of modal energies (no energy transfer between modes for the linear wave equation).</p>
+<h2 id="comparison-with-1d-wave-equation">8. Comparison with 1D Wave Equation</h2>
+<p>The 2D wave equation exhibits fundamentally different behavior than the 1D case:</p>
+<h3 id="no-dalembert-type-solution">8.1 No d’Alembert-Type Solution</h3>
+<p>Unlike the 1D wave equation, the 2D equation does <strong>not</strong> admit a simple traveling wave solution of the form $u = f(x - c t, y - c t)$. The reason is geometric: wavefronts in 2D spread circularly, and energy is conserved over expanding circles, leading to amplitude decay $prop 1 \/ sqrt(r)$, which does not satisfy the wave equation for arbitrary functions.</p>
+<p><strong>Exception</strong>: In 1D and 3D, traveling wave solutions exist due to special dimensional properties (Huygens’ principle holds). In 2D, waves exhibit “tails”—disturbances persist after the main wavefront passes.</p>
+<h3 id="standing-waves-vs-traveling-waves">8.2 Standing Waves vs Traveling Waves</h3>
+<ul>
+<li><strong>1D with fixed boundaries</strong>: Solution is a superposition of standing waves (like 2D)</li>
+<li><strong>1D on infinite domain</strong>: d’Alembert solution shows two traveling waves</li>
+<li><strong>2D with boundaries</strong>: Only standing wave solutions exist (normal modes)</li>
+<li><strong>2D on infinite domain</strong>: More complex behavior; Kirchhoff formula involves integrals over circles</li>
+</ul>
+<h3 id="complexity-of-mode-structure">8.3 Complexity of Mode Structure</h3>
+<p>The 2D normal modes have richer structure:</p>
+<ul>
+<li><strong>Nodal lines</strong>: Form rectangular grids</li>
+<li><strong>Degeneracies</strong>: Multiple modes can have the same frequency</li>
+<li><strong>Higher density of states</strong>: Infinitely many mode pairs $(m, n)$</li>
+</ul>
+<h2 id="interactive-demonstration">9. Interactive Demonstration</h2>
+<p>The simulation below visualizes the 2D wave equation solution in real time. You can select different initial conditions and mode combinations to see how the membrane vibrates.</p>
+<p><strong>How to use</strong>: Choose an initial shape, select which modes to include, adjust the wave speed, and observe the complex standing wave patterns that emerge!</p>
+<div class="demo" data-src="wave-equation-2d-demo.js"></div>
+<h2 id="special-cases-and-examples">10. Special Cases and Examples</h2>
+<h3 id="single-mode-excitation">10.1 Single Mode Excitation</h3>
+<p>If $f(x, y) = sin((m_0 pi x)/a) sin((n_0 pi y)/b)$ and $g(x, y) = 0$, then only mode $(m_0 , n_0)$ is excited:</p>
+<p>$ u(x, y, t) = sin((m_0 pi x)/a) sin((n_0 pi y)/b) cos(omega_(m_0 , n_0) t) . $</p>
+<p>The membrane oscillates in a single pure standing wave pattern.</p>
+<h3 id="gaussian-initial-displacement">10.2 Gaussian Initial Displacement</h3>
+<p>For a localized Gaussian bump:</p>
+<p>$ f(x, y) = A exp(-((x - x_0)^2 + (y - y_0)^2)/(2 sigma^2)), quad g(x, y) = 0, $</p>
+<p>the solution involves many modes. The coefficients $A_(m n)$ decay roughly as the Fourier transform of a Gaussian, so higher modes have smaller contributions. The wave spreads outward from the initial disturbance.</p>
+<h3 id="corner-impulse">10.3 Corner Impulse</h3>
+<p>For an impulse at a corner (e.g., $(0, 0)$):</p>
+<p>$ f(x, y) = 0, quad g(x, y) = V delta(x - epsilon.alt) delta(y - epsilon.alt), $</p>
+<p>(with $epsilon.alt -> 0^+$), the coefficients become:</p>
+<p>$ B_(m n) prop 1/(omega_(m n)) . $</p>
+<p>This creates a superposition of all modes with decreasing amplitude at higher frequencies.</p>
+<h2 id="numerical-considerations">11. Numerical Considerations</h2>
+<h3 id="truncation">11.1 Truncation</h3>
+<p>In practice, the infinite sums are truncated to a finite number of modes:</p>
+<p>$ u^N (x, y, t) = sum_(m = 1)^M sum_(n = 1)^N u_(m n) (x, y, t) . $</p>
+<p>The truncation error decreases as $M, N$ increase, typically as $O(1 \/ M^2)$ for smooth initial conditions.</p>
+<h3 id="computational-complexity">11.2 Computational Complexity</h3>
+<ul>
+<li><strong>Coefficient computation</strong>: $O(M N)$ double integrals, each requiring numerical quadrature</li>
+<li><strong>Solution evaluation</strong>: $O(M N)$ terms per space-time point</li>
+<li><strong>Total</strong>: For $P$ spatial points and $Q$ time steps, complexity is $O(M N P Q)$</li>
+</ul>
+<h3 id="stability">11.3 Stability</h3>
+<p>The analytical solution is inherently stable—no numerical stability issues arise from the separation of variables method. However, computing the coefficients accurately requires care with:</p>
+<ul>
+<li><strong>Integration accuracy</strong>: Use sufficient quadrature points</li>
+<li><strong>Round-off errors</strong>: Accumulation in double sums</li>
+<li><strong>Aliasing</strong>: Ensure spatial discretization resolves highest included modes</li>
+</ul>
+<h2 id="extensions-and-generalizations">12. Extensions and Generalizations</h2>
+<h3 id="different-boundary-conditions">12.1 Different Boundary Conditions</h3>
+<p>The method extends to other boundary conditions:</p>
+<ul>
+<li><strong>Free edges</strong>: $u_x = 0$ or $u_y = 0$ (cosine modes)</li>
+<li><strong>Mixed</strong>: Some edges fixed, others free</li>
+<li><strong>Periodic</strong>: Yields complex exponential modes</li>
+</ul>
+<h3 id="non-rectangular-domains">12.2 Non-Rectangular Domains</h3>
+<p>For circular membranes, separation of variables in polar coordinates yields Bessel functions. The eigenfunctions are:</p>
+<p>$ u_(m n) (r, theta, t) = J_m (alpha_(m n) r) cos(m theta) cos(omega_(m n) t), $</p>
+<p>where $J_m$ is the Bessel function of order $m$, and $alpha_(m n)$ are its zeros.</p>
+<h3 id="damping-and-forcing">12.3 Damping and Forcing</h3>
+<p>Adding damping ($gamma u_t$) or external forcing ($h(x, y, t)$):</p>
+<p>$ u_(t t) + 2 gamma u_t = c^2 (u_(x x) + u_(y y)) + h(x, y, t) . $</p>
+<p>The modes still separate, but with damped oscillations ($e^(-gamma t)$) and resonance behavior.</p>
+<h2 id="conclusion">13. Conclusion</h2>
+<p>The two-dimensional wave equation on a rectangular domain admits elegant analytical solutions via separation of variables. The solution emerges as an infinite superposition of normal modes—standing wave patterns that oscillate at characteristic frequencies determined by the membrane’s geometry and material properties.</p>
+<p>Key takeaways:</p>
+<ol type="1">
+<li><strong>Separation of variables</strong> reduces the PDE to three ODEs (one temporal, two spatial)</li>
+<li><strong>Boundary conditions</strong> quantize the allowed wavelengths, yielding discrete eigenvalues</li>
+<li><strong>Normal modes</strong> form a complete orthogonal basis for representing arbitrary initial conditions</li>
+<li><strong>Characteristic frequencies</strong> depend on mode numbers and domain geometry</li>
+<li><strong>Energy conservation</strong> emerges naturally; no energy transfer between modes</li>
+</ol>
+<p>Unlike the 1D case with its simple d’Alembert solution, the 2D wave equation exhibits richer phenomena: nodal patterns, mode degeneracies, and complex interference. The interactive demonstration shows these wave patterns evolving in real time.</p>
+<p>The mathematical framework developed here extends broadly to other wave systems: electromagnetic cavities, quantum particle-in-a-box, vibrating plates, and acoustics—wherever waves are confined to finite domains.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li><p>Strauss, W. A. (2007). <em>Partial Differential Equations: An Introduction</em> (2nd ed.). Wiley. Chapter 4: The Wave Equation.</p></li>
+<li><p>Haberman, R. (2012). <em>Applied Partial Differential Equations with Fourier Series and Boundary Value Problems</em> (5th ed.). Pearson. Chapter 12: Method of Separation of Variables.</p></li>
+<li><p>Evans, L. C. (2010). <em>Partial Differential Equations</em> (2nd ed.). American Mathematical Society. Chapter 2: The Wave Equation.</p></li>
+<li><p>Daileda, R. (2014). <em>The 2-D Wave Equation</em>. Trinity University Mathematics Lecture Notes. http://ramanujan.math.trinity.edu/rdaileda/teach/s14/m3357/lectures/lecture_3_4_slides.pdf</p></li>
+<li><p>Feldman, J. (2024). <em>Wave Equation on a Two Dimensional Rectangle</em>. Johns Hopkins University. https://math.jhu.edu/~js/Math417/wave_2D.pdf</p></li>
+<li><p>Courant, R., &amp; Hilbert, D. (1962). <em>Methods of Mathematical Physics, Vol. II</em>. Wiley. Chapter V: Wave Equation in Higher Dimensions.</p></li>
+</ol>
+<hr>
+<p><em>Questions or corrections? Email me at adfield@wpi.edu</em></p>
+
+</article>
+</main>
+<footer>
+<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/feed.xml">RSS</a></p>
+</footer>
+</body>
+</html>

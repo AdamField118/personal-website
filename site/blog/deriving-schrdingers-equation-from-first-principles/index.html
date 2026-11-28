@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deriving Schrödinger's Equation from First Principles — Adam Field</title>
+<meta name="description" content="A rigorous derivation of Schrödinger&#x27;s equation starting from Hamilton&#x27;s optics-mechanics analogy, through the Hamilton-Jacobi equation, to the wave equation of quantum mechanics.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field — Blog">
+</head>
+<body>
+<header>
+<a class="name" href="/">Adam Field</a>
+<nav><a href="/blog/">Blog</a> <a href="/sims/">Simulations</a> <a href="/cv.pdf">CV</a></nav>
+</header>
+<main>
+<article>
+<h1>Deriving Schrödinger's Equation from First Principles</h1>
+<p class="byline"><time datetime="2025-11-29">November 29, 2025</time></p>
+
+<h2 id="abstract">Abstract</h2>
+<p>We derive the Schrödinger equation from classical mechanics by exploiting the deep analogy between geometric optics and particle mechanics discovered by Hamilton. Starting from the Hamilton-Jacobi equation and introducing a wave function ansatz, we show how quantum mechanics emerges naturally from requiring the variation of Hamilton’s principal function to vanish. Interactive simulations illustrate key concepts including wavefronts of equal action and the wave nature of matter.</p>
+<h2 id="historical-context">1. Historical Context</h2>
+<p>In 1834, William Rowan Hamilton discovered a profound mathematical analogy between the laws of geometric optics and classical mechanics. Both systems can be described by variational principles, and both exhibit similar mathematical structures. This analogy, dormant for nearly a century, became the foundation for Erwin Schrödinger’s 1926 formulation of quantum mechanics.</p>
+<p>The key insight: if light exhibits both wave and particle behavior, and if Hamilton’s equations unite optics and mechanics, then perhaps matter itself has wave properties that can be described by a wave equation analogous to the optical wave equation.</p>
+<h2 id="hamiltons-optics-mechanics-analogy">2. Hamilton’s Optics-Mechanics Analogy</h2>
+<h3 id="fermats-principle-in-optics">2.1 Fermat’s Principle in Optics</h3>
+<p>Light traveling through a medium with refractive index $n(upright(bold(r)))$ follows a path that minimizes the optical path length:</p>
+<p>$ delta integral_A^B n(upright(bold(r))) thin d s = 0, wide bold((1)) $</p>
+<p>where $d s$ is an infinitesimal path element. The quantity $n(upright(bold(r))) thin d s$ represents the “optical distance.”</p>
+<h3 id="maupertuis-principle-in-mechanics">2.2 Maupertuis’ Principle in Mechanics</h3>
+<p>A particle moving in a potential $V(upright(bold(r)))$ follows a path that extremizes the action:</p>
+<p>$ delta integral_A^B p thin d s = 0, wide bold((2)) $</p>
+<p>where $p = m v$ is the momentum magnitude. This is <strong>Maupertuis’ principle</strong> (also called the principle of least action in abbreviated form).</p>
+<h3 id="the-analogy">2.3 The Analogy</h3>
+<p>Hamilton recognized the mathematical identity between these principles:</p>
+<p>$ "Optics: " n(upright(bold(r))) quad <--> quad "Mechanics: " p(upright(bold(r))) $</p>
+<p>$ "Optical path length" quad <--> quad "Mechanical action" $</p>
+<p>Just as wavefronts in optics are surfaces of constant optical path length (constant phase), <strong>surfaces of constant action</strong> in mechanics should represent some physical wave property of particles.</p>
+<h3 id="interactive-demonstration-wavefronts-of-equal-action">2.4 Interactive Demonstration: Wavefronts of Equal Action</h3>
+<p>The simulation below shows a particle traveling from point A to point B in a potential field. The colored surfaces represent <strong>wavefronts of constant action</strong> $S(upright(bold(r)) , t)$ — analogous to wavefronts of constant phase in optics.</p>
+<div class="demo" data-src="action-wavefronts.js"></div>
+<p><strong>Key Observation</strong>: The particle trajectory is perpendicular to these action wavefronts, just as light rays are perpendicular to optical wavefronts. This suggests that particle motion might be described by waves whose phase is related to the classical action.</p>
+<h2 id="the-hamilton-jacobi-equation">3. The Hamilton-Jacobi Equation</h2>
+<h3 id="hamiltons-principal-function">3.1 Hamilton’s Principal Function</h3>
+<p>Hamilton introduced a function $S(upright(bold(r)) , t)$ called the <strong>principal function</strong> or <strong>Hamilton’s characteristic function</strong>, which satisfies:</p>
+<p>$ (partial S)/(partial t) + H(upright(bold(r)) , nabla S, t) = 0, wide bold((3)) $</p>
+<p>where $H$ is the Hamiltonian. For a particle of mass $m$ in a potential $V(upright(bold(r)))$:</p>
+<p>$ H = (p^2)/(2 m) + V(upright(bold(r))) = (|nabla S|^2)/(2 m) + V(upright(bold(r))), wide bold((4)) $</p>
+<p>where we’ve used the fundamental relation $upright(bold(p)) = nabla S$.</p>
+<p>Substituting into equation (3):</p>
+<p>$ boxed((partial S)/(partial t) + ((nabla S)^2)/(2 m) + V(upright(bold(r))) = 0) wide bold((5)) $</p>
+<p>This is the <strong>Hamilton-Jacobi equation</strong> — a partial differential equation for the action function.</p>
+<h3 id="physical-meaning-of-s">3.2 Physical Meaning of $S$</h3>
+<p>The function $S(upright(bold(r)) , t)$ has several interpretations:</p>
+<ol type="1">
+<li><strong>Generating function</strong>: It generates canonical transformations in phase space</li>
+<li><strong>Action integral</strong>: Along the classical trajectory, $S = integral L thin d t$ where $L$ is the Lagrangian</li>
+<li><strong>Phase of matter waves</strong>: As we’ll see, $S \/ planck$ becomes the phase of the quantum wave function</li>
+</ol>
+<h3 id="surfaces-of-constant-action">3.3 Surfaces of Constant Action</h3>
+<p>The surfaces $S(upright(bold(r)) , t) = "constant"$ are analogous to wavefronts in optics. The gradient $nabla S$ is perpendicular to these surfaces and points in the direction of the classical momentum:</p>
+<p>$ upright(bold(p)) = nabla S $</p>
+<p>The classical trajectory is the path along which $S$ increases most rapidly.</p>
+<h2 id="the-wave-function-ansatz">4. The Wave Function Ansatz</h2>
+<h3 id="introducing-complex-waves">4.1 Introducing Complex Waves</h3>
+<p>Following de Broglie’s hypothesis that matter has wavelike properties with wavelength $lambda = h \/ p$, we seek a wave equation. Classical optics suggests we should look for solutions of the form:</p>
+<p>$ psi(upright(bold(r)) , t) = A(upright(bold(r)) , t) e^(i S(upright(bold(r)) , t) \/ planck) , wide bold((6)) $</p>
+<p>where:</p>
+<ul>
+<li>$A(upright(bold(r)) , t)$ is the <strong>amplitude</strong> (real-valued)</li>
+<li>$S(upright(bold(r)) , t)$ is Hamilton’s principal function (real-valued)</li>
+<li>$planck = h \/ (2 pi)$ is the reduced Planck constant</li>
+</ul>
+<p>This form is inspired by geometric optics, where electromagnetic waves are written as $upright(bold(E)) = upright(bold(E))_0 e^(i phi.alt)$ with phase $phi.alt$.</p>
+<h3 id="why-this-form">4.2 Why This Form?</h3>
+<p>The exponential factor $e^(i S \/ planck)$ oscillates rapidly. The surfaces of constant phase are:</p>
+<p>$ S(upright(bold(r)) , t) = "constant" $</p>
+<p>These are precisely the surfaces of constant action we identified earlier! The wavelength is:</p>
+<p>$ lambda = (2 pi planck)/(|nabla S|) = h/p , $</p>
+<p>which is <strong>de Broglie’s relation</strong>.</p>
+<h2 id="computing-derivatives-of-psi">5. Computing Derivatives of $psi$</h2>
+<p>Let’s compute the spatial and temporal derivatives of $psi$ to prepare for deriving the wave equation.</p>
+<h3 id="spatial-gradient">5.1 Spatial Gradient</h3>
+<p>$ nabla psi = nabla(A e^(i S \/ planck)) = (nabla A) e^(i S \/ planck) + A dot.op i/planck (nabla S) e^(i S \/ planck) $</p>
+<p>$ = [nabla A + i/planck A nabla S] e^(i S \/ planck) wide bold((7)) $</p>
+<h3 id="laplacian">5.2 Laplacian</h3>
+<p>Computing $nabla^2 psi$:</p>
+<p>$ nabla^2 psi = nabla dot.op (nabla psi) = nabla dot.op [(nabla A + i/planck A nabla S) e^(i S \/ planck)] $</p>
+<p>Using the product rule and simplifying (see Appendix A for full derivation):</p>
+<p>$ nabla^2 psi = [nabla^2 A + (2 i)/planck nabla A dot.op nabla S + i/planck A nabla^2 S - 1/(planck^2) A(nabla S)^2] e^(i S \/ planck) wide bold((8)) $</p>
+<h3 id="time-derivative">5.3 Time Derivative</h3>
+<p>$ (partial psi)/(partial t) = partial/(partial t) (A e^(i S \/ planck)) = [(partial A)/(partial t) + i/planck A (partial S)/(partial t)] e^(i S \/ planck) wide bold((9)) $</p>
+<h2 id="deriving-the-time-independent-schrödinger-equation">6. Deriving the Time-Independent Schrödinger Equation</h2>
+<h3 id="the-classical-limit">6.1 The Classical Limit</h3>
+<p>In the classical limit where $planck -> 0$, the phase $S \/ planck$ oscillates infinitely rapidly. The dominant contribution to the Laplacian (equation 8) comes from the term with the highest power of $1 \/ planck$:</p>
+<p>$ nabla^2 psi approx - ((nabla S)^2)/(planck^2) A e^(i S \/ planck) = - ((nabla S)^2)/(planck^2) psi wide bold((10)) $</p>
+<p>From the Hamilton-Jacobi equation (5), the energy is:</p>
+<p>$ E = - (partial S)/(partial t) = ((nabla S)^2)/(2 m) + V wide bold((11)) $</p>
+<p>Therefore:</p>
+<p>$ (nabla S)^2 = 2 m(E - V) wide bold((12)) $</p>
+<h3 id="rearranging-into-wave-equation-form">6.2 Rearranging into Wave Equation Form</h3>
+<p>Substituting (12) into (10):</p>
+<p>$ nabla^2 psi = - (2 m(E - V))/(planck^2) psi $</p>
+<p>Rearranging:</p>
+<p>$ -(planck^2)/(2 m) nabla^2 psi + V psi = E psi $</p>
+<p>This is the <strong>time-independent Schrödinger equation</strong>:</p>
+<p>$ boxed(hat(H) psi = E psi) wide bold((13)) $</p>
+<p>where the Hamiltonian operator is:</p>
+<p>$ hat(H) = - (planck^2)/(2 m) nabla^2 + V(upright(bold(r))) wide bold((14)) $</p>
+<h3 id="physical-interpretation">6.3 Physical Interpretation</h3>
+<p>We’ve derived this by requiring that:</p>
+<ol type="1">
+<li>The wave function has the form $psi = A e^(i S \/ planck)$</li>
+<li>In the classical limit, surfaces of constant phase coincide with surfaces of constant action</li>
+<li>The phase satisfies the Hamilton-Jacobi equation</li>
+</ol>
+<p>The operator $-(planck^2)/(2 m) nabla^2$ corresponds to kinetic energy, replacing $(p^2)/(2 m)$ with the replacement $upright(bold(p)) -> - i planck nabla$.</p>
+<h2 id="the-full-time-dependent-schrödinger-equation">7. The Full Time-Dependent Schrödinger Equation</h2>
+<h3 id="including-time-dependence">7.1 Including Time Dependence</h3>
+<p>For time-dependent solutions, we separate variables:</p>
+<p>$ psi(upright(bold(r)) , t) = psi(upright(bold(r))) e^(-i E t \/ planck) wide bold((15)) $</p>
+<p>Taking the time derivative:</p>
+<p>$ (partial psi)/(partial t) = - (i E)/planck psi(upright(bold(r))) e^(-i E t \/ planck) = - (i E)/planck psi(upright(bold(r)) , t) $</p>
+<p>From the time-independent equation (13):</p>
+<p>$ E psi = hat(H) psi $</p>
+<p>Therefore:</p>
+<p>$ (partial psi)/(partial t) = - i/planck hat(H) psi $</p>
+<p>Multiplying both sides by $i planck$:</p>
+<p>$ boxed(i planck (partial psi)/(partial t) = hat(H) psi = - (planck^2)/(2 m) nabla^2 psi + V psi) wide bold((16)) $</p>
+<p>This is the <strong>time-dependent Schrödinger equation</strong>.</p>
+<h3 id="the-role-of-hbar">7.2 The Role of $planck$</h3>
+<p>The appearance of $planck$ throughout these equations shows that quantum effects become important when:</p>
+<ul>
+<li>Action is comparable to $planck$</li>
+<li>Wavelength $lambda = h \/ p$ is comparable to system size</li>
+<li>Energy uncertainty times time uncertainty is comparable to $planck$</li>
+</ul>
+<p>In the limit $planck -> 0$, we recover classical mechanics.</p>
+<h2 id="variational-derivation">8. Variational Derivation</h2>
+<h3 id="the-variational-principle">8.1 The Variational Principle</h3>
+<p>An alternative, more rigorous derivation uses the <strong>variational principle</strong>. We seek wave functions $psi$ that make the action functional stationary:</p>
+<p>$ delta S [psi] = delta integral cal(L) (psi, nabla psi, dot(psi)) thin d^3 r thin d t = 0 wide bold((17)) $</p>
+<p>The quantum Lagrangian density is:</p>
+<p>$ cal(L) = (i planck)/2 (psi^* (partial psi)/(partial t) - psi (partial psi^*)/(partial t)) - (planck^2)/(2 m) nabla psi^* dot.op nabla psi - V|psi|^2 wide bold((18)) $</p>
+<h3 id="euler-lagrange-equations">8.2 Euler-Lagrange Equations</h3>
+<p>Varying with respect to $psi^*$ and requiring $delta S = 0$ yields:</p>
+<p>$ (partial cal(L))/(partial psi^*) - nabla dot.op (partial cal(L))/(partial(nabla psi^*)) - partial/(partial t) (partial cal(L))/(partial dot(psi)^*) = 0 $</p>
+<p>Substituting the Lagrangian (18) and simplifying (see Appendix B):</p>
+<p>$ i planck (partial psi)/(partial t) = - (planck^2)/(2 m) nabla^2 psi + V psi $</p>
+<p>We recover the Schrödinger equation from a variational principle, confirming that <strong>quantum mechanics is a field theory</strong> where $psi$ is the field variable.</p>
+<h2 id="interactive-visualization-from-classical-to-quantum">9. Interactive Visualization: From Classical to Quantum</h2>
+<p>The simulation below shows the transition from classical particle trajectories to quantum wave functions. Adjust $planck$ to see how quantum effects emerge.</p>
+<div class="demo" data-src="classical-to-quantum.js"></div>
+<p><strong>Key Observations</strong>:</p>
+<ol type="1">
+<li><strong>Large $planck$</strong>: Strong wave behavior, significant spreading, interference patterns</li>
+<li><strong>Small $planck$</strong>: Wave packet follows classical trajectory closely</li>
+<li><strong>Classical limit</strong> ($planck -> 0$): Wave packet becomes a point particle</li>
+</ol>
+<h2 id="connection-to-the-correspondence-principle">10. Connection to the Correspondence Principle</h2>
+<h3 id="the-wkb-approximation">10.1 The WKB Approximation</h3>
+<p>In the semiclassical regime, we can use the <strong>WKB (Wentzel-Kramers-Brillouin) approximation</strong>:</p>
+<p>$ psi(upright(bold(r))) = A(upright(bold(r))) e^(i S(upright(bold(r))) \/ planck) wide bold((19)) $</p>
+<p>Substituting into the time-independent Schrödinger equation and separating real and imaginary parts yields:</p>
+<p><strong>Real part</strong> (leading order in $planck$): $ (nabla S)^2 = 2 m(E - V) $</p>
+<p>This is exactly the Hamilton-Jacobi equation! The classical action emerges as the phase of the quantum wave function.</p>
+<p><strong>Imaginary part</strong> (next order in $planck$): $ nabla^2 S + 2 (nabla A)/A dot.op nabla S = 0 $</p>
+<p>This gives a <strong>continuity equation</strong> for $|A|^2$, which relates to probability conservation.</p>
+<h3 id="bohrs-correspondence-principle">10.2 Bohr’s Correspondence Principle</h3>
+<p>As quantum numbers become large (high energy, large spatial extent), quantum mechanics must reduce to classical mechanics. Our derivation shows this explicitly:</p>
+<ul>
+<li>Quantum: $i planck (partial psi)/(partial t) = hat(H) psi$</li>
+<li>Classical limit ($planck -> 0$): Hamilton-Jacobi equation</li>
+</ul>
+<p>The Schrödinger equation <strong>interpolates</strong> between the wave equation (for small $planck$, quantum regime) and the Hamilton-Jacobi equation (for large $planck$, classical regime).</p>
+<h2 id="physical-interpretation-of-the-wave-function">11. Physical Interpretation of the Wave Function</h2>
+<h3 id="borns-probability-interpretation">11.1 Born’s Probability Interpretation</h3>
+<p>Max Born (1926) proposed that $|psi(upright(bold(r)) , t)|^2$ represents the <strong>probability density</strong> for finding the particle at position $upright(bold(r))$ at time $t$:</p>
+<p>$ P(upright(bold(r)) , t) =|psi(upright(bold(r)) , t)|^2 = psi^* psi wide bold((20)) $</p>
+<p>This requires normalization:</p>
+<p>$ integral_(-infinity)^infinity|psi(upright(bold(r)) , t)|^2 thin d^3 r = 1 wide bold((21)) $</p>
+<h3 id="probability-current">11.2 Probability Current</h3>
+<p>From the Schrödinger equation, we can derive a continuity equation:</p>
+<p>$ partial/(partial t)|psi|^2 + nabla dot.op upright(bold(j)) = 0 wide bold((22)) $</p>
+<p>where the <strong>probability current</strong> is:</p>
+<p>$ upright(bold(j)) = planck/(2 m i) (psi^* nabla psi - psi nabla psi^*) = planck/m "Im" (psi^* nabla psi) wide bold((23)) $</p>
+<p>This shows that probability is conserved locally, just like charge or mass in classical physics.</p>
+<h3 id="momentum-and-the-phase-gradient">11.3 Momentum and the Phase Gradient</h3>
+<p>The local momentum density is related to the gradient of the phase:</p>
+<p>$ upright(bold(p)) (upright(bold(r))) = nabla S(upright(bold(r))) = planck nabla phi.alt(upright(bold(r))) $</p>
+<p>where $phi.alt = S \/ planck$ is the phase. This connects:</p>
+<ul>
+<li>Classical mechanics: $upright(bold(p)) = nabla S$</li>
+<li>Quantum mechanics: $chevron.l upright(bold(p)) chevron.r = - i planck integral psi^* nabla psi thin d^3 r$</li>
+</ul>
+<h2 id="example-solutions">12. Example Solutions</h2>
+<h3 id="free-particle">12.1 Free Particle</h3>
+<p>For $V = 0$, the Schrödinger equation becomes:</p>
+<p>$ i planck (partial psi)/(partial t) = - (planck^2)/(2 m) nabla^2 psi $</p>
+<p>Plane wave solutions:</p>
+<p>$ psi(upright(bold(r)) , t) = A e^(i(upright(bold(k)) dot.op upright(bold(r)) - omega t)) wide bold((24)) $</p>
+<p>with dispersion relation:</p>
+<p>$ E = planck omega = (planck^2 k^2)/(2 m) = (p^2)/(2 m) $</p>
+<p>This confirms de Broglie’s relations: $p = planck k$ and $E = planck omega$.</p>
+<h3 id="particle-in-a-box">12.2 Particle in a Box</h3>
+<p>For an infinite square well with $V = 0$ for $0 < x < L$ and $V = infinity$ elsewhere:</p>
+<p>$ psi_n (x) = sqrt(2/L) sin((n pi x)/L), quad E_n = (n^2 pi^2 planck^2)/(2 m L^2) wide bold((25)) $</p>
+<p><strong>Quantization</strong> emerges naturally: only discrete energies are allowed due to boundary conditions.</p>
+<h3 id="harmonic-oscillator">12.3 Harmonic Oscillator</h3>
+<p>For $V = 1/2 m omega^2 x^2$:</p>
+<p>$ E_n = planck omega(n + 1/2), quad n = 0, 1, 2, ... wide bold((26)) $</p>
+<p>The zero-point energy $E_0 = 1/2 planck omega$ has no classical analog — a purely quantum effect arising from the uncertainty principle.</p>
+<h2 id="the-path-integral-formulation-preview">13. The Path Integral Formulation (Preview)</h2>
+<h3 id="feynmans-approach">13.1 Feynman’s Approach</h3>
+<p>Richard Feynman showed that the wave function can be computed by summing over <strong>all possible paths</strong>:</p>
+<p>$ psi(upright(bold(r))_B , t_B) = integral cal(D) [upright(bold(r)) (t)] thin e^(i S [upright(bold(r)) (t)] \/ planck) psi(upright(bold(r))_A , t_A) wide bold((27)) $</p>
+<p>where $S [upright(bold(r)) (t)] = integral L thin d t$ is the classical action functional.</p>
+<p>This formulation makes Hamilton’s analogy explicit: the phase of each path contribution is $S \/ planck$, directly connecting to our wave function ansatz (6).</p>
+<h3 id="stationary-phase-approximation">13.2 Stationary Phase Approximation</h3>
+<p>In the classical limit $planck -> 0$, the integral is dominated by paths where $delta S = 0$ — precisely the classical trajectory. This is the <strong>principle of stationary phase</strong>.</p>
+<p>For finite $planck$, nearby paths contribute with different phases, creating quantum interference and wave phenomena.</p>
+<h2 id="conclusion">14. Conclusion</h2>
+<p>We have derived the Schrödinger equation from first principles, starting with Hamilton’s optics-mechanics analogy and the Hamilton-Jacobi equation. The key steps were:</p>
+<ol type="1">
+<li><p><strong>Hamilton-Jacobi equation</strong>: Classical particles satisfy $(partial S)/(partial t) + ((nabla S)^2)/(2 m) + V = 0$</p></li>
+<li><p><strong>Wave ansatz</strong>: Inspired by optics, we proposed $psi = A e^(i S \/ planck)$</p></li>
+<li><p><strong>Classical limit</strong>: Required that surfaces of constant phase match surfaces of constant action</p></li>
+<li><p><strong>Wave equation</strong>: Computing derivatives and taking the classical limit yielded the Schrödinger equation</p></li>
+<li><p><strong>Variational principle</strong>: Confirmed the result by requiring $delta S [psi] = 0$</p></li>
+</ol>
+<p>The Schrödinger equation is not arbitrary — it emerges necessarily from:</p>
+<ul>
+<li>De Broglie’s matter waves: $lambda = h \/ p$</li>
+<li>Hamilton’s optics-mechanics analogy</li>
+<li>The correspondence principle: quantum → classical as $planck -> 0$</li>
+</ul>
+<p><strong>Key insights</strong>:</p>
+<ul>
+<li>Quantum mechanics is a <strong>wave theory</strong> of matter</li>
+<li>The phase of the wave function is the classical action divided by $planck$</li>
+<li>Operators replace classical observables: $upright(bold(p)) -> - i planck nabla$, $E -> i planck partial/(partial t)$</li>
+<li>Probability interpretation emerges from the wave nature and Born’s postulate</li>
+</ul>
+<p>The equation $i planck (partial psi)/(partial t) = hat(H) psi$ is as fundamental to quantum mechanics as Newton’s $F = m a$ is to classical mechanics — but it describes waves in an abstract Hilbert space rather than particles in physical space.</p>
+<h2 id="appendix-a-detailed-laplacian-calculation">Appendix A: Detailed Laplacian Calculation</h2>
+<p>Starting from equation (7):</p>
+<p>$ nabla psi = [nabla A + i/planck A nabla S] e^(i S \/ planck) $</p>
+<p>The Laplacian is:</p>
+<p>$ nabla^2 psi = nabla dot.op (nabla psi) $</p>
+<p>Expanding using the product rule:</p>
+<p>$ nabla^2 psi = nabla dot.op [(nabla A + i/planck A nabla S) e^(i S \/ planck)] $</p>
+<p>$ = [nabla^2 A + i/planck nabla A dot.op nabla S + i/planck A nabla^2 S + i/planck nabla S dot.op nabla A - 1/(planck^2) A(nabla S)^2] e^(i S \/ planck) $</p>
+<p>Combining like terms:</p>
+<p>$ nabla^2 psi = [nabla^2 A + (2 i)/planck nabla A dot.op nabla S + i/planck A nabla^2 S - 1/(planck^2) A(nabla S)^2] e^(i S \/ planck) $</p>
+<h2 id="appendix-b-variational-derivation-details">Appendix B: Variational Derivation Details</h2>
+<p>The quantum Lagrangian density is:</p>
+<p>$ cal(L) = (i planck)/2 (psi^* dot(psi) - psi dot(psi)^*) - (planck^2)/(2 m)|nabla psi|^2 - V|psi|^2 $</p>
+<p>Computing the functional derivatives:</p>
+<p>$ (partial cal(L))/(partial psi^*) = (i planck)/2 dot(psi) - V psi $</p>
+<p>$ (partial cal(L))/(partial(nabla psi^*)) = - (planck^2)/(2 m) nabla psi $</p>
+<p>$ (partial cal(L))/(partial dot(psi)^*) = - (i planck)/2 psi $</p>
+<p>The Euler-Lagrange equation:</p>
+<p>$ (partial cal(L))/(partial psi^*) - nabla dot.op (partial cal(L))/(partial(nabla psi^*)) - partial/(partial t) (partial cal(L))/(partial dot(psi)^*) = 0 $</p>
+<p>Substituting:</p>
+<p>$ (i planck)/2 dot(psi) - V psi + (planck^2)/(2 m) nabla^2 psi + (i planck)/2 dot(psi) = 0 $</p>
+<p>Simplifying:</p>
+<p>$ i planck dot(psi) = - (planck^2)/(2 m) nabla^2 psi + V psi $</p>
+<p>This is the Schrödinger equation.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li><p>Schrödinger, E. (1926). “An Undulatory Theory of the Mechanics of Atoms and Molecules.” <em>Physical Review</em> 28(6): 1049–1070.</p></li>
+<li><p>de Broglie, L. (1924). “Recherches sur la théorie des quanta” (Researches on the quantum theory). PhD thesis, University of Paris.</p></li>
+<li><p>Dirac, P. A. M. (1930). <em>The Principles of Quantum Mechanics</em>. Oxford University Press.</p></li>
+<li><p>Feynman, R. P., Hibbs, A. R. (1965). <em>Quantum Mechanics and Path Integrals</em>. McGraw-Hill.</p></li>
+<li><p>Landau, L. D., Lifshitz, E. M. (1977). <em>Quantum Mechanics: Non-Relativistic Theory</em> (3rd ed.). Pergamon Press.</p></li>
+<li><p>Goldstein, H., Poole, C., Safko, J. (2002). <em>Classical Mechanics</em> (3rd ed.). Addison-Wesley. Chapter 10: Hamilton-Jacobi Theory.</p></li>
+<li><p>Griffiths, D. J., Schroeter, D. F. (2018). <em>Introduction to Quantum Mechanics</em> (3rd ed.). Cambridge University Press.</p></li>
+<li><p>Bohm, D. (1952). “A Suggested Interpretation of the Quantum Theory in Terms of ‘Hidden’ Variables.” <em>Physical Review</em> 85(2): 166–193.</p></li>
+</ol>
+<hr>
+<p><em>Questions or corrections? Email me at adfield@wpi.edu</em></p>
+
+</article>
+</main>
+<footer>
+<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/feed.xml">RSS</a></p>
+</footer>
+</body>
+</html>

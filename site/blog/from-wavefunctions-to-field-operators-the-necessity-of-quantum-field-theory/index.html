@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Wavefunctions to Field Operators: The Necessity of Quantum Field Theory — Adam Field</title>
+<meta name="description" content="Why single-particle quantum mechanics fails at high energies, and how promoting wavefunctions to field operators resolves the crisis. A rigorous bridge from Schrödinger to Klein-Gordon.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field — Blog">
+</head>
+<body>
+<header>
+<a class="name" href="/">Adam Field</a>
+<nav><a href="/blog/">Blog</a> <a href="/sims/">Simulations</a> <a href="/cv.pdf">CV</a></nav>
+</header>
+<main>
+<article>
+<h1>From Wavefunctions to Field Operators: The Necessity of Quantum Field Theory</h1>
+<p class="byline"><time datetime="2025-12-04">December 4, 2025</time></p>
+
+<h2 id="abstract">Abstract</h2>
+<p>The Schrödinger equation successfully describes single particles, but special relativity combined with quantum mechanics demands something more fundamental: <strong>quantum field theory</strong>. When particle creation and annihilation become possible, the fixed-particle-number wavefunction $psi(upright(bold(r)) , t)$ fails. We derive how promoting the wavefunction to a field operator $hat(phi.alt) (x, t)$ resolves this crisis, work through canonical quantization of the free scalar field, and compute the Feynman propagator from first principles. This framework provides the essential foundation for quantizing gravitational waves.</p>
+<h2 id="the-crisis-why-single-particle-quantum-mechanics-fails">1. The Crisis: Why Single-Particle Quantum Mechanics Fails</h2>
+<h3 id="multi-particle-wavefunctions-and-combinatorial-explosion">1.1 Multi-Particle Wavefunctions and Combinatorial Explosion</h3>
+<p>In the Schrödinger formulation, we describe $N$ identical particles with a wavefunction:</p>
+<p>$ Psi(upright(bold(r))_1 , upright(bold(r))_2 , ..., upright(bold(r))_N , t) wide bold((1)) $</p>
+<p>For bosons, we must symmetrize; for fermions, antisymmetrize. Even for $N = 2$ particles, this is cumbersome. For $N = 10^23$ (macroscopic matter), it’s intractable.</p>
+<p><strong>But there’s a deeper problem</strong>: $N$ itself is not fixed.</p>
+<h3 id="particle-creation-and-annihilation">1.2 Particle Creation and Annihilation</h3>
+<p>Special relativity introduces Einstein’s mass-energy equivalence:</p>
+<p>$ E = m c^2 wide bold((2)) $</p>
+<p>If we have enough energy concentrated in a small region, we can create particle-antiparticle pairs. For example:</p>
+<ul>
+<li><strong>Photon pair production</strong>: $gamma -> e^+ + e^-$ (if $E_gamma > 2 m_e c^2$)</li>
+<li><strong>Pion decay</strong>: $pi^0 -> gamma + gamma$</li>
+<li><strong>Collision processes</strong>: $e^+ + e^- -> mu^+ + mu^-$</li>
+</ul>
+<p>At energies comparable to rest masses ($E ~ m c^2$), particle number becomes <strong>dynamical</strong>. A fixed-$N$ wavefunction $Psi(upright(bold(r))_1 , ..., upright(bold(r))_N , t)$ cannot describe these processes.</p>
+<p><strong>The fundamental issue</strong>: We need a formalism where:</p>
+<ol type="1">
+<li>Particle number is not fixed a priori</li>
+<li>Creation and annihilation are natural operations</li>
+<li>Special relativity is manifest (covariant formulation)</li>
+</ol>
+<h3 id="the-resolution-quantum-fields">1.3 The Resolution: Quantum Fields</h3>
+<p>The solution is to promote the wavefunction from a function of particle positions to an <strong>operator-valued field</strong>:</p>
+<p>$ psi(upright(bold(r)) , t) quad --> quad hat(phi.alt) (x^mu) = hat(phi.alt) (upright(bold(r)) , t) wide bold((3)) $</p>
+<p>Just as a classical field (like electromagnetic $upright(bold(E)) (upright(bold(r)) , t)$) assigns a value at each point in space, a quantum field assigns an <strong>operator</strong> at each spacetime point. These operators will create and annihilate particles.</p>
+<p><strong>Key conceptual shift</strong>:</p>
+<ul>
+<li><strong>Before</strong>: Particles are fundamental; wavefunctions describe their probability distributions</li>
+<li><strong>After</strong>: Fields are fundamental; particles are excitations (quanta) of the field</li>
+</ul>
+<p>This is <strong>quantum field theory</strong> (QFT).</p>
+<h2 id="classical-field-theory-the-klein-gordon-field">2. Classical Field Theory: The Klein-Gordon Field</h2>
+<p>Before quantizing, we need the classical field theory. We’ll use the <strong>scalar field</strong> $phi.alt(x)$ as the simplest example.</p>
+<h3 id="the-lagrangian-density">2.1 The Lagrangian Density</h3>
+<p>By analogy with mechanics, we start with a Lagrangian. For fields, we use a <strong>Lagrangian density</strong> $cal(L)$:</p>
+<p>$ S = integral cal(L) (phi.alt, partial_mu phi.alt) thin d^4 x wide bold((4)) $</p>
+<p>where $d^4 x = d t thin d^3 upright(bold(r))$ and $partial_mu = (partial_t , nabla)$.</p>
+<p>For a <strong>free</strong> (non-interacting) <strong>real</strong> scalar field of mass $m$, the Lagrangian density is:</p>
+<p>$ boxed(cal(L) = 1/2 (partial_mu phi.alt)(partial^mu phi.alt) - 1/2 m^2 phi.alt^2) wide bold((5)) $</p>
+<p>Let’s unpack this:</p>
+<ul>
+<li>$(partial_mu phi.alt)(partial^mu phi.alt) = (partial_t phi.alt)^2 -(nabla phi.alt)^2$ (Lorentz-invariant kinetic term)</li>
+<li>$-1/2 m^2 phi.alt^2$ (mass term, potential energy)</li>
+</ul>
+<p><strong>Why this form?</strong> It’s the simplest Lorentz-invariant Lagrangian with at most two derivatives.</p>
+<h3 id="euler-lagrange-equation">2.2 Euler-Lagrange Equation</h3>
+<p>The action is stationary under field variations $delta phi.alt$:</p>
+<p>$ delta S = 0 quad => quad (partial cal(L))/(partial phi.alt) - partial_mu ((partial cal(L))/(partial(partial_mu phi.alt))) = 0 wide bold((6)) $</p>
+<p>Computing the derivatives:</p>
+<p>$ (partial cal(L))/(partial phi.alt) = - m^2 phi.alt $</p>
+<p>$ (partial cal(L))/(partial(partial_mu phi.alt)) = partial^mu phi.alt $</p>
+<p>Substituting into (6):</p>
+<p>$ -m^2 phi.alt - partial_mu (partial^mu phi.alt) = 0 $</p>
+<p>$ boxed((square + m^2) phi.alt = 0) wide bold((7)) $</p>
+<p>where $square = partial_mu partial^mu = partial_t^2 - nabla^2$ is the d’Alembertian. This is the <strong>Klein-Gordon equation</strong>—the relativistic generalization of the Schrödinger equation.</p>
+<h3 id="canonical-momentum">2.3 Canonical Momentum</h3>
+<p>The canonical momentum conjugate to $phi.alt$ is:</p>
+<p>$ pi(upright(bold(r)) , t) = (partial cal(L))/(partial(partial_t phi.alt)) = partial_t phi.alt wide bold((8)) $</p>
+<p>The Hamiltonian density is then:</p>
+<p>$ cal(H) = pi partial_t phi.alt - cal(L) = 1/2 pi^2 + 1/2 (nabla phi.alt)^2 + 1/2 m^2 phi.alt^2 wide bold((9)) $</p>
+<h2 id="mode-expansion-fields-as-infinite-harmonic-oscillators">3. Mode Expansion: Fields as Infinite Harmonic Oscillators</h2>
+<h3 id="plane-wave-solutions">3.1 Plane Wave Solutions</h3>
+<p>The Klein-Gordon equation (7) has plane wave solutions:</p>
+<p>$ phi.alt_k (x) = e^(-i k dot.op x) = e^(-i(k^0 t - upright(bold(k)) dot.op upright(bold(r)))) wide bold((10)) $</p>
+<p>Substituting into (7):</p>
+<p>$ (- k^2 + m^2) e^(-i k dot.op x) = 0 $</p>
+<p>This requires the <strong>dispersion relation</strong>:</p>
+<p>$ k^2 = m^2 quad => quad k^0 = omega_upright(bold(k)) equiv sqrt(upright(bold(k))^2 + m^2) wide bold((11)) $</p>
+<p>where $k^0 = omega_upright(bold(k)) \/ c$ in natural units ($c = planck = 1$).</p>
+<h3 id="general-solution-via-fourier-decomposition">3.2 General Solution via Fourier Decomposition</h3>
+<p>Since the Klein-Gordon equation is linear, the general solution is a superposition:</p>
+<p>$ phi.alt(upright(bold(r)) , t) = integral (d^3 upright(bold(k)))/((2 pi)^3) 1/sqrt(2 omega_upright(bold(k))) [a(upright(bold(k))) e^(-i omega_upright(bold(k)) t + i upright(bold(k)) dot.op upright(bold(r))) + a^* (upright(bold(k))) e^(i omega_upright(bold(k)) t - i upright(bold(k)) dot.op upright(bold(r)))] wide bold((12)) $</p>
+<p><strong>Notes</strong>:</p>
+<ul>
+<li>The factor $1 \/ sqrt(2 omega_upright(bold(k)))$ ensures nice normalization (Lorentz-invariant measure)</li>
+<li>$a(upright(bold(k)))$ and $a^* (upright(bold(k)))$ are complex coefficients</li>
+<li>The first term: positive frequency (particle), second term: negative frequency (antiparticle)</li>
+</ul>
+<h3 id="hamiltonian-in-terms-of-modes">3.3 Hamiltonian in Terms of Modes</h3>
+<p>Substituting (12) into the Hamiltonian (9) and integrating over space (details in Appendix A):</p>
+<p>$ H = integral d^3 upright(bold(r)) thin cal(H) = integral (d^3 upright(bold(k)))/((2 pi)^3) omega_upright(bold(k)) a^* (upright(bold(k))) a(upright(bold(k))) + "(zero-point energy)" wide bold((13)) $</p>
+<p><strong>Interpretation</strong>: Each mode $upright(bold(k))$ contributes energy $omega_upright(bold(k))|a(upright(bold(k)))|^2$. This looks exactly like an <strong>infinite collection of harmonic oscillators</strong>!</p>
+<h2 id="canonical-quantization-promoting-fields-to-operators">4. Canonical Quantization: Promoting Fields to Operators</h2>
+<h3 id="quantization-prescription">4.1 Quantization Prescription</h3>
+<p>To quantize, we promote fields and momenta to operators and impose <strong>equal-time canonical commutation relations</strong>:</p>
+<p>$ boxed([hat(phi.alt) (upright(bold(r)) , t), hat(pi) (upright(bold(r))' , t)] = i planck delta^3 (upright(bold(r)) - upright(bold(r))')) wide bold((14)) $</p>
+<p>$ [hat(phi.alt) (upright(bold(r)) , t), hat(phi.alt) (upright(bold(r))' , t)] = 0, quad [hat(pi) (upright(bold(r)) , t), hat(pi) (upright(bold(r))' , t)] = 0 wide bold((15)) $</p>
+<p>(Setting $planck = 1$ from now on.)</p>
+<p>This is the field-theoretic analog of $[hat(x) , hat(p)] = i planck$ for a single particle.</p>
+<h3 id="mode-operators">4.2 Mode Operators</h3>
+<p>We promote $a(upright(bold(k)))$ to an operator $hat(a) (upright(bold(k)))$:</p>
+<p>$ hat(phi.alt) (upright(bold(r)) , t) = integral (d^3 upright(bold(k)))/((2 pi)^3) 1/sqrt(2 omega_upright(bold(k))) [hat(a) (upright(bold(k))) e^(-i omega_upright(bold(k)) t + i upright(bold(k)) dot.op upright(bold(r))) + hat(a)^dagger (upright(bold(k))) e^(i omega_upright(bold(k)) t - i upright(bold(k)) dot.op upright(bold(r)))] wide bold((16)) $</p>
+<p>Note: $hat(a)^dagger (upright(bold(k)))$ (adjoint) replaces $a^* (upright(bold(k)))$ since we now have operators.</p>
+<h3 id="commutation-relations-for-creationannihilation-operators">4.3 Commutation Relations for Creation/Annihilation Operators</h3>
+<p>To satisfy (14), we need (derivation in Appendix B):</p>
+<p>$ boxed([hat(a) (upright(bold(k))), hat(a)^dagger (upright(bold(k))')] = (2 pi)^3 delta^3 (upright(bold(k)) - upright(bold(k))')) wide bold((17)) $</p>
+<p>$ [hat(a) (upright(bold(k))), hat(a) (upright(bold(k))')] = 0, quad [hat(a)^dagger (upright(bold(k))), hat(a)^dagger (upright(bold(k))')] = 0 wide bold((18)) $</p>
+<p>These are exactly the commutation relations for harmonic oscillator creation and annihilation operators!</p>
+<h3 id="particle-interpretation">4.4 Particle Interpretation</h3>
+<p>Define the <strong>number operator</strong>:</p>
+<p>$ hat(N)_upright(bold(k)) = hat(a)^dagger (upright(bold(k))) hat(a) (upright(bold(k))) wide bold((19)) $</p>
+<p>Using (17), we can show:</p>
+<p>$ [hat(N)_upright(bold(k)) , hat(a)^dagger (upright(bold(k)))] = hat(a)^dagger (upright(bold(k))), quad [hat(N)_upright(bold(k)) , hat(a) (upright(bold(k)))] = - hat(a) (upright(bold(k))) wide bold((20)) $</p>
+<p><strong>Interpretation</strong>:</p>
+<ul>
+<li>$hat(a)^dagger (upright(bold(k)))$ <strong>creates</strong> a particle with momentum $upright(bold(k))$</li>
+<li>$hat(a) (upright(bold(k)))$ <strong>annihilates</strong> a particle with momentum $upright(bold(k))$</li>
+<li>$hat(N)_upright(bold(k))$ counts particles in mode $upright(bold(k))$</li>
+</ul>
+<h3 id="fock-space-the-vacuum-and-multi-particle-states">4.5 Fock Space: The Vacuum and Multi-Particle States</h3>
+<p>We build states by acting on the <strong>vacuum</strong> $|0 chevron.r$ (no particles):</p>
+<p>$ hat(a) (upright(bold(k)))|0 chevron.r = 0 quad "for all " upright(bold(k)) wide bold((21)) $</p>
+<p><strong>One-particle states</strong>:</p>
+<p>$ |upright(bold(k)) chevron.r = hat(a)^dagger (upright(bold(k)))|0 chevron.r wide bold((22)) $</p>
+<p><strong>Two-particle states</strong>:</p>
+<p>$ |upright(bold(k))_1 , upright(bold(k))_2 chevron.r = hat(a)^dagger (upright(bold(k))_1) hat(a)^dagger (upright(bold(k))_2)|0 chevron.r wide bold((23)) $</p>
+<p>And so on. This is <strong>Fock space</strong>—the direct sum of all $n$-particle Hilbert spaces.</p>
+<h3 id="hamiltonian-and-energy">4.6 Hamiltonian and Energy</h3>
+<p>The quantum Hamiltonian becomes (dropping the zero-point energy):</p>
+<p>$ boxed(hat(H) = integral (d^3 upright(bold(k)))/((2 pi)^3) omega_upright(bold(k)) hat(a)^dagger (upright(bold(k))) hat(a) (upright(bold(k)))) wide bold((24)) $</p>
+<p>Acting on a state:</p>
+<p>$ hat(H)|upright(bold(k)) chevron.r = omega_upright(bold(k))|upright(bold(k)) chevron.r $</p>
+<p>So a one-particle state has energy $omega_upright(bold(k)) = sqrt(upright(bold(k))^2 + m^2)$—exactly the relativistic energy-momentum relation!</p>
+<h2 id="interactive-demonstration-mode-expansion-and-particle-states">5. Interactive Demonstration: Mode Expansion and Particle States</h2>
+<p>The simulation below shows how field excitations correspond to particle states. Adjust the occupation numbers to see multi-particle configurations.</p>
+<div class="demo" data-src="field-modes-demo.js"></div>
+<h2 id="the-feynman-propagator-amplitude-for-particle-propagation">6. The Feynman Propagator: Amplitude for Particle Propagation</h2>
+<h3 id="definition-and-physical-meaning">6.1 Definition and Physical Meaning</h3>
+<p>The <strong>Feynman propagator</strong> is the time-ordered two-point correlation function:</p>
+<p>$ boxed(Delta_F (x - y) = chevron.l 0|T [hat(phi.alt) (x) hat(phi.alt) (y)]|0 chevron.r) wide bold((25)) $</p>
+<p>where $T$ is the <strong>time-ordering operator</strong>:</p>
+<p>$ T [hat(phi.alt) (x) hat(phi.alt) (y)] = cases(hat(phi.alt) (x) hat(phi.alt) (y) & t_x > t_y, hat(phi.alt) (y) hat(phi.alt) (x) & t_y > t_x) wide bold((26)) $</p>
+<p><strong>Physical interpretation</strong>: $Delta_F (x - y)$ is the amplitude for a particle to propagate from spacetime point $y$ to point $x$. It’s the fundamental object in calculating scattering processes.</p>
+<h3 id="derivation-inserting-mode-expansion">6.2 Derivation: Inserting Mode Expansion</h3>
+<p>Substitute the mode expansion (16) into (25). For $t_x > t_y$:</p>
+<p>$ Delta_F (x - y) = chevron.l 0|hat(phi.alt) (x) hat(phi.alt) (y)|0 chevron.r $</p>
+<p>$ = integral (d^3 upright(bold(k)))/((2 pi)^3) (d^3 upright(bold(k))')/((2 pi)^3) 1/sqrt(4 omega_upright(bold(k)) omega_(upright(bold(k))')) chevron.l 0|[hat(a) (upright(bold(k))) e^(-i k dot.op x) + hat(a)^dagger (upright(bold(k))) e^(i k dot.op x)] [hat(a) (upright(bold(k))') e^(-i k' dot.op y) + hat(a)^dagger (upright(bold(k))') e^(i k' dot.op y)]|0 chevron.r $</p>
+<p>Most terms vanish since $hat(a) (upright(bold(k)))|0 chevron.r = 0$. Only the cross-term $hat(a) (upright(bold(k))) hat(a)^dagger (upright(bold(k))')$ survives:</p>
+<p>$ = integral (d^3 upright(bold(k)))/((2 pi)^3) (d^3 upright(bold(k))')/((2 pi)^3) 1/sqrt(4 omega_upright(bold(k)) omega_(upright(bold(k))')) e^(-i k dot.op x) e^(i k' dot.op y) chevron.l 0|[hat(a) (upright(bold(k))), hat(a)^dagger (upright(bold(k))')]|0 chevron.r $</p>
+<p>Using $[hat(a) (upright(bold(k))), hat(a)^dagger (upright(bold(k))')] = (2 pi)^3 delta^3 (upright(bold(k)) - upright(bold(k))')$:</p>
+<p>$ = integral (d^3 upright(bold(k)))/((2 pi)^3) 1/(2 omega_upright(bold(k))) e^(-i k dot.op (x - y)) $</p>
+<p>For $t_y > t_x$, a similar calculation gives the same result. Extending to four-momentum integration:</p>
+<p>$ boxed(Delta_F (x - y) = integral (d^4 k)/((2 pi)^4) i/(k^2 - m^2 + i epsilon.alt) e^(-i k dot.op (x - y))) wide bold((27)) $</p>
+<p>where $k^2 = (k^0)^2 - upright(bold(k))^2$ and $i epsilon.alt$ is a small imaginary part prescribing pole integration.</p>
+<h3 id="momentum-space-propagator">6.3 Momentum Space Propagator</h3>
+<p>Taking the Fourier transform, the propagator in momentum space is simply:</p>
+<p>$ boxed(tilde(Delta)_F (k) = i/(k^2 - m^2 + i epsilon.alt)) wide bold((28)) $</p>
+<p>This is the fundamental Green’s function for the Klein-Gordon equation. When we quantize gravitational waves, we’ll derive an analogous propagator $D_(mu nu, alpha beta) (k)$ with tensor indices.</p>
+<h3 id="poles-and-physical-interpretation">6.4 Poles and Physical Interpretation</h3>
+<p>The denominator $k^2 - m^2$ has poles at:</p>
+<p>$ k^0 = plus.minus omega_upright(bold(k)) = plus.minus sqrt(upright(bold(k))^2 + m^2) $</p>
+<ul>
+<li><strong>Positive energy pole</strong> ($k^0 = + omega_upright(bold(k))$): Forward-propagating particle</li>
+<li><strong>Negative energy pole</strong> ($k^0 = - omega_upright(bold(k))$): Backward-propagating antiparticle</li>
+</ul>
+<p>The $i epsilon.alt$ prescription ensures causality: it determines how to integrate around these poles in the complex $k^0$ plane.</p>
+<h2 id="interactive-visualization-the-propagator">7. Interactive Visualization: The Propagator</h2>
+<p>The simulation below visualizes the propagator in both position and momentum space.</p>
+<div class="demo" data-src="propagator-demo.js"></div>
+<h2 id="why-this-matters-for-gravitational-waves">8. Why This Matters for Gravitational Waves</h2>
+<h3 id="the-template-for-graviton-quantization">8.1 The Template for Graviton Quantization</h3>
+<p>Everything we’ve done provides the blueprint for quantizing gravity:</p>
+<ol type="1">
+<li><strong>Classical field</strong>: $g_(mu nu) = eta_(mu nu) + kappa h_(mu nu)$ (metric perturbation)</li>
+<li><strong>Lagrangian</strong>: Expand Einstein-Hilbert action to quadratic order in $h_(mu nu)$</li>
+<li><strong>Mode expansion</strong>: Decompose $h_(mu nu)$ into creation/annihilation operators</li>
+<li><strong>Propagator</strong>: Derive $D_(mu nu, alpha beta) (k)$ (tensor version of $Delta_F$)</li>
+</ol>
+<p><strong>Key differences</strong>:</p>
+<ul>
+<li>$h_(mu nu)$ is a tensor (10 components), not a scalar</li>
+<li>Gauge freedom complicates things (like Lorenz gauge in electromagnetism)</li>
+<li>Need to introduce ghost fields (Faddeev-Popov procedure)</li>
+</ul>
+<p>But the <strong>conceptual framework</strong> is identical.</p>
+<h3 id="from-free-fields-to-interactions">8.2 From Free Fields to Interactions</h3>
+<p>Our free field theory has:</p>
+<ul>
+<li>No particle creation/annihilation in physical processes (just in defining the vacuum)</li>
+<li>No scattering</li>
+</ul>
+<p>Real physics requires interactions. For gravity:</p>
+<p>$ cal(L)_"int" = cal(L)_3 (h^3) + cal(L)_4 (h^4) + dots.c $</p>
+<p>where $cal(L)_3$ gives 3-graviton vertices, $cal(L)_4$ gives 4-graviton vertices, etc. These come from expanding the Einstein-Hilbert action beyond quadratic order.</p>
+<p><strong>The renormalization problem</strong>: Each vertex carries derivatives $~ partial partial \/ kappa ~ E \/ M_"Planck"$. Loop integrals diverge increasingly badly at high orders. This is what we’ll explore in the blog series.</p>
+<h3 id="the-power-of-this-framework">8.3 The Power of This Framework</h3>
+<p>Even though we’ve only done free field theory, we’ve gained:</p>
+<ol type="1">
+<li><strong>Particle interpretation</strong>: Quanta of the field</li>
+<li><strong>Propagators</strong>: Basic building blocks of scattering calculations</li>
+<li><strong>Fock space</strong>: Proper treatment of multi-particle states</li>
+<li><strong>Lorentz covariance</strong>: Manifest in field formulation</li>
+</ol>
+<p>This is sufficient to:</p>
+<ul>
+<li>Compute tree-level graviton scattering (Blog 3)</li>
+<li>Derive Newton’s law from quantum gravity</li>
+<li>Understand power counting and non-renormalizability (Blog 5)</li>
+</ul>
+<h2 id="summary-and-next-steps">9. Summary and Next Steps</h2>
+<p>We’ve constructed quantum field theory from first principles:</p>
+<ol type="1">
+<li><strong>Motivation</strong>: Fixed-$N$ wavefunctions fail when particle creation is possible</li>
+<li><strong>Classical field</strong>: Klein-Gordon equation from Lorentz-invariant Lagrangian</li>
+<li><strong>Mode expansion</strong>: Field decomposes into harmonic oscillator modes</li>
+<li><strong>Quantization</strong>: Promote modes to creation/annihilation operators</li>
+<li><strong>Fock space</strong>: Build multi-particle states from vacuum</li>
+<li><strong>Propagator</strong>: Derived $Delta_F (x - y)$ as amplitude for particle propagation</li>
+</ol>
+<p><strong>Key equations to remember</strong>:</p>
+<p>$ hat(phi.alt) (x) = integral (d^3 upright(bold(k)))/((2 pi)^3) 1/sqrt(2 omega_upright(bold(k))) [hat(a) (upright(bold(k))) e^(-i k dot.op x) + hat(a)^dagger (upright(bold(k))) e^(i k dot.op x)] $</p>
+<p>$ [hat(a) (upright(bold(k))), hat(a)^dagger (upright(bold(k))')] = (2 pi)^3 delta^3 (upright(bold(k)) - upright(bold(k))') $</p>
+<p>$ tilde(Delta)_F (k) = i/(k^2 - m^2 + i epsilon.alt) $</p>
+<p><strong>Next blog</strong>: We’ll apply this framework to linearized gravity, expand the metric $g_(mu nu) = eta_(mu nu) + kappa h_(mu nu)$, and derive the graviton propagator $D_(mu nu, alpha beta) (k)$ from the Einstein-Hilbert action.</p>
+<h2 id="appendix-a-hamiltonian-calculation">Appendix A: Hamiltonian Calculation</h2>
+<p>Starting from (9) and substituting the mode expansion (12), we compute:</p>
+<p>$ H = integral d^3 upright(bold(r)) [1/2 pi^2 + 1/2 (nabla phi.alt)^2 + 1/2 m^2 phi.alt^2] $</p>
+<p>where $pi = partial_t phi.alt$. After Fourier transforming and using orthogonality:</p>
+<p>$ integral d^3 upright(bold(r)) thin e^(i(upright(bold(k)) - upright(bold(k))') dot.op upright(bold(r))) = (2 pi)^3 delta^3 (upright(bold(k)) - upright(bold(k))') $</p>
+<p>we find the cross-terms vanish and only diagonal terms survive:</p>
+<p>$ H = integral (d^3 upright(bold(k)))/((2 pi)^3) [(omega_upright(bold(k)))/2 (a(upright(bold(k))) a^* (upright(bold(k))) + a^* (upright(bold(k))) a(upright(bold(k))))] $</p>
+<p>Using $omega_upright(bold(k))^2 = upright(bold(k))^2 + m^2$ combines all terms into:</p>
+<p>$ H = integral (d^3 upright(bold(k)))/((2 pi)^3) omega_upright(bold(k)) a^* (upright(bold(k))) a(upright(bold(k))) + "(infinite constant)" $</p>
+<p>The infinite constant is the vacuum energy; we drop it (can be removed by normal ordering).</p>
+<h2 id="appendix-b-deriving-mode-commutators">Appendix B: Deriving Mode Commutators</h2>
+<p>We need to show that the commutator (17) follows from (14). Start with:</p>
+<p>$ [hat(phi.alt) (upright(bold(r)) , t), hat(pi) (upright(bold(r))' , t)] = i delta^3 (upright(bold(r)) - upright(bold(r))') $</p>
+<p>Substitute the mode expansions:</p>
+<p>$ hat(phi.alt) (upright(bold(r)) , t) = integral (d^3 upright(bold(k)))/((2 pi)^3) 1/sqrt(2 omega_upright(bold(k))) [hat(a) (upright(bold(k))) e^(i upright(bold(k)) dot.op upright(bold(r))) + hat(a)^dagger (upright(bold(k))) e^(-i upright(bold(k)) dot.op upright(bold(r)))] e^(-i omega_upright(bold(k)) t) $</p>
+<p>$ hat(pi) (upright(bold(r)) , t) = partial_t hat(phi.alt) = i integral (d^3 upright(bold(k)))/((2 pi)^3) sqrt((omega_upright(bold(k)))/2) [-hat(a) (upright(bold(k))) e^(i upright(bold(k)) dot.op upright(bold(r))) + hat(a)^dagger (upright(bold(k))) e^(-i upright(bold(k)) dot.op upright(bold(r)))] e^(-i omega_upright(bold(k)) t) $</p>
+<p>Computing the commutator and demanding it equals $i delta^3 (upright(bold(r)) - upright(bold(r))')$ yields:</p>
+<p>$ [hat(a) (upright(bold(k))), hat(a)^dagger (upright(bold(k))')] = (2 pi)^3 delta^3 (upright(bold(k)) - upright(bold(k))') $</p>
+<p>with $[hat(a) (upright(bold(k))), hat(a) (upright(bold(k))')] = 0$.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li><p>Peskin, M. E., &amp; Schroeder, D. V. (1995). <em>An Introduction to Quantum Field Theory</em>. Westview Press. Chapters 2-3.</p></li>
+<li><p>Weinberg, S. (1995). <em>The Quantum Theory of Fields, Volume I: Foundations</em>. Cambridge University Press. Chapter 5.</p></li>
+<li><p>Schwartz, M. D. (2014). <em>Quantum Field Theory and the Standard Model</em>. Cambridge University Press. Chapters 2-3, 6.</p></li>
+<li><p>Srednicki, M. (2007). <em>Quantum Field Theory</em>. Cambridge University Press. Chapters 3-6.</p></li>
+<li><p>Zee, A. (2010). <em>Quantum Field Theory in a Nutshell</em> (2nd ed.). Princeton University Press. Part I.</p></li>
+<li><p>Ryder, L. H. (1996). <em>Quantum Field Theory</em> (2nd ed.). Cambridge University Press. Chapters 4-5.</p></li>
+<li><p>Mandl, F., &amp; Shaw, G. (2010). <em>Quantum Field Theory</em> (2nd ed.). Wiley. Chapter 3.</p></li>
+<li><p>Tong, D. (2007). <em>Quantum Field Theory</em>. University of Cambridge Lecture Notes. http://www.damtp.cam.ac.uk/user/tong/qft.html</p></li>
+<li><p>Nick Heumann University. <em>Klein-Gordon and Feynman Propagators,Time Ordering (Peskin &amp; Schroeders Eq. 2.54 and 2.56 EXPLAINED)</em>. YouTube. https://www.youtube.com/watch?v=Naw79OPOerk</p></li>
+</ol>
+<hr>
+<p><em>Questions or corrections? Email me at adfield@wpi.edu</em></p>
+
+</article>
+</main>
+<footer>
+<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/feed.xml">RSS</a></p>
+</footer>
+</body>
+</html>

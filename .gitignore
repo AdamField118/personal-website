@@ -1,8 +1,6 @@
-.vscode
+# Build output (python3 build.py) and its Typst cache
+public/
+public.new/
+public.old/
+.math-cache/
 __pycache__/
-*.pyc
-
-# Backend secrets and local data (never commit)
-server/.env
-server/data/
-*.db

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deriving the Lorentz Force from First Principles — Adam Field</title>
+<meta name="description" content="A complete derivation of F = q(E + v×B) using Lagrangian and Hamiltonian mechanics, showing how electromagnetic forces emerge from minimal coupling to gauge potentials.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field — Blog">
+</head>
+<body>
+<header>
+<a class="name" href="/">Adam Field</a>
+<nav><a href="/blog/">Blog</a> <a href="/sims/">Simulations</a> <a href="/cv.pdf">CV</a></nav>
+</header>
+<main>
+<article>
+<h1>Deriving the Lorentz Force from First Principles</h1>
+<p class="byline"><time datetime="2025-11-25">November 25, 2025</time></p>
+
+<h2 id="introduction">Introduction</h2>
+<p>The Lorentz force law, $bold(F) = q(bold(E) + bold(v) times bold(B))$, describes how charged particles interact with electromagnetic fields. While often presented as a fundamental postulate, it can be derived systematically from the principle of stationary action using the Lagrangian formulation of classical mechanics.</p>
+<p>This derivation demonstrates one of the most beautiful aspects of theoretical physics: the deep connection between geometry (gauge potentials), symmetry (gauge invariance), and dynamics (equations of motion).</p>
+<h2 id="setting-up-the-problem">1. Setting Up the Problem</h2>
+<p>Consider a particle with:</p>
+<ul>
+<li>Mass: $m$</li>
+<li>Charge: $q$</li>
+<li>Position: $bold(r)(t)$</li>
+<li>Velocity: $bold(v)(t) = bold(dot(r))(t)$</li>
+</ul>
+<p>The electromagnetic field is described by two potentials:</p>
+<ul>
+<li><strong>Scalar potential</strong>: $phi.alt(bold(r), t)$</li>
+<li><strong>Vector potential</strong>: $bold(A)(bold(r), t)$</li>
+</ul>
+<p>These potentials are related to the physical fields by:</p>
+<p>$ bold(E) = - nabla phi.alt - (partial bold(A))/(partial t) $</p>
+<p>$ bold(B) = nabla times bold(A) $</p>
+<h2 id="the-lagrangian">2. The Lagrangian</h2>
+<h3 id="motivating-the-form">2.1 Motivating the Form</h3>
+<p>We seek a Lagrangian $L(bold(r), bold(v), t)$ that:</p>
+<ol type="1">
+<li>Reduces to the free particle when fields vanish: $L_0 = 1/2 m v^2$</li>
+<li>Is gauge invariant (physics unchanged under $phi.alt -> phi.alt - (partial chi)/(partial t)$, $bold(A) -> bold(A) + nabla chi$)</li>
+<li>Produces the correct equations of motion</li>
+</ol>
+<p>The scalar potential $phi.alt$ represents potential energy per unit charge, so we include $-q phi.alt$.</p>
+<p>The key insight is that magnetic forces are velocity-dependent. The simplest Lorentz-scalar coupling linear in velocity is $bold(v) dot.op bold(A)$.</p>
+<h3 id="the-lagrangian-of-a-charged-particle">2.2 The Lagrangian of a Charged Particle</h3>
+<p>$ boxed(L = 1/2 m v^2 - q phi.alt + q bold(v) dot.op bold(A)) $</p>
+<p>This is called <strong>minimal coupling</strong> to the electromagnetic field.</p>
+<h2 id="canonical-momentum">3. Canonical Momentum</h2>
+<p>The canonical momentum is defined by:</p>
+<p>$ bold(p) = (partial L)/(partial bold(v)) $</p>
+<p>Computing this:</p>
+<p>$ bold(p) = partial/(partial bold(v)) [1/2 m v^2 - q phi.alt + q bold(v) dot.op bold(A)] $</p>
+<p>Since $bold(A)$ depends on position and time but not velocity:</p>
+<p>$ boxed(bold(p) = m bold(v) + q bold(A)) $</p>
+<p><strong>Key observation</strong>: The canonical momentum differs from the mechanical momentum $m bold(v)$ by the electromagnetic contribution $q bold(A)$.</p>
+<h2 id="legendre-transform-to-the-hamiltonian">4. Legendre Transform to the Hamiltonian</h2>
+<h3 id="expressing-velocity-in-terms-of-canonical-momentum">4.1 Expressing Velocity in Terms of Canonical Momentum</h3>
+<p>From $bold(p) = m bold(v) + q bold(A)$:</p>
+<p>$ bold(v) = (bold(p) - q bold(A))/m $</p>
+<h3 id="the-legendre-transform">4.2 The Legendre Transform</h3>
+<p>The Hamiltonian is defined by:</p>
+<p>$ H = bold(p) dot.op bold(v) - L $</p>
+<p>Substituting the Lagrangian:</p>
+<p>$ H = bold(p) dot.op bold(v) -(1/2 m bold(v)^2 - q phi.alt + q bold(v) dot.op bold(A)) $</p>
+<p>$ H = bold(p) dot.op bold(v) - 1/2 m bold(v)^2 + q phi.alt - q bold(v) dot.op bold(A) $</p>
+<h3 id="substituting-the-expression-for-velocity">4.3 Substituting the Expression for Velocity</h3>
+<p>Now substitute $bold(v) = (bold(p) - q bold(A))/m$:</p>
+<p>$ H = bold(p) dot.op (bold(p) - q bold(A))/m - 1/2 m ((bold(p) - q bold(A))/m)^2 + q phi.alt - q (bold(p) - q bold(A))/m dot.op bold(A) $</p>
+<p>Expanding each term:</p>
+<p><strong>First term</strong>: $ (bold(p)^2 - q bold(p) dot.op bold(A))/m $</p>
+<p><strong>Second term</strong>: $ -((bold(p) - q bold(A))^2)/(2 m) = - (bold(p)^2 - 2 q bold(p) dot.op bold(A) + q^2 bold(A)^2)/(2 m) $</p>
+<p><strong>Fourth term</strong>: $ -(q bold(p) dot.op bold(A) - q^2 bold(A)^2)/m $</p>
+<p>Combining:</p>
+<p>$ H = (bold(p)^2)/m - (q bold(p) dot.op bold(A))/m - (bold(p)^2)/(2 m) + (q bold(p) dot.op bold(A))/m - (q^2 bold(A)^2)/(2 m) + q phi.alt - (q bold(p) dot.op bold(A))/m + (q^2 bold(A)^2)/m $</p>
+<p>Collecting like terms:</p>
+<p>$ H = (bold(p)^2)/(2 m) - (q bold(p) dot.op bold(A))/m + (q^2 bold(A)^2)/(2 m) + q phi.alt $</p>
+<p>This factors beautifully:</p>
+<p>$ boxed(H = ((bold(p) - q bold(A))^2)/(2 m) + q phi.alt) $</p>
+<h2 id="hamiltons-equations">5. Hamilton’s Equations</h2>
+<p>Hamilton’s equations in terms of canonical variables $(bold(r), bold(p))$ are:</p>
+<p>$ bold(dot(r)) = (partial H)/(partial bold(p)) , quad bold(dot(p)) = - (partial H)/(partial bold(r)) $</p>
+<h3 id="first-hamilton-equation-position-evolution">5.1 First Hamilton Equation (Position Evolution)</h3>
+<p>$ bold(dot(r)) = (partial H)/(partial bold(p)) = partial/(partial bold(p)) [((bold(p) - q bold(A))^2)/(2 m)] = (bold(p) - q bold(A))/m $</p>
+<p>This confirms:</p>
+<p>$ boxed(bold(v) = (bold(p) - q bold(A))/m) $</p>
+<p>The velocity equals the kinetic momentum $bold(pi) = bold(p) - q bold(A)$ divided by mass.</p>
+<h3 id="second-hamilton-equation-momentum-evolution">5.2 Second Hamilton Equation (Momentum Evolution)</h3>
+<p>$ bold(dot(p)) = - (partial H)/(partial bold(r)) $</p>
+<p>Computing the spatial derivative:</p>
+<p>$ (partial H)/(partial bold(r)) = 1/(2 m) partial/(partial bold(r)) (bold(p) - q bold(A))^2 + q (partial phi.alt)/(partial bold(r)) $</p>
+<p>Since $bold(p)$ is independent of position:</p>
+<p>$ (partial H)/(partial bold(r)) = 1/(2 m) dot.op 2(bold(p) - q bold(A)) dot.op (-q (partial bold(A))/(partial bold(r))) + q nabla phi.alt $</p>
+<p>$ = - q/m (bold(p) - q bold(A)) dot.op nabla bold(A) + q nabla phi.alt $</p>
+<p>Using $bold(p) - q bold(A) = m bold(v)$:</p>
+<p>$ = - q bold(v) dot.op nabla bold(A) + q nabla phi.alt $</p>
+<p>In component form, this is $-q nabla(bold(v) dot.op bold(A)) + q nabla phi.alt$.</p>
+<p>Therefore:</p>
+<p>$ boxed(bold(dot(p)) = q nabla(bold(v) dot.op bold(A)) - q nabla phi.alt) $</p>
+<h2 id="deriving-newtons-second-law">6. Deriving Newton’s Second Law</h2>
+<h3 id="time-derivative-of-canonical-momentum">6.1 Time Derivative of Canonical Momentum</h3>
+<p>From $bold(p) = m bold(v) + q bold(A)$, taking the total time derivative:</p>
+<p>$ bold(dot(p)) = m bold(dot(v)) + q (d bold(A))/(d t) $</p>
+<p>where the total derivative is:</p>
+<p>$ (d bold(A))/(d t) = (partial bold(A))/(partial t) + (bold(v) dot.op nabla) bold(A) $</p>
+<p>Therefore:</p>
+<p>$ boxed(bold(dot(p)) = m bold(dot(v)) + q (partial bold(A))/(partial t) + q(bold(v) dot.op nabla) bold(A)) $</p>
+<h3 id="using-the-vector-identity">6.2 Using the Vector Identity</h3>
+<p>The key vector identity is:</p>
+<p>$ nabla(bold(v) dot.op bold(A)) = (bold(v) dot.op nabla) bold(A) + bold(v) times(nabla times bold(A)) $</p>
+<p>Since $bold(B) = nabla times bold(A)$:</p>
+<p>$ nabla(bold(v) dot.op bold(A)) = (bold(v) dot.op nabla) bold(A) + bold(v) times bold(B) $</p>
+<h3 id="combining-the-results">6.3 Combining the Results</h3>
+<p>From Hamilton’s equation: $ bold(dot(p)) = q nabla(bold(v) dot.op bold(A)) - q nabla phi.alt $</p>
+<p>Substituting the vector identity: $ bold(dot(p)) = q(bold(v) dot.op nabla) bold(A) + q bold(v) times bold(B) - q nabla phi.alt $</p>
+<p>From the time derivative: $ bold(dot(p)) = m bold(dot(v)) + q (partial bold(A))/(partial t) + q(bold(v) dot.op nabla) bold(A) $</p>
+<p>Equating these two expressions:</p>
+<p>$ m bold(dot(v)) + q (partial bold(A))/(partial t) + q(bold(v) dot.op nabla) bold(A) = q(bold(v) dot.op nabla) bold(A) + q bold(v) times bold(B) - q nabla phi.alt $</p>
+<p>The $q(bold(v) dot.op nabla) bold(A)$ terms cancel:</p>
+<p>$ m bold(dot(v)) + q (partial bold(A))/(partial t) = q bold(v) times bold(B) - q nabla phi.alt $</p>
+<p>Rearranging:</p>
+<p>$ m bold(dot(v)) = - q nabla phi.alt - q (partial bold(A))/(partial t) + q bold(v) times bold(B) $</p>
+<p>Recognizing the electric field $bold(E) = - nabla phi.alt - (partial bold(A))/(partial t)$:</p>
+<p>$ boxed(m bold(dot(v)) = q bold(E) + q bold(v) times bold(B)) $</p>
+<h2 id="the-lorentz-force-law">7. The Lorentz Force Law</h2>
+<p>The force on the charged particle is:</p>
+<p>$ boxed(bold(F) = q(bold(E) + bold(v) times bold(B))) $</p>
+<p>This is the <strong>Lorentz force law</strong>, derived completely from the Lagrangian formulation with minimal coupling to electromagnetic potentials.</p>
+<h2 id="physical-interpretation">8. Physical Interpretation</h2>
+<h3 id="two-types-of-momentum">8.1 Two Types of Momentum</h3>
+<ul>
+<li><strong>Canonical momentum</strong>: $bold(p) = m bold(v) + q bold(A)$ (conserved when translational symmetry exists)</li>
+<li><strong>Kinetic momentum</strong>: $bold(pi) = m bold(v) = bold(p) - q bold(A)$ (what we directly measure)</li>
+</ul>
+<h3 id="force-and-momentum">8.2 Force and Momentum</h3>
+<p>Newton’s second law applies to kinetic momentum:</p>
+<p>$ bold(F) = (d bold(pi))/(d t) = (d(m bold(v)))/(d t) = m bold(a) $</p>
+<p>The canonical momentum changes due to both force and field variation:</p>
+<p>$ bold(dot(p)) = bold(F) + q (d bold(A))/(d t) $</p>
+<h3 id="gauge-invariance">8.3 Gauge Invariance</h3>
+<p>Under a gauge transformation $chi(bold(r), t)$:</p>
+<p>$ phi.alt' = phi.alt - (partial chi)/(partial t) , quad bold(A)' = bold(A) + nabla chi $</p>
+<p>The canonical momentum transforms as $bold(p)' = bold(p) + q nabla chi$, but the kinetic momentum $bold(pi) = m bold(v)$ and the physical fields $bold(E)$, $bold(B)$ remain unchanged. The Lorentz force is therefore gauge invariant.</p>
+<h2 id="conclusion">9. Conclusion</h2>
+<p>We have derived the Lorentz force from first principles through:</p>
+<ol type="1">
+<li><strong>Postulating</strong> a Lagrangian with minimal coupling: $L = 1/2 m v^2 - q phi.alt + q bold(v) dot.op bold(A)$</li>
+<li><strong>Computing</strong> the canonical momentum: $bold(p) = m bold(v) + q bold(A)$</li>
+<li><strong>Transforming</strong> to the Hamiltonian: $H = ((bold(p) - q bold(A))^2)/(2 m) + q phi.alt$</li>
+<li><strong>Applying</strong> Hamilton’s equations with careful vector calculus</li>
+<li><strong>Obtaining</strong> Newton’s second law with the Lorentz force</li>
+</ol>
+<p>This derivation reveals the deep geometric structure underlying electromagnetism: the vector potential $bold(A)$ naturally couples to velocity through the Lagrangian, and the resulting dynamics automatically produce both electric and magnetic forces.</p>
+<p>The fact that such a simple, elegant Lagrangian reproduces all of classical electrodynamics for charged particles is one of the great triumphs of analytical mechanics.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li><p>Goldstein, H., Poole, C., &amp; Safko, J. (2002). <em>Classical Mechanics</em> (3rd ed.). Addison-Wesley. Chapter 1 (Lagrangian mechanics) and Chapter 8 (Hamilton’s equations).</p></li>
+<li><p>Landau, L. D., &amp; Lifshitz, E. M. (1976). <em>Mechanics</em> (3rd ed.). Butterworth-Heinemann. Section 16 (Lagrangian for a particle in an electromagnetic field).</p></li>
+<li><p>Jackson, J. D. (1999). <em>Classical Electrodynamics</em> (3rd ed.). Wiley. Chapter 12 (Dynamics of relativistic particles and electromagnetic fields).</p></li>
+<li><p>Griffiths, D. J. (2017). <em>Introduction to Electrodynamics</em> (4th ed.). Cambridge University Press. Section 10.1.3 (Electromagnetic field tensor and Lorentz force).</p></li>
+<li><p>Arnold, V. I. (1989). <em>Mathematical Methods of Classical Mechanics</em> (2nd ed.). Springer. Chapter 8 (Variational principles).</p></li>
+</ol>
+<hr>
+<p><em>Questions or corrections? Email me at adfield@wpi.edu</em></p>
+
+</article>
+</main>
+<footer>
+<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/feed.xml">RSS</a></p>
+</footer>
+</body>
+</html>

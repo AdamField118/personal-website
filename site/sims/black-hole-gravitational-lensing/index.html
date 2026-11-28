@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Hole Gravitational Lensing — Adam Field</title>
+<meta name="description" content="Explore Schwarzschild spacetime with real-time ray tracing and accretion disk physics.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body class="wide">
+<header>
+<a class="name" href="/">Adam Field</a>
+<nav><a href="/blog/">Blog</a> <a href="/sims/">Simulations</a> <a href="/cv.pdf">CV</a></nav>
+</header>
+<main>
+<h1>Black Hole Gravitational Lensing</h1>
+<div id="simulation-container"></div>
+<section class="notes">
+<h2>The physics</h2>
+<p>Light passing near a black hole no longer travels in straight lines: it follows null geodesics of the Schwarzschild metric. Rays that pass close to the photon sphere at <em>r</em> = 3<em>GM</em>/<em>c</em><sup>2</sup> can be bent by large angles or even orbit the black hole before escaping, which is what produces the bright photon ring and the characteristic double image of the accretion disk.</p>
+<p>The critical impact parameter is <em>b</em> = 3&radic;3&thinsp;<em>GM</em>/<em>c</em><sup>2</sup>: rays aimed inside it are captured, rays outside it are deflected. This is the same physics (in the strong-field limit) as the weak gravitational lensing used to map dark matter.</p>
+<h3>Things to try</h3>
+<ul>
+<li>Watch how the far side of the accretion disk appears bent above and below the shadow — that light is passing over and under the black hole.</li>
+<li>Look for the thin photon ring just outside the shadow edge.</li>
+</ul>
+</section>
+</main>
+<footer>
+<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/sims/">All simulations</a></p>
+</footer>
+<script src="sim.js"></script>
+</body>
+</html>

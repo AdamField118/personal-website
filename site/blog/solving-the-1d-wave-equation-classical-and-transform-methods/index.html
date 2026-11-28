@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solving the 1D Wave Equation: Classical and Transform Methods — Adam Field</title>
+<meta name="description" content="Analytical solutions to the 1D wave equation via d&#x27;Alembert and Fourier–Laplace methods, with interactive visualization.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field — Blog">
+</head>
+<body>
+<header>
+<a class="name" href="/">Adam Field</a>
+<nav><a href="/blog/">Blog</a> <a href="/sims/">Simulations</a> <a href="/cv.pdf">CV</a></nav>
+</header>
+<main>
+<article>
+<h1>Solving the 1D Wave Equation: Classical and Transform Methods</h1>
+<p class="byline"><time datetime="2025-11-28">November 28, 2025</time></p>
+
+<h2 id="abstract">Abstract</h2>
+<p>We derive the analytical solution to the one-dimensional wave equation by two routes—d’Alembert’s characteristic method and Fourier–Laplace transforms—and show they produce the same d’Alembert formula for general initial displacement $u_0$ and velocity $v_0$. Assuming causality ($u = 0$ for $t < 0$) and sufficient spatial decay for $u_0 , v_0$, we highlight physical interpretation, special cases (pluck, impulse, Gaussian), and provide an interactive demo to visualize propagation.</p>
+<h2 id="problem-statement">1. Problem Statement</h2>
+<p>Let $u : RR times RR^+ -> RR$ be the solution to the one-dimensional wave equation defined by</p>
+<p>$ u_(t t) = c^2 u_(x x) , wide bold((1)) $</p>
+<p>where $c in RR^+$ is the wave speed.</p>
+<p><strong>Assumptions:</strong> We assume that $u -> 0$ as $x -> plus.minus infinity$ with sufficient decay (i.e., $u_0 , v_0 in L^1 (RR)$ or faster decay) to ensure convergence of Fourier transforms. We also enforce causality: $u equiv 0$ for $t < 0$, which justifies using the Laplace transform in time and naturally handles initial conditions.</p>
+<p>Initial conditions are specified as:</p>
+<ul>
+<li>Initial displacement: $u(x, 0) = u_0 (x)$</li>
+<li>Initial velocity: $u_t (x, 0) = v_0 (x)$</li>
+</ul>
+<p>We will solve this problem using two distinct methods and show they yield equivalent results.</p>
+<h2 id="method-i-classical-dalembert-solution">2. Method I: Classical d’Alembert Solution</h2>
+<h3 id="change-of-variables">2.1 Change of Variables</h3>
+<p>The wave equation is invariant under the characteristic transformation. Define new variables:</p>
+<p>$ xi = x - c t, wide eta = x + c t . wide bold((2)) $</p>
+<p>These represent trajectories moving at speed $c$ to the right ($xi = "const"$) and left ($eta = "const"$) in the $(x, t)$ plane.</p>
+<p>Then by the chain rule:</p>
+<p>$ partial/(partial x) = partial/(partial xi) + partial/(partial eta) , wide partial/(partial t) = - c partial/(partial xi) + c partial/(partial eta) . $</p>
+<p>Computing second derivatives:</p>
+<p>$ (partial^2)/(partial x^2) = (partial^2)/(partial xi^2) + 2 (partial^2)/(partial xi partial eta) + (partial^2)/(partial eta^2) , wide bold((3)) $</p>
+<p>$ (partial^2)/(partial t^2) = c^2 (partial^2)/(partial xi^2) - 2 c^2 (partial^2)/(partial xi partial eta) + c^2 (partial^2)/(partial eta^2) . wide bold((4)) $</p>
+<p>Substituting (3) and (4) into the wave equation (1):</p>
+<p>$ c^2 (partial^2 u)/(partial xi^2) - 2 c^2 (partial^2 u)/(partial xi partial eta) + c^2 (partial^2 u)/(partial eta^2) = c^2 ((partial^2 u)/(partial xi^2) + 2 (partial^2 u)/(partial xi partial eta) + (partial^2 u)/(partial eta^2)) . $</p>
+<p>Simplifying:</p>
+<p>$ -4 c^2 (partial^2 u)/(partial xi partial eta) = 0 ==> (partial^2 u)/(partial xi partial eta) = 0 . wide bold((5)) $</p>
+<h3 id="general-solution">2.2 General Solution</h3>
+<p>Equation (5) implies that</p>
+<p>$ (partial u)/(partial eta) = g(eta), $</p>
+<p>for some function $g$. Integrating with respect to $eta$:</p>
+<p>$ u(xi, eta) = f(xi) + G(eta), $</p>
+<p>where $G' (eta) = g(eta)$. Converting back to $(x, t)$ coordinates:</p>
+<p>$ u(x, t) = f(x - c t) + G(x + c t) . wide bold((6)) $</p>
+<p>This is <strong>d’Alembert’s general solution</strong>: the sum of a right-traveling wave $f(x - c t)$ and a left-traveling wave $G(x + c t)$.</p>
+<p><strong>Takeaway:</strong> The solution splits into two waves whose shapes are fixed—one traveling right, one traveling left.</p>
+<h3 id="applying-initial-conditions">2.3 Applying Initial Conditions</h3>
+<p>At $t = 0$:</p>
+<p>$ u(x, 0) = f(x) + G(x) = u_0 (x), wide bold((7)) $</p>
+<p>$ u_t (x, 0) = - c f' (x) + c G' (x) = v_0 (x) . wide bold((8)) $</p>
+<p>From (8):</p>
+<p>$ -f' (x) + G' (x) = (v_0 (x))/c . wide bold((9)) $</p>
+<p>Integrating (9):</p>
+<p>$ -f(x) + G(x) = 1/c integral_0^x v_0 (xi) thin d xi + K, wide bold((10)) $</p>
+<p>where $K$ is a constant of integration. Adding equations (7) and (10):</p>
+<p>$ 2 G(x) = u_0 (x) + 1/c integral_0^x v_0 (xi) thin d xi + K . $</p>
+<p>Therefore:</p>
+<p>$ G(x) = 1/2 u_0 (x) + 1/(2 c) integral_0^x v_0 (xi) thin d xi + K/2 . wide bold((11)) $</p>
+<p>Subtracting (10) from (7):</p>
+<p>$ 2 f(x) = u_0 (x) - 1/c integral_0^x v_0 (xi) thin d xi - K . $</p>
+<p>Therefore:</p>
+<p>$ f(x) = 1/2 u_0 (x) - 1/(2 c) integral_0^x v_0 (xi) thin d xi - K/2 . wide bold((12)) $</p>
+<h3 id="final-classical-solution">2.4 Final Classical Solution</h3>
+<p>Substituting (11) and (12) into (6):</p>
+<p>$ u(x, t) = 1/2 u_0 (x - c t) - 1/(2 c) integral_0^(x - c t) v_0 (xi) thin d xi + 1/2 u_0 (x + c t) + 1/(2 c) integral_0^(x + c t) v_0 (xi) thin d xi . $</p>
+<p>Simplifying:</p>
+<p>$ boxed(u(x, t) = 1/2 [u_0 (x - c t) + u_0 (x + c t)] + 1/(2 c) integral_(x - c t)^(x + c t) v_0 (xi) thin d xi) wide bold((13)) $</p>
+<p>This is <strong>d’Alembert’s formula</strong> for the wave equation.</p>
+<h2 id="method-ii-fourier-laplace-transform-solution">3. Method II: Fourier-Laplace Transform Solution</h2>
+<h3 id="transform-definitions-and-strategy">3.1 Transform Definitions and Strategy</h3>
+<p>We define:</p>
+<p>$ cal(F)_x [u(x, t)](k) equiv integral_(-infinity)^infinity u(x, t) e^(-i k x) thin d x, wide cal(L)_t [u(x, t)](s) equiv integral_0^infinity u(x, t) e^(-s t) thin d t . wide bold((14)) $</p>
+<p>The Laplace transform in time enforces causality ($t >= 0$) and naturally incorporates initial conditions through its differentiation properties.</p>
+<h3 id="applying-transforms">3.2 Applying Transforms</h3>
+<p>Taking the Fourier and Laplace transforms of both sides of (1), we use the identities:</p>
+<p>$ cal(F)_x [u_(x x)](k) = - k^2 cal(F)_x [u](k), wide cal(L)_t [u_(t t)](s) = s^2 cal(L)_t [u](s) - s u_0 (x) - v_0 (x) . $</p>
+<p>After interchanging the order of transforms and algebraic manipulation (details in Appendix A), we obtain:</p>
+<p>$ (s^2 + c^2 k^2) cal(F)_x [cal(L)_t [u](s)](k) = s cal(F)_x [u_0 (x)](k) + cal(F)_x [v_0 (x)](k) . wide bold((18)) $</p>
+<p>Solving for the double transform:</p>
+<p>$ cal(F)_x [cal(L)_t [u](s)](k) = s/(s^2 + c^2 k^2) cal(F)_x [u_0 (x)](k) + 1/(s^2 + c^2 k^2) cal(F)_x [v_0 (x)](k) . wide bold((19)) $</p>
+<h3 id="inverse-laplace-transform">3.3 Inverse Laplace Transform</h3>
+<p>Applying the inverse Laplace transform and using standard identities:</p>
+<p>$ cal(L)_s^(-1) [s/(s^2 + a^2)](t) = cos(a t), wide cal(L)_s^(-1) [1/(s^2 + a^2)](t) = (sin(a t))/a , $</p>
+<p>with $a = c k$, we obtain:</p>
+<p>$ cal(F)_x [u](k) = cos(c k t) cal(F)_x [u_0 (x)](k) + (sin(c k t))/(c k) cal(F)_x [v_0 (x)](k) . wide bold((20)) $</p>
+<p><strong>Remark:</strong> The $k = 0$ mode is handled by the limit $lim_(k -> 0) sin(c k t) \/ (c k) = t$, which is continuous.</p>
+<h3 id="converting-to-exponential-form-and-inverse-transform">3.4 Converting to Exponential Form and Inverse Transform</h3>
+<p>Using Euler’s formula to convert trigonometric functions to exponentials, then applying substitutions and integration by parts (full details in Appendix A), we obtain:</p>
+<p>$ boxed(u(x, t) = 1/2 [u_0 (x + c t) + u_0 (x - c t)] + 1/(2 c) integral_(x - c t)^(x + c t) v_0 (xi_1) thin d xi_1) wide bold((26)) $</p>
+<h2 id="equivalence-of-solutions">4. Equivalence of Solutions</h2>
+<p>Comparing equations (13) and (26), we see they are <strong>identical</strong>—both yield d’Alembert’s formula. This demonstrates that the classical geometric method and the systematic transform approach are mathematically equivalent, each offering complementary insights:</p>
+<ol type="1">
+<li>The <strong>classical method</strong> provides geometric insight through traveling waves</li>
+<li>The <strong>transform method</strong> provides algebraic power and extends naturally to more complex problems</li>
+<li>Both approaches yield the <strong>same physical predictions</strong></li>
+</ol>
+<h2 id="physical-interpretation">5. Physical Interpretation</h2>
+<p>The solution has a beautiful physical interpretation:</p>
+<h3 id="first-term-initial-displacement">First Term: Initial Displacement</h3>
+<p>$ 1/2 [u_0 (x - c t) + u_0 (x + c t)] $</p>
+<p>Represents the initial displacement splitting into two waves of half amplitude:</p>
+<ul>
+<li>$1/2 u_0 (x - c t)$: travels right with speed $c$</li>
+<li>$1/2 u_0 (x + c t)$: travels left with speed $c$</li>
+</ul>
+<h3 id="second-term-initial-velocity">Second Term: Initial Velocity</h3>
+<p>$ 1/(2 c) integral_(x - c t)^(x + c t) v_0 (xi) thin d xi $</p>
+<p>Represents the contribution from initial velocity, spread over the interval $[x - c t, x + c t]$ of length $2 c t$. This term integrates the velocity distribution over the “domain of influence” at point $x$ and time $t$.</p>
+<h2 id="interactive-wave-simulation">6. Interactive Wave Simulation</h2>
+<p>The simulation below demonstrates the wave equation solution in real time. Adjust the initial conditions and watch how the wave propagates according to d’Alembert’s formula!</p>
+<p><strong>How to use:</strong> Choose initial displacement and velocity profiles from the dropdown menus, adjust the wave speed, and click “Start” to see the solution evolve. The visualization shows how the initial conditions split into left- and right-traveling waves.</p>
+<div class="demo" data-src="wave-equation-demo.js"></div>
+<h2 id="special-cases">7. Special Cases</h2>
+<h3 id="plucked-string-zero-initial-velocity">7.1 Plucked String (Zero Initial Velocity)</h3>
+<p>For $v_0 (x) = 0$ and a triangular displacement:</p>
+<p>$ u_0 (x) = cases(1 -|x|\/ L &|x|<= L, 0 &|x|> L) $</p>
+<p>The solution is simply:</p>
+<p>$ u(x, t) = 1/2 [u_0 (x - c t) + u_0 (x + c t)], $</p>
+<p>showing the initial shape splitting into two triangular waves moving in opposite directions.</p>
+<h3 id="struck-string-zero-initial-displacement">7.2 Struck String (Zero Initial Displacement)</h3>
+<p>For $u_0 (x) = 0$ and localized initial velocity $v_0 (x) = V delta(x)$ (impulse):</p>
+<p>$ u(x, t) = V/(2 c) integral_(x - c t)^(x + c t) delta(xi) thin d xi = cases(V \/ (2 c) &|x|< c t, 0 &|x|> c t) $</p>
+<p>This creates an expanding rectangular pulse.</p>
+<h3 id="gaussian-initial-displacement">7.3 Gaussian Initial Displacement</h3>
+<p>For $u_0 (x) = A e^(-x^2 \/ (2 sigma^2))$ and $v_0 (x) = 0$:</p>
+<p>$ u(x, t) = A/2 [e^(-(x - c t)^2 \/ (2 sigma^2)) + e^(-(x + c t)^2 \/ (2 sigma^2))], $</p>
+<p>showing two Gaussian pulses separating with time.</p>
+<h2 id="energy-conservation">8. Energy Conservation</h2>
+<p>The total energy in the wave is conserved:</p>
+<p>$ E = 1/2 integral_(-infinity)^infinity [u_t^2 + c^2 u_x^2] d x = "constant" . $</p>
+<p>This can be verified by differentiating d’Alembert’s formula and integrating (see Appendix B for details). The transform method automatically respects this conservation law through the Parseval relation.</p>
+<h2 id="comparison-with-diffusion-heat-equation">9. Comparison with Diffusion (Heat Equation)</h2>
+<p>Unlike the heat equation which exhibits:</p>
+<ul>
+<li>Infinite propagation speed</li>
+<li>Smoothing of discontinuities</li>
+<li>Irreversibility</li>
+</ul>
+<p>The wave equation exhibits:</p>
+<ul>
+<li><strong>Finite propagation speed</strong> $c$ (information travels at most distance $c t$)</li>
+<li><strong>Sharp propagation</strong> (discontinuities remain discontinuous)</li>
+<li><strong>Reversibility</strong> (time-reversal symmetry: $t -> - t$ is also a solution)</li>
+<li><strong>Energy conservation</strong> (no dissipation)</li>
+</ul>
+<h2 id="conclusion">10. Conclusion</h2>
+<p>The one-dimensional wave equation admits a simple, physically transparent solution: the initial shape splits into two waves traveling at $plus.minus c$, and initial velocity contributes via an integral over the characteristic cone. d’Alembert’s method gives geometric intuition; the Fourier–Laplace approach builds an algebraic template useful for linear extensions (damping, forcing, higher dimensions). Use the demo to see these mechanisms directly: change $u_0 , v_0 , c$ and watch the two pulses separate.</p>
+<h2 id="appendix-a-detailed-transform-algebra">Appendix A: Detailed Transform Algebra</h2>
+<details>
+<summary>
+Click to expand transform derivation details
+</summary>
+<h3 id="a.1-from-pde-to-algebraic-equation">A.1 From PDE to Algebraic Equation</h3>
+<p>Taking the Fourier and Laplace transforms of both sides of (1):</p>
+<p>$ cal(F)_x [cal(L)_t [u_(t t)](s)](k) = c^2 cal(L)_t [cal(F)_x [u_(x x)](k)](s) . wide bold((15)) $</p>
+<p>Applying transform identities:</p>
+<p>$ cal(F)_x [s^2 cal(L)_t [u](s) - s u_0 (x) - v_0 (x)](k) = - c^2 k^2 cal(L)_t [cal(F)_x [u](k)](s) . wide bold((16)) $</p>
+<p>Separating the left side:</p>
+<p>$ s^2 cal(F)_x [cal(L)_t [u](s)](k) - s cal(F)_x [u_0 (x)](k) - cal(F)_x [v_0 (x)](k) = - c^2 k^2 cal(L)_t [cal(F)_x [u](k)](s) . wide bold((17)) $</p>
+<p>Interchanging transform order on the right and collecting terms:</p>
+<p>$ (s^2 + c^2 k^2) cal(F)_x [cal(L)_t [u](s)](k) = s cal(F)_x [u_0 (x)](k) + cal(F)_x [v_0 (x)](k) . wide bold((18)) $</p>
+<h3 id="a.2-converting-to-exponential-form">A.2 Converting to Exponential Form</h3>
+<p>Using Euler’s formula in equation (20):</p>
+<p>$ cos(c k t) = (e^(i c k t) + e^(-i c k t))/2 , wide sin(c k t) = (e^(i c k t) - e^(-i c k t))/(2 i) , $</p>
+<p>we obtain:</p>
+<p>$ cal(F)_x [u](k) = (e^(i c k t) + e^(-i c k t))/2 cal(F)_x [u_0 (x)](k) + (e^(i c k t) - e^(-i c k t))/(2 i c k) cal(F)_x [v_0 (x)](k) . wide bold((21)) $</p>
+<p>Substituting the Fourier transform definition:</p>
+<p>$ cal(F)_x [u](k) = 1/2 integral_(-infinity)^infinity u_0 (x) e^(-i k(x - c t)) thin d x + 1/2 integral_(-infinity)^infinity u_0 (x) e^(-i k(x + c t)) thin d x $</p>
+<p>$ quad + 1/(2 i c k) integral_(-infinity)^infinity v_0 (x) e^(-i k(x - c t)) thin d x - 1/(2 i c k) integral_(-infinity)^infinity v_0 (x) e^(-i k(x + c t)) thin d x . wide bold((22)) $</p>
+<h3 id="a.3-variable-substitutions-and-integration-by-parts">A.3 Variable Substitutions and Integration by Parts</h3>
+<p>Making substitutions $xi = x - c t$ for the first and third integrals, $xi = x + c t$ for the second and fourth:</p>
+<p>$ cal(F)_x [u](k) = 1/2 integral_(-infinity)^infinity u_0 (xi + c t) e^(-i k xi) thin d xi + 1/2 integral_(-infinity)^infinity u_0 (xi - c t) e^(-i k xi) thin d xi $</p>
+<p>$ quad + 1/(2 i c k) integral_(-infinity)^infinity v_0 (xi + c t) e^(-i k xi) thin d xi - 1/(2 i c k) integral_(-infinity)^infinity v_0 (xi - c t) e^(-i k xi) thin d xi . wide bold((23)) $</p>
+<p>For the third and fourth integrals, we integrate by parts. Let:</p>
+<p>$ f_1 (xi) = v_0 (xi + c t), quad d f_1 = v'_0 (xi + c t) d xi $ $ g_2 (xi) = e^(-i k xi) , quad d g_2 = - i k e^(-i k xi) d xi $</p>
+<p>Integrating by parts (boundary terms vanish due to decay):</p>
+<p>$ integral_(-infinity)^infinity v_0 (xi + c t) e^(-i k xi) thin d xi = [(v_0 (xi + c t) e^(-i k xi))/(-i k)]_(-infinity)^infinity - integral_(-infinity)^infinity (v'_0 (xi + c t) e^(-i k xi))/(-i k) thin d xi $</p>
+<p>$ = - 1/(i k) integral_(-infinity)^infinity v'_0 (xi + c t) e^(-i k xi) thin d xi $</p>
+<p>Recognizing that $v'_0 (xi + c t) = d/(d xi) integral_(-infinity)^xi v_0 (x_1 + c t) thin d x_1$, and continuing with further substitutions $x_1 = xi_1 - c t$, we arrive at:</p>
+<p>$ cal(F)_x [u](k) = 1/2 integral_(-infinity)^infinity u_0 (xi + c t) e^(-i k xi) thin d xi + 1/2 integral_(-infinity)^infinity u_0 (xi - c t) e^(-i k xi) thin d xi $</p>
+<p>$ quad + 1/(2 c) integral_(-infinity)^infinity (integral_(xi - c t)^(xi + c t) v_0 (xi_1) thin d xi_1) e^(-i k xi) thin d xi . wide bold((25)) $</p>
+<h3 id="a.4-inverse-fourier-transform">A.4 Inverse Fourier Transform</h3>
+<p>Applying the inverse Fourier transform to equation (25) yields:</p>
+<p>$ u(x, t) = 1/2 [u_0 (x + c t) + u_0 (x - c t)] + 1/(2 c) integral_(x - c t)^(x + c t) v_0 (xi_1) thin d xi_1 . wide bold((26)) $</p>
+</details>
+<h2 id="appendix-b-energy-conservation-derivation">Appendix B: Energy Conservation Derivation</h2>
+<details>
+<summary>
+Click to expand energy conservation proof
+</summary>
+<p>From d’Alembert’s formula:</p>
+<p>$ u(x, t) = 1/2 [u_0 (x - c t) + u_0 (x + c t)] + 1/(2 c) integral_(x - c t)^(x + c t) v_0 (xi) thin d xi $</p>
+<p>Computing derivatives:</p>
+<p>$ u_t = c/2 [- u'_0 (x - c t) + u'_0 (x + c t)] + 1/2 [v_0 (x + c t) + v_0 (x - c t)] $</p>
+<p>$ u_x = 1/2 [u'_0 (x - c t) + u'_0 (x + c t)] + 1/(2 c) [v_0 (x + c t) - v_0 (x - c t)] $</p>
+<p>The total energy is:</p>
+<p>$ E(t) = 1/2 integral_(-infinity)^infinity [u_t^2 + c^2 u_x^2] thin d x $</p>
+<p>After substitution and simplification (using orthogonality of traveling waves):</p>
+<p>$ E(t) = 1/2 integral_(-infinity)^infinity [v_0^2 (xi) + c^2 u_0^(' 2) (xi)] thin d xi = E(0) = "constant" $</p>
+</details>
+<h2 id="references">References</h2>
+<ol type="1">
+<li><p>Strauss, W. A. (2007). <em>Partial Differential Equations: An Introduction</em> (2nd ed.). Wiley. Chapter 1: The Wave Equation.</p></li>
+<li><p>Evans, L. C. (2010). <em>Partial Differential Equations</em> (2nd ed.). American Mathematical Society. Chapter 2.4: Hyperbolic Equations.</p></li>
+<li><p>Haberman, R. (2012). <em>Applied Partial Differential Equations with Fourier Series and Boundary Value Problems</em> (5th ed.). Pearson. Chapter 12: The Wave Equation.</p></li>
+<li><p>Folland, G. B. (1995). <em>Introduction to Partial Differential Equations</em> (2nd ed.). Princeton University Press.</p></li>
+<li><p>Whitham, G. B. (1999). <em>Linear and Nonlinear Waves</em>. Wiley-Interscience.</p></li>
+</ol>
+<hr>
+<p><em>Questions or corrections? Email me at adfield@wpi.edu</em></p>
+
+</article>
+</main>
+<footer>
+<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/feed.xml">RSS</a></p>
+</footer>
+</body>
+</html>

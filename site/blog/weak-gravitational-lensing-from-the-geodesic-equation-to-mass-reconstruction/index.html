@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weak Gravitational Lensing: From the Geodesic Equation to Mass Reconstruction — Adam Field</title>
+<meta name="description" content="A rigorous derivation of weak gravitational lensing from first principles—starting with photon geodesics in curved spacetime and building to modern shear estimation techniques used in cosmological surveys.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field — Blog">
+</head>
+<body>
+<header>
+<a class="name" href="/">Adam Field</a>
+<nav><a href="/blog/">Blog</a> <a href="/sims/">Simulations</a> <a href="/cv.pdf">CV</a></nav>
+</header>
+<main>
+<article>
+<h1>Weak Gravitational Lensing: From the Geodesic Equation to Mass Reconstruction</h1>
+<p class="byline"><time datetime="2025-12-03">December 3, 2025</time></p>
+
+<h2 id="abstract">Abstract</h2>
+<p>Gravitational lensing provides a direct probe of the matter distribution in the universe. We present a complete derivation of weak lensing theory from first principles, starting with the geodesic equation in curved spacetime, deriving the deflection angle in the weak-field limit, developing the thin-lens formalism, and constructing the convergence-shear formalism used in modern surveys. We connect the theoretical framework to practical observational challenges and discuss neural network approaches to shear estimation.</p>
+<h2 id="motivation-weighing-the-invisible">1. Motivation: Weighing the Invisible</h2>
+<p>Galaxy clusters are the largest gravitationally bound structures in the universe, with masses $M ~ 10^14 - 10^15 thin M_dot.o$. Most of this mass ($~ 85 %$) is <strong>dark matter</strong>, which does not emit, absorb, or scatter light. How do we measure it?</p>
+<p><strong>Gravitational lensing</strong> provides the answer: massive objects curve spacetime, and this curvature affects the paths of photons traveling from distant sources to us. By measuring these deflections, we can reconstruct the mass distribution, including dark matter.</p>
+<p>This blog derives the theory from scratch and connects it to my research on neural network shear estimation (ShearNet).</p>
+<h2 id="photon-propagation-in-curved-spacetime">2. Photon Propagation in Curved Spacetime</h2>
+<h3 id="the-geodesic-equation">2.1 The Geodesic Equation</h3>
+<p>In general relativity, free particles (including photons) follow <strong>geodesics</strong> in spacetime, curves that extremize proper time (or affine parameter for null geodesics). The geodesic equation is:</p>
+<p>$ (d^2 x^mu)/(d lambda^2) + Gamma_(alpha beta)^mu (d x^alpha)/(d lambda) (d x^beta)/(d lambda) = 0 wide bold((1)) $</p>
+<p>where $lambda$ is an affine parameter, $x^mu$ are spacetime coordinates, and $Gamma_(alpha beta)^mu$ are the Christoffel symbols:</p>
+<p>$ Gamma_(alpha beta)^mu = 1/2 g^(mu nu) ((partial g_(nu alpha))/(partial x^beta) + (partial g_(nu beta))/(partial x^alpha) - (partial g_(alpha beta))/(partial x^nu)) wide bold((2)) $</p>
+<p>For photons, we have the additional constraint that the four-velocity is null:</p>
+<p>$ g_(mu nu) (d x^mu)/(d lambda) (d x^nu)/(d lambda) = 0 wide bold((3)) $</p>
+<h3 id="weak-field-metric">2.2 Weak-Field Metric</h3>
+<p>Consider a spacetime with weak gravitational fields. We write the metric as a perturbation around Minkowski space:</p>
+<p>$ g_(mu nu) = eta_(mu nu) + h_(mu nu) , wide|h_(mu nu)|<< 1 wide bold((4)) $</p>
+<p>where $eta_(mu nu) = "diag" (- 1, 1, 1, 1)$ is the Minkowski metric.</p>
+<p>For a <strong>static, non-rotating</strong> mass distribution with Newtonian potential $Phi(upright(bold(x)))$ (where $|Phi|<< c^2$), the weak-field metric to first order in $Phi \/ c^2$ is:</p>
+<p>$ d s^2 = -(1 + (2 Phi)/(c^2)) c^2 d t^2 + (1 - (2 Phi)/(c^2))(d x^2 + d y^2 + d z^2) wide bold((5)) $</p>
+<p>In coordinates $(x^0 , x^1 , x^2 , x^3) = (c t, x, y, z)$:</p>
+<p>$ h_00 = (2 Phi)/(c^2) , wide h_(i j) = - (2 Phi)/(c^2) delta_(i j) wide bold((6)) $</p>
+<h3 id="spatial-components-of-the-geodesic-equation">2.3 Spatial Components of the Geodesic Equation</h3>
+<p>For a photon traveling primarily in the $z$-direction with small transverse velocity, we parameterize the path as $upright(bold(x)) (z) = (xi_1 (z), xi_2 (z), z)$ where $bold(xi) = (xi_1 , xi_2)$ are transverse coordinates.</p>
+<p>The spatial components of equation (1) give (to first order in $Phi \/ c^2$):</p>
+<p>$ (d^2 xi_i)/(d z^2) = - 2/(c^2) (partial Phi)/(partial xi_i) wide(i = 1, 2) wide bold((7)) $</p>
+<p><strong>Derivation:</strong> The Christoffel symbols contain terms like $Gamma_00^i ~ partial_i h_00$ and $Gamma_(j j)^i ~ partial_i h_(j j)$. For a photon with $d x^0 \/ d lambda ~ d x^3 \/ d lambda >> d x^i \/ d lambda$, the dominant contribution comes from:</p>
+<p>$ Gamma_00^i = 1/2 eta^(i j) (partial h_00)/(partial x^j) = 1/(c^2) (partial Phi)/(partial xi_i) $</p>
+<p>Substituting into the geodesic equation and using $lambda approx z \/ c$ (affine parameter approximately equal to coordinate distance for small deflections) gives equation (7).</p>
+<h3 id="deflection-angle-for-a-point-mass">2.4 Deflection Angle for a Point Mass</h3>
+<p>Consider a point mass $M$ at the origin. The Newtonian potential is:</p>
+<p>$ Phi(upright(bold(x))) = - (G M)/(|upright(bold(x))|) wide bold((8)) $</p>
+<p>For a photon with impact parameter $b$ (closest approach distance), traveling from $z = - infinity$ to $z = + infinity$, the total deflection angle is:</p>
+<p>$ bold(hat(alpha)) = - 2/(c^2) integral_(-infinity)^(+infinity) nabla_perp Phi thin d z wide bold((9)) $</p>
+<p>where $nabla_perp = (partial \/ partial xi_1 , partial \/ partial xi_2)$ is the gradient in the transverse plane.</p>
+<p>For $Phi = - G M \/ r$ where $r = sqrt(b^2 + z^2)$:</p>
+<p>$ (partial Phi)/(partial xi_i) = (G M xi_i)/(r^3) $</p>
+<p>The deflection in the radial direction (toward the mass) is:</p>
+<p>$ hat(alpha) = - 2/(c^2) integral_(-infinity)^(+infinity) (G M b)/((b^2 + z^2)^(3 \/ 2)) d z wide bold((10)) $</p>
+<p><strong>Evaluating the integral:</strong></p>
+<p>Let $z = b tan theta$, so $d z = b sec^2 theta thin d theta$ and $(b^2 + z^2)^(3 \/ 2) = b^3 sec^3 theta$:</p>
+<p>$ hat(alpha) = - (2 G M)/(c^2 b^2) integral_(-pi \/ 2)^(pi \/ 2) cos theta thin d theta = - (2 G M)/(c^2 b^2) [sin theta]_(-pi \/ 2)^(pi \/ 2) = - (4 G M)/(c^2 b) $</p>
+<p>The magnitude of the deflection angle is:</p>
+<p>$ boxed(hat(alpha) = (4 G M)/(c^2 b)) wide bold((11)) $</p>
+<p>This is <strong>Einstein’s result</strong> from 1915, which famously differs by a factor of 2 from the Newtonian prediction (which neglects the spatial metric perturbation $h_(i j)$).</p>
+<h3 id="extended-mass-distributions">2.5 Extended Mass Distributions</h3>
+<p>For a general mass distribution with density $rho(upright(bold(x)))$, we use the <strong>superposition principle</strong>. The deflection angle at transverse position $bold(xi)$ is:</p>
+<p>$ bold(hat(alpha))(bold(xi)) = (4 G)/(c^2) integral ((bold(xi) - bold(xi)') rho(bold(xi)' , z'))/(|bold(xi) - bold(xi)'|^2) d^2 xi' thin d z' wide bold((12)) $</p>
+<h2 id="the-thin-lens-approximation">3. The Thin-Lens Approximation</h2>
+<h3 id="motivation-and-setup">3.1 Motivation and Setup</h3>
+<p>In cosmological lensing, the lens (e.g., galaxy cluster) has thickness $Delta z ~ 1 " Mpc"$ but the distances involved are $D_L ~ 1000 " Mpc"$. The ratio $Delta z \/ D_L ~ 10^(-3) << 1$ justifies the <strong>thin-lens approximation</strong>: we treat the lens as a 2D mass sheet at a single distance.</p>
+<p><strong>Geometry:</strong></p>
+<ul>
+<li>Observer at $O$</li>
+<li>Lens plane at comoving distance $D_L$ (angular diameter distance)</li>
+<li>Source plane at comoving distance $D_S$</li>
+<li>Lens-source distance $D_(L S) = D_S - D_L$ (in flat space)</li>
+</ul>
+<p>We define:</p>
+<ul>
+<li>$bold(xi)$: physical transverse position in lens plane</li>
+<li>$bold(eta)$: physical transverse position in source plane</li>
+<li>$bold(theta) = bold(xi) \/ D_L$: angular position of image</li>
+<li>$bold(beta) = bold(eta) \/ D_S$: angular position of source</li>
+</ul>
+<h3 id="projected-surface-density">3.2 Projected Surface Density</h3>
+<p>Define the <strong>surface mass density</strong> (projected along line of sight):</p>
+<p>$ Sigma(bold(xi)) = integral_(-infinity)^(+infinity) rho(bold(xi), z) thin d z wide bold((13)) $</p>
+<p>The deflection angle (equation 12) becomes:</p>
+<p>$ bold(hat(alpha))(bold(xi)) = (4 G)/(c^2) integral ((bold(xi) - bold(xi)') Sigma(bold(xi)'))/(|bold(xi) - bold(xi)'|^2) d^2 xi' wide bold((14)) $</p>
+<p>Converting to angular coordinates $bold(theta) = bold(xi) \/ D_L$:</p>
+<p>$ bold(alpha)(bold(theta)) = (4 G)/(c^2) 1/(D_L) integral ((bold(theta) - bold(theta)') Sigma(D_L bold(theta)'))/(|bold(theta) - bold(theta)'|^2) D_L^2 thin d^2 theta' wide bold((15)) $</p>
+<p>Simplifying:</p>
+<p>$ bold(alpha)(bold(theta)) = (4 G D_L)/(c^2) integral ((bold(theta) - bold(theta)') Sigma(D_L bold(theta)'))/(|bold(theta) - bold(theta)'|^2) d^2 theta' wide bold((16)) $</p>
+<h3 id="the-lens-equation">3.3 The Lens Equation</h3>
+<p>From simple geometry (similar triangles), the relationship between true source position $bold(beta)$ and observed image position $bold(theta)$ is:</p>
+<p>$ bold(beta) = bold(theta) - (D_(L S))/(D_S) bold(alpha)(bold(theta)) wide bold((17)) $</p>
+<p><strong>Derivation:</strong> A photon at transverse position $bold(xi)$ in the lens plane is deflected by angle $bold(alpha)$. In the absence of lensing, it would reach position $bold(eta)_0 = bold(xi) dot.op D_S \/ D_L = D_S bold(theta)$ in the source plane. With lensing, the deflection causes it to reach:</p>
+<p>$ bold(eta) = D_S bold(theta) - D_(L S) bold(alpha) $</p>
+<p>Dividing by $D_S$ gives equation (17).</p>
+<p>This is the fundamental <strong>lens equation</strong> of gravitational lensing.</p>
+<h3 id="scaled-deflection-and-critical-surface-density">3.4 Scaled Deflection and Critical Surface Density</h3>
+<p>Define the <strong>scaled deflection angle</strong>:</p>
+<p>$ bold(tilde(alpha))(bold(theta)) = (D_(L S))/(D_S) bold(alpha)(bold(theta)) wide bold((18)) $</p>
+<p>And the <strong>critical surface density</strong>:</p>
+<p>$ Sigma_"crit" = (c^2)/(4 pi G) (D_S)/(D_L D_(L S)) wide bold((19)) $</p>
+<p>This is the surface density at which strong lensing (multiple images) occurs.</p>
+<p><strong>Physical interpretation:</strong> $Sigma_"crit"$ sets the mass scale. For typical cosmological distances:</p>
+<p>$ Sigma_"crit" ~ 10^15 thin M_dot.o " Mpc"^(-2) ~ 0.3 " g cm"^(-2) $</p>
+<p>The lens equation becomes:</p>
+<p>$ bold(beta) = bold(theta) - bold(tilde(alpha))(bold(theta)) wide bold((20)) $</p>
+<h2 id="lensing-potential-and-convergence">4. Lensing Potential and Convergence</h2>
+<h3 id="the-lensing-potential">4.1 The Lensing Potential</h3>
+<p>Equation (16) has the form of a 2D gravitational potential. Define the <strong>lensing potential</strong> (dimensionless):</p>
+<p>$ psi(bold(theta)) = (D_(L S))/(D_L D_S) (4 G)/(c^2) integral Sigma(D_L bold(theta)') ln|bold(theta) - bold(theta)'|thin d^2 theta' wide bold((21)) $</p>
+<p><strong>Key property:</strong> The scaled deflection angle is the gradient of $psi$:</p>
+<p>$ bold(tilde(alpha))(bold(theta)) = nabla psi(bold(theta)) wide bold((22)) $</p>
+<p><strong>Proof:</strong> Using $nabla ln|bold(theta)|= bold(theta) \/|bold(theta)|^2$:</p>
+<p>$ partial/(partial theta_i) integral ln|bold(theta) - bold(theta)'|f(bold(theta)') d^2 theta' = integral (theta_i - theta'_i)/(|bold(theta) - bold(theta)'|^2) f(bold(theta)') d^2 theta' $</p>
+<p>This matches equation (16) with appropriate substitutions.</p>
+<h3 id="convergence">4.2 Convergence</h3>
+<p>Taking the Laplacian of $psi$:</p>
+<p>$ nabla^2 psi(bold(theta)) = (D_(L S))/(D_L D_S) (4 G)/(c^2) integral Sigma(D_L bold(theta)') nabla^2 ln|bold(theta) - bold(theta)'|d^2 theta' $</p>
+<p>Using $nabla^2 ln|bold(theta)|= 2 pi delta^((2)) (bold(theta))$:</p>
+<p>$ nabla^2 psi(bold(theta)) = (D_(L S))/(D_L D_S) (8 pi G)/(c^2) Sigma(D_L bold(theta)) wide bold((23)) $</p>
+<p>Define the <strong>(dimensionless) convergence</strong>:</p>
+<p>$ boxed(kappa(bold(theta)) = (Sigma(D_L bold(theta)))/(Sigma_"crit")) wide bold((24)) $</p>
+<p>Substituting the definition of $Sigma_"crit"$ (equation 19):</p>
+<p>$ nabla^2 psi = 2 kappa wide bold((25)) $</p>
+<p>This is the <strong>2D Poisson equation for lensing</strong>. The convergence is directly proportional to the projected surface density.</p>
+<h2 id="the-jacobian-matrix-and-shear">5. The Jacobian Matrix and Shear</h2>
+<h3 id="linearized-lens-mapping">5.1 Linearized Lens Mapping</h3>
+<p>For small deflections ($|bold(tilde(alpha))|<< 1$), we can expand the lens equation locally. The mapping from source plane to image plane is described by the <strong>Jacobian matrix</strong>:</p>
+<p>$ cal(A)_(i j) (bold(theta)) = (partial beta_i)/(partial theta_j) = delta_(i j) - (partial tilde(alpha)_i)/(partial theta_j) = delta_(i j) - psi_(, i j) wide bold((26)) $</p>
+<p>where $psi_(, i j) = partial^2 psi \/ partial theta_i partial theta_j$.</p>
+<p>In matrix form:</p>
+<p>$ cal(A) = mat(1 - psi_(comma 11), -psi_(comma 12); - psi_(comma 21), 1 - psi_(comma 22)) wide bold((27)) $</p>
+<h3 id="convergence-and-shear-decomposition">5.2 Convergence and Shear Decomposition</h3>
+<p>The Jacobian can be decomposed into physically meaningful components. Define:</p>
+<p>$ kappa = 1/2 (psi_(, 11) + psi_(, 22)) = 1/2 nabla^2 psi wide bold((28)) $</p>
+<p>$ gamma_1 = 1/2 (psi_(, 11) - psi_(, 22)) wide bold((29)) $</p>
+<p>$ gamma_2 = psi_(, 12) = psi_(, 21) wide bold((30)) $</p>
+<p>The Jacobian becomes:</p>
+<p>$ boxed(cal(A) = mat(1 - kappa - gamma_1, -gamma_2; - gamma_2, 1 - kappa + gamma_1)) wide bold((31)) $</p>
+<p><strong>Physical interpretation:</strong></p>
+<ul>
+<li>$kappa$: <strong>Convergence</strong> — isotropic magnification (conserves shape, changes size)</li>
+<li>$gamma_1 , gamma_2$: <strong>Shear components</strong> — anisotropic distortion (changes shape)</li>
+<li>$gamma = sqrt(gamma_1^2 + gamma_2^2)$: <strong>Shear magnitude</strong></li>
+</ul>
+<h3 id="effect-on-source-shapes">5.3 Effect on Source Shapes</h3>
+<p>Consider a circular source with radius $r_s$. The image boundary is given by:</p>
+<p>$ mat(theta_1; theta_2) = cal(A)^(-1) mat(beta_1; beta_2) $</p>
+<p>For $beta_1^2 + beta_2^2 = r_s^2$, the image is an <strong>ellipse</strong> with semi-major and semi-minor axes determined by the eigenvalues of $cal(A)^(-1)$.</p>
+<p>The eigenvalues of $cal(A)$ are:</p>
+<p>$ lambda_plus.minus = 1 - kappa minus.plus gamma wide bold((32)) $</p>
+<p><strong>Image distortion:</strong> A circular source becomes an ellipse with axis ratio:</p>
+<p>$ b/a = (1 - kappa - gamma)/(1 - kappa + gamma) approx 1 - (2 gamma)/(1 - kappa) wide("for " gamma << 1) wide bold((33)) $</p>
+<h3 id="shear-pattern-demo">5.4 Shear Pattern Demo</h3>
+<div class="demo" data-src="shear-pattern-demo.js"></div>
+<p><strong>Observe:</strong> For a circularly symmetric lens (e.g., point mass), the shear is <strong>tangential</strong>:</p>
+<ul>
+<li>$gamma_1 = - gamma cos(2 phi.alt)$</li>
+<li>$gamma_2 = - gamma sin(2 phi.alt)$</li>
+</ul>
+<p>where $phi.alt$ is the azimuthal angle. This tangential alignment is the signature we observe.</p>
+<h2 id="reduced-shear-and-observables">6. Reduced Shear and Observables</h2>
+<h3 id="the-reduced-shear">6.1 The Reduced Shear</h3>
+<p>We cannot directly observe $kappa$ (we don’t know the unlensed size of galaxies). What we observe is the <strong>reduced shear</strong>:</p>
+<p>$ g = gamma/(1 - kappa) wide bold((34)) $</p>
+<p><strong>Derivation from image ellipticity:</strong> An intrinsically circular source ($epsilon.alt^s = 0$) produces an image with ellipticity:</p>
+<p>$ epsilon.alt = (a - b)/(a + b) = ((1 - kappa + gamma) -(1 - kappa - gamma))/((1 - kappa + gamma) + (1 - kappa - gamma)) = (2 gamma)/(2(1 - kappa)) = gamma/(1 - kappa) = g $</p>
+<p>More generally, for a source with intrinsic ellipticity $epsilon.alt^s$, the observed ellipticity is:</p>
+<p>$ epsilon.alt^"obs" approx epsilon.alt^s + g wide("to first order") wide bold((35)) $</p>
+<h3 id="weak-lensing-regime">6.2 Weak Lensing Regime</h3>
+<p><strong>Weak lensing</strong> is defined by:</p>
+<p>$ kappa, gamma << 1 wide bold((36)) $</p>
+<p>In this regime:</p>
+<p>$ g approx gamma wide bold((37)) $</p>
+<p>This is the regime relevant for cosmological surveys. Typical values:</p>
+<ul>
+<li>Strong lensing (multiple images): $kappa ~ 1$, $gamma ~ 0.1 - 1$</li>
+<li>Weak lensing: $kappa ~ 0.01 - 0.1$, $gamma ~ 0.01 - 0.05$</li>
+</ul>
+<h3 id="statistical-detection">6.3 Statistical Detection</h3>
+<p>For a single galaxy with intrinsic ellipticity $epsilon.alt^s$ (unknown), we cannot distinguish shear from intrinsic shape. However, intrinsic ellipticities are <strong>randomly oriented</strong>:</p>
+<p>$ chevron.l epsilon.alt^s chevron.r = 0 wide bold((38)) $</p>
+<p>while lensing shear causes <strong>coherent alignment</strong>. Averaging over $N$ galaxies:</p>
+<p>$ chevron.l epsilon.alt^"obs" chevron.r = g + 1/N sum_(i = 1)^N epsilon.alt_i^s approx g wide("for large " N) wide bold((39)) $</p>
+<p>The variance of the estimator is:</p>
+<p>$ sigma_g^2 = (sigma_epsilon.alt^2)/N wide bold((40)) $</p>
+<p>where $sigma_epsilon.alt approx 0.3$ is the intrinsic ellipticity dispersion (measured for galaxies).</p>
+<p><strong>Example:</strong> To detect $g = 0.01$ at $5 sigma$:</p>
+<p>$ N gt.tilde 25 ((sigma_epsilon.alt)/g)^2 ~ 25 times 900 = 22, 500 " galaxies" $</p>
+<p>This is why weak lensing requires <strong>large surveys</strong>.</p>
+<h2 id="mass-reconstruction-inverting-the-shear-field">7. Mass Reconstruction: Inverting the Shear Field</h2>
+<h3 id="kaiser-squires-inversion">7.1 Kaiser-Squires Inversion</h3>
+<p>Given shear measurements $gamma(bold(theta))$ across the sky, can we reconstruct $kappa(bold(theta))$ (and thus $Sigma$)?</p>
+<p>From equations (28)-(30):</p>
+<p>$ kappa = 1/2 nabla^2 psi $ $ gamma_1 = 1/2 (psi_(, 11) - psi_(, 22)) $ $ gamma_2 = psi_(, 12) $</p>
+<p>This can be written as:</p>
+<p>$ gamma_1 = 1/2 (partial_1^2 - partial_2^2) psi, wide gamma_2 = partial_1 partial_2 psi wide bold((41)) $</p>
+<p>Taking Fourier transforms (define $tilde(f) (upright(bold(k))) = integral f(bold(theta)) e^(i upright(bold(k)) dot.op bold(theta)) d^2 theta$):</p>
+<p>$ tilde(kappa) (upright(bold(k))) = - (k^2)/2 tilde(psi) (upright(bold(k))) $ $ tilde(gamma)_1 (upright(bold(k))) = - 1/2 (k_1^2 - k_2^2) tilde(psi) (upright(bold(k))) $ $ tilde(gamma)_2 (upright(bold(k))) = - k_1 k_2 tilde(psi) (upright(bold(k))) $</p>
+<p>Eliminating $tilde(psi)$:</p>
+<p>$ boxed(tilde(kappa) (upright(bold(k))) = (k_1^2 - k_2^2)/(k^2) tilde(gamma)_1 (upright(bold(k))) + (2 k_1 k_2)/(k^2) tilde(gamma)_2 (upright(bold(k)))) wide bold((42)) $</p>
+<p>This is the <strong>Kaiser-Squires (1993) inversion formula</strong>. Given the shear field, we can reconstruct the convergence (and thus mass) via Fourier transform!</p>
+<h3 id="real-space-inversion">7.2 Real-Space Inversion</h3>
+<p>Fourier transforming equation (42) back to real space gives an integral:</p>
+<p>$ kappa(bold(theta)) = 1/pi integral d^2 theta' thin cal(D) (bold(theta) - bold(theta)') gamma_+ (bold(theta)') wide bold((43)) $</p>
+<p>where $gamma_+ = gamma_1 cos(2 phi.alt) + gamma_2 sin(2 phi.alt)$ is the tangential shear component and $cal(D)$ is a kernel.</p>
+<p><strong>In practice:</strong> Real-space methods are sensitive to survey boundaries; Fourier methods handle boundaries better but require windowing.</p>
+<h3 id="mass-reconstruction-demo">7.3 Mass Reconstruction Demo</h3>
+<div class="demo" data-src="mass-reconstruction-demo.js"></div>
+<p><strong>Note the smoothing!</strong> Real reconstructions balance:</p>
+<ul>
+<li><strong>Resolution:</strong> High $k$ modes → fine structure</li>
+<li><strong>Noise:</strong> High $k$ amplifies measurement errors</li>
+</ul>
+<p>Optimal filtering (Wiener filtering) balances signal-to-noise.</p>
+<h2 id="cosmological-context-and-the-limber-approximation">8. Cosmological Context and the Limber Approximation</h2>
+<h3 id="generalization-to-cosmology">8.1 Generalization to Cosmology</h3>
+<p>In cosmology, both the lens and sources are distributed over a range of redshifts. For a source at comoving distance $chi_s$ and lens at $chi_l$, the effective lensing efficiency is:</p>
+<p>$ g(chi_l , chi_s) = (chi_s - chi_l)/(chi_s) wide("for " chi_l < chi_s) wide bold((44)) $</p>
+<p>The convergence at angle $bold(theta)$ due to matter between us and $chi_s$ is:</p>
+<p>$ kappa(bold(theta), chi_s) = integral_0^(chi_s) d chi thin (chi_s - chi)/(chi_s chi) (3 Omega_m H_0^2)/(2 c^2) delta(chi bold(theta), chi) a^(-1) wide bold((45)) $</p>
+<p>where $delta(upright(bold(x)) , chi)$ is the matter overdensity and $a = 1 \/ (1 + z)$ is the scale factor.</p>
+<h3 id="limber-approximation">8.2 Limber Approximation</h3>
+<p>For sources with a redshift distribution $n(z)$ (normalized: $integral n(z) d z = 1$), the observed convergence power spectrum is:</p>
+<p>$ C_kappa (ell) = integral_0^(chi_H) d chi thin (W^2 (chi))/(chi^2) P_delta (k = ell/chi , chi) wide bold((46)) $</p>
+<p>where:</p>
+<ul>
+<li>$W(chi)$ is the <strong>lensing kernel</strong> (weighted by source distribution)</li>
+<li>$P_delta (k, z)$ is the 3D matter power spectrum</li>
+<li>$ell$ is the 2D multipole (Fourier conjugate to $bold(theta)$)</li>
+</ul>
+<p>This is the <strong>Limber approximation</strong> (valid for $ell gt.tilde 10$, i.e., small angular scales).</p>
+<p><strong>Physical meaning:</strong> Lensing probes the matter power spectrum integrated along the line of sight.</p>
+<h2 id="systematic-effects-from-theory-to-practice">9. Systematic Effects: From Theory to Practice</h2>
+<h3 id="the-point-spread-function-psf">9.1 The Point Spread Function (PSF)</h3>
+<p>Telescopes convolve images with a <strong>Point Spread Function</strong> due to:</p>
+<ul>
+<li>Atmospheric seeing ($~ 0.5^(' ') - 1^(' ')$ FWHM for ground telescopes)</li>
+<li>Optical aberrations</li>
+<li>Pixelization</li>
+</ul>
+<p>The observed image is:</p>
+<p>$ I^"obs" (bold(x)) = (I^"true" * "PSF")(bold(x)) + "noise" wide bold((47)) $</p>
+<p><strong>Problem:</strong> The PSF itself has ellipticity $e^"PSF"$, which mimics shear! Even if $e^"PSF" ~ 1 %$, this contaminates the lensing signal ($g ~ 1 %$).</p>
+<p><strong>Requirements:</strong> For Stage IV surveys (LSST, Euclid, Roman), PSF ellipticity must be known to $Delta e^"PSF" lt.tilde 10^(-4)$: a factor of 100 below the signal!</p>
+<h3 id="shape-measurement-methods">9.2 Shape Measurement Methods</h3>
+<p>Traditional methods (e.g., <strong>ngmix</strong>, <strong>im3shape</strong>):</p>
+<ol type="1">
+<li>Model the galaxy as a Sérsic profile: $I(r) prop exp [-(r \/ r_e)^(1 \/ n)]$</li>
+<li>Fit for parameters: centroid, size $r_e$, ellipticity components $(e_1 , e_2)$, flux</li>
+<li>Simultaneously fit the PSF or deconvolve first</li>
+<li>This is <strong>slow</strong> (minutes per galaxy on CPU) and makes model assumptions</li>
+</ol>
+<h3 id="neural-network-approaches">9.3 Neural Network Approaches</h3>
+<p><strong>Idea:</strong> Train a convolutional neural network (CNN) to map:</p>
+<p>$ "Image pixels" stretch(->)^"CNN" (g_1, g_2, r_e, "flux", ...) $</p>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li><strong>Speed:</strong> 1000× faster on GPUs (milliseconds per galaxy)</li>
+<li><strong>No model assumptions:</strong> Network learns optimal features</li>
+<li><strong>Joint learning:</strong> Can simultaneously learn PSF deconvolution</li>
+</ul>
+<p><strong>Challenges:</strong></p>
+<ul>
+<li>Needs large training sets (simulated images)</li>
+<li>Must calibrate biases (networks can learn spurious correlations)</li>
+<li>Requires careful validation</li>
+</ul>
+<h2 id="my-research-shearnet">10. My Research: ShearNet</h2>
+<h3 id="architecture">10.1 Architecture</h3>
+<p>ShearNet is a residual CNN (inspired by ResNet) that takes $64 times 64$ pixel galaxy images (already PSF-corrected) and outputs:</p>
+<ul>
+<li>Shear estimates $hat(g)_1 , hat(g)_2$</li>
+<li>Galaxy size $r_e$</li>
+<li>Signal-to-noise ratio</li>
+<li>Flux</li>
+</ul>
+<p><strong>Key innovation:</strong> We use a <strong>physics-informed loss function</strong> that penalizes violations of symmetry properties (e.g., $g$ should transform correctly under rotation).</p>
+<h3 id="metacalibration-implementation">10.2 Metacalibration Implementation</h3>
+<p>To achieve the required precision, we implement <strong>metacalibration</strong> (Huff &amp; Mandelbaum 2017):</p>
+<ol type="1">
+<li><strong>Deconvolve PSF</strong> from observed image $I^"obs"$ to get $I^"clean"$</li>
+<li><strong>Apply artificial shear</strong> $g^"test"$ to $I^"clean"$ (known transformation)</li>
+<li><strong>Reconvolve with PSF</strong> and add noise</li>
+<li><strong>Remeasure shear</strong> $hat(g)^"out"$</li>
+<li><strong>Calibrate:</strong> The response $R = partial hat(g)^"out" \/ partial g^"test"$ tells us how to correct the original measurement</li>
+</ol>
+<p>For a shear measurement $hat(g)^"raw"$, the corrected estimate is:</p>
+<p>$ hat(g)^"corrected" = R^(-1) hat(g)^"raw" wide bold((48)) $</p>
+<p><strong>Our implementation:</strong> Use a separate <strong>PSF-deconvolution network</strong> before shear estimation network.</p>
+<h3 id="performance">10.3 Performance</h3>
+<p>Preliminary results on simulated data:</p>
+<ul>
+<li><strong>Speed:</strong> ~10,000 galaxies/minute on V100 GPU (vs. ~10/minute for ngmix)</li>
+<li><strong>Shear bias:</strong> $|m|< 0.005$ (multiplicative), $|c|< 5 times 10^(-4)$ (additive) after metacalibration</li>
+<li><strong>Requirements for LSST:</strong> $|m|< 0.003$, $|c|< 2 times 10^(-4)$</li>
+</ul>
+<p>We’re close but not there yet! Current work focuses on:</p>
+<ul>
+<li>Improving calibration for faint galaxies (SNR &lt; 20)</li>
+<li>Handling blended galaxies (overlapping images)</li>
+<li>Validating on real data from HSC survey</li>
+</ul>
+<h2 id="open-questions-and-future-directions">11. Open Questions and Future Directions</h2>
+<h3 id="theoretical">11.1 Theoretical</h3>
+<ul>
+<li><strong>Intrinsic alignments:</strong> Galaxies near each other have correlated shapes due to tidal forces. This contaminates the shear signal and must be modeled.</li>
+<li><strong>Baryonic effects:</strong> Gas, stars, and AGN feedback affect small-scale matter distribution. Can we constrain these from lensing?</li>
+<li><strong>Beyond Born approximation:</strong> For strong lensing or high-$z$ sources, photons are deflected multiple times (ray-tracing needed).</li>
+</ul>
+<h3 id="observational">11.2 Observational</h3>
+<ul>
+<li><strong>PSF modeling:</strong> Can we use stars plus machine learning to predict PSF to $10^(-4)$ accuracy?</li>
+<li><strong>Shear calibration:</strong> Can metacalibration reach $10^(-3)$ precision on real data?</li>
+<li><strong>Blending:</strong> 30% of galaxies in LSST will overlap. How do we measure their individual shears?</li>
+</ul>
+<h3 id="computational">11.3 Computational</h3>
+<ul>
+<li><strong>Scalability:</strong> LSST will observe $10^10$ galaxies. Processing this on GPUs is feasible, but validation/calibration pipelines must scale too.</li>
+<li><strong>Real-time analysis:</strong> Can we measure shear fast enough to guide observations (e.g., identify interesting clusters for spectroscopic follow-up)?</li>
+</ul>
+<h2 id="summary">12. Summary</h2>
+<p>We’ve derived weak gravitational lensing from first principles:</p>
+<ol type="1">
+<li><strong>Geodesic equation</strong> (GR) → photon deflection in curved spacetime</li>
+<li><strong>Weak-field limit</strong> → deflection angle $hat(alpha) = 4 G M \/ (c^2 b)$</li>
+<li><strong>Thin-lens approximation</strong> → lens equation $bold(beta) = bold(theta) - D_(L S) \/ D_S dot.op bold(alpha)$</li>
+<li><strong>Lensing potential</strong> $psi$ → convergence $kappa = 1/2 nabla^2 psi$, shear $gamma_i$ from second derivatives</li>
+<li><strong>Jacobian decomposition</strong> → $cal(A) = (1 - kappa) II - gamma dot.op ("traceless part")$</li>
+<li><strong>Reduced shear</strong> $g = gamma \/ (1 - kappa)$ is the observable (from galaxy ellipticities)</li>
+<li><strong>Kaiser-Squires inversion</strong> → reconstruct $kappa(bold(theta))$ from $gamma(bold(theta))$ via Fourier transform</li>
+<li><strong>Cosmological application</strong> → constrain matter power spectrum, dark energy</li>
+<li><strong>Systematics</strong> → PSF correction, shear calibration (metacalibration), intrinsic alignments</li>
+<li><strong>Neural networks</strong> (ShearNet) → fast, accurate shear estimation for next-generation surveys</li>
+</ol>
+<p>Weak lensing connects general relativity, cosmology, statistics, and machine learning—a truly interdisciplinary field at the frontier of astrophysics.</p>
+<h2 id="challenge-reconstruct-a-cluster">13. Challenge: Reconstruct a Cluster!</h2>
+<div class="demo" data-src="lensing-challenge.js"></div>
+<p><strong>Your task:</strong> Design a galaxy cluster, measure the shear from background galaxies, and see if you can recover the mass distribution!</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li><strong>Schneider, P., Ehlers, J., &amp; Falco, E. E. (1992).</strong> <em>Gravitational Lenses</em>. Springer. — The definitive textbook.</li>
+<li><strong>Bartelmann, M., &amp; Schneider, P. (2001).</strong> “Weak gravitational lensing.” <em>Physics Reports</em>, 340(4-5), 291-472. <a href="https://arxiv.org/abs/astro-ph/9912508">arXiv:astro-ph/9912508</a> — Comprehensive review.</li>
+<li><strong>Dodelson, S. (2003).</strong> <em>Modern Cosmology</em>. Academic Press. Chapter 9: Gravitational Lensing.</li>
+<li><strong>Kaiser, N., &amp; Squires, G. (1993).</strong> “Mapping the dark matter with weak gravitational lensing.” <em>ApJ</em>, 404, 441. — Original inversion formula.</li>
+<li><strong>Mandelbaum, R. (2018).</strong> “Weak Lensing for Precision Cosmology.” <em>ARAA</em>, 56, 393. <a href="https://arxiv.org/abs/1710.03235">arXiv:1710.03235</a></li>
+<li><strong>Huff, E., &amp; Mandelbaum, R. (2017).</strong> “Metacalibration: Direct Self-Calibration of Biases in Shear Measurement.” <a href="https://arxiv.org/abs/1702.02600">arXiv:1702.02600</a></li>
+<li><strong>Kilbinger, M. (2015).</strong> “Cosmology with cosmic shear observations: a review.” <em>Rep. Prog. Phys.</em>, 78, 086901. <a href="https://arxiv.org/abs/1411.0115">arXiv:1411.0115</a></li>
+<li><strong>Weinberg, S. (1972).</strong> <em>Gravitation and Cosmology</em>. Wiley. Section 11.8: Light deflection.</li>
+<li><strong>Software:</strong> <a href="https://github.com/s-Sayan/ShearNet">github.com/s-Sayan/ShearNet</a></li>
+</ol>
+<hr>
+<p><strong>Questions or corrections?</strong> Email: adfield@wpi.edu</p>
+
+</article>
+</main>
+<footer>
+<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/feed.xml">RSS</a></p>
+</footer>
+</body>
+</html>
