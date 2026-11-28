@@ -12,7 +12,8 @@ site/              the website itself: hand-written HTML (edit these)
   blog/<slug>/     one folder per post: index.html, plus its images and demos
   sims/<slug>/     one folder per simulation: index.html, sim.js, thumbnail
 math.typ           Typst macros available in every equation
-build.py           site/ -> public/  (typesets math, writes feed + sitemap, checks links)
+build.py           site/ -> releases/<id>/, then points public at it
+tests/             python3 -m unittest
 deploy.sh          on the Pi: git pull, then build
 deploy/nginx.conf  nginx server blocks, including redirects from old URLs
 ```
@@ -54,11 +55,17 @@ thumbnail, and add a card to `site/sims/index.html`.
 ## Building
 
 ```sh
-python3 build.py           # writes public/
+python3 build.py           # builds releases/<id>/ and points public at it
 python3 build.py --serve   # ...and previews it at http://localhost:8000
+python3 -m unittest        # tests for the build
 ```
 
 Needs Python 3.9+ and the Typst CLI, 0.15 or newer. Nothing else.
+
+A build either publishes a complete site or nothing: math errors and broken
+internal links stop it before anything goes live. Publishing is a single
+atomic rename of the `public` symlink, so nginx never sees a partial site, and
+only one build can run at a time.
 
 ## Deploying on the Pi
 
@@ -68,10 +75,14 @@ Needs Python 3.9+ and the Typst CLI, 0.15 or newer. Nothing else.
    and copy the `typst` binary to `/usr/local/bin/`. Or: `cargo install --locked typst-cli`.
 2. Clone this repo and run `./deploy.sh`.
 3. Install `deploy/nginx.conf` (instructions at its top), with `root` pointing
-   at this repo's `public/`.
+   at this repo's `public`.
 
-After that, publishing is `./deploy.sh`. The build swaps in the new `public/`
-only once it has fully succeeded.
+After that, publishing is `./deploy.sh`. The previous release stays in
+`releases/`; to roll back, `ln -sfn releases/<previous-id> public`.
+
+Upgrading from the old site with its FastAPI backend: back up `server/data/`
+(the SQLite database) and `server/.env` somewhere outside the checkout, then
+`sudo systemctl disable --now adamfield-api` and remove its unit file.
 
 ## Cloudflare
 

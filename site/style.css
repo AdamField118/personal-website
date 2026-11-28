@@ -145,12 +145,27 @@ svg.math.display { display: block; margin: 1rem auto; max-width: 100%; height: a
 .sim-grid .title { display: block; margin-top: 0.5rem; font-weight: 600; color: var(--accent); }
 .sim-grid .detail { display: block; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
 
-/* The simulation scripts build their own panels; on small screens show the
-   canvas first and let controls follow, and drop their duplicate title. */
-#simulation-container { color-scheme: light; color: #1d1f21; }
-#simulation-container .sim-header { display: none; }
-@media (max-width: 50rem) {
-  #simulation-container .sim-layout { display: flex !important; flex-direction: column; }
-  #simulation-container .visualization-area { order: -1; }
-}
+/* A simulation (built by sims/kit.js): canvases on the left, panel on the right;
+   on narrow screens the canvases come first and the panel follows. */
+.sim { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.5rem; align-items: start; margin: 1.5rem 0 2.5rem; }
+.sim-stage { display: grid; gap: 1rem; min-width: 0; }
+.sim-stage figure { margin: 0; text-align: left; }
+.sim-stage canvas { display: block; width: 100%; border: 1px solid var(--rule); border-radius: 6px; touch-action: none; }
+.sim-panel { display: grid; gap: 1.25rem; font-size: 0.95rem; }
+.sim-controls { display: grid; gap: 0.85rem; }
+.sim-controls label { display: grid; gap: 0.15rem 0.5rem; }
+.sim-controls .slider { grid-template-columns: 1fr auto; }
+.sim-controls .slider input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--accent); }
+.sim-controls output { font-variant-numeric: tabular-nums; color: var(--muted); }
+.sim-controls .checkbox { grid-template-columns: auto 1fr; align-items: center; accent-color: var(--accent); }
+.sim-controls select { font: inherit; padding: 0.3rem; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 5px; }
+.sim-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sim-actions button { font: inherit; padding: 0.4rem 0.85rem; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 5px; cursor: pointer; }
+.sim-actions button:hover { border-color: var(--muted); }
+.sim-actions button.primary { min-width: 5.5rem; color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.sim-readouts { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 0.75rem; margin: 0; padding-top: 1rem; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.sim-readouts:empty { display: none; }
+.sim-readouts dt { color: var(--muted); }
+.sim-readouts dd { margin: 0; text-align: right; }
+@media (max-width: 50rem) { .sim { grid-template-columns: 1fr; } }
 .notes { max-width: 46rem; }

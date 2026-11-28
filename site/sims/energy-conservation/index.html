@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Energy Conservation — Adam Field</title>
-<meta name="description" content="Watch potential energy transform into kinetic energy, with air resistance and bouncing.">
+<meta name="description" content="A bouncing ball with air drag: kinetic, potential and heat always add up to the energy it started with.">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/favicon.ico">
 </head>
@@ -22,7 +22,8 @@
 <p>Air resistance and imperfect bounces steadily drain mechanical energy into heat, which is why each bounce is lower than the last.</p>
 <h3>Things to try</h3>
 <ul>
-<li>Turn air resistance off and check the ball returns to its original height each bounce.</li>
+<li>Set the restitution to 1 and the drag to 0, and check the ball returns to its starting height on every bounce.</li>
+<li>With <em>e</em> below 1, each peak is <em>e</em><sup>2</sup> times the one before: compare the last peak height with the drop height.</li>
 <li>Watch the kinetic and potential energy bars: their sum stays constant in the ideal case.</li>
 </ul>
 </section>
@@ -30,6 +31,7 @@
 <footer>
 <p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/sims/">All simulations</a></p>
 </footer>
+<script src="/sims/kit.js"></script>
 <script src="sim.js"></script>
 </body>
 </html>

@@ -1,6 +1,13 @@
-# Build output (python3 build.py) and its Typst cache
-public/
-public.new/
-public.old/
-.math-cache/
+# Build output (python3 build.py): releases, the public symlink, cache, lock
+/public
+/releases/
+/.public-*
+/.math-cache/
+/.build.lock
 __pycache__/
+
+# The old backend's private config and database, in case an existing checkout
+# still has them on disk. Back them up elsewhere; never commit them.
+server/.env
+server/data/
+*.db

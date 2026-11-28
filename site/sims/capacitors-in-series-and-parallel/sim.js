@@ -1,898 +1,214 @@
-const container = document.getElementById('simulation-container');
+// Capacitors in series and parallel, charging through a resistor R. The
+// network acts like one capacitor C_eq, so the battery's charge grows as
+// Q(t) = C_eq V (1 - e^(-t / R C_eq)); how that charge shares out depends on
+// the wiring: in series every capacitor holds the same Q, in parallel each
+// sees the same voltage.
+const sim = new Sim({
+  name: 'capacitors-in-series-and-parallel',
+  columns: ['t (s)', 'current (A)', 'Q from battery (C)', 'Q1 (C)', 'V1 (V)', 'Q2 (C)', 'V2 (V)', 'Q3 (C)', 'V3 (V)', 'energy stored (J)'],
+  dt: 1 / 1000,
+  sampleEvery: 0.01,
+});
 
-container.innerHTML = `
-    <div class="physics-sim-container">
-        <div class="sim-header">
-            <h2>Capacitors in Series and Parallel</h2>
-            <p>Explore how capacitors combine in different circuit configurations!</p>
-        </div>
-        
-        <div class="sim-layout">
-            <div class="controls-panel">
-                <h3>Controls</h3>
-                
-                <div class="control-group">
-                    <label>Circuit Type</label>
-                    <select id="circuitType">
-                        <option value="series">Series</option>
-                        <option value="parallel">Parallel</option>
-                    </select>
-                </div>
-                
-                <div class="control-group">
-                    <label>Capacitor 1 (μF)</label>
-                    <input type="range" id="cap1" min="1" max="100" value="10" step="1">
-                    <span id="cap1Value">10</span>
-                </div>
-                
-                <div class="control-group">
-                    <label>Capacitor 2 (μF)</label>
-                    <input type="range" id="cap2" min="1" max="100" value="20" step="1">
-                    <span id="cap2Value">20</span>
-                </div>
-                
-                <div class="control-group">
-                    <label>Capacitor 3 (μF)</label>
-                    <input type="range" id="cap3" min="1" max="100" value="30" step="1">
-                    <span id="cap3Value">30</span>
-                </div>
-                
-                <div class="control-group">
-                    <label>Voltage (V)</label>
-                    <input type="range" id="voltage" min="5" max="50" value="12" step="1">
-                    <span id="voltageValue">12</span>
-                </div>
-                
-                <div class="button-group">
-                    <button id="calculate">Calculate</button>
-                    <button id="charge">Charge Capacitors</button>
-                    <button id="discharge">Discharge</button>
-                </div>
-                
-                <div class="info-panel">
-                    <h4>Equivalent Capacitance</h4>
-                    <div class="info-row">
-                        <span>C<sub>eq</sub>:</span>
-                        <span id="ceqDisplay">0.0 μF</span>
-                    </div>
-                </div>
-                
-                <div class="info-panel">
-                    <h4>Individual Capacitors</h4>
-                    <div class="info-row">
-                        <span>C₁ Charge:</span>
-                        <span id="q1Display">0.0 μC</span>
-                    </div>
-                    <div class="info-row">
-                        <span>C₁ Voltage:</span>
-                        <span id="v1Display">0.0 V</span>
-                    </div>
-                    <div class="info-row">
-                        <span>C₂ Charge:</span>
-                        <span id="q2Display">0.0 μC</span>
-                    </div>
-                    <div class="info-row">
-                        <span>C₂ Voltage:</span>
-                        <span id="v2Display">0.0 V</span>
-                    </div>
-                    <div class="info-row">
-                        <span>C₃ Charge:</span>
-                        <span id="q3Display">0.0 μC</span>
-                    </div>
-                    <div class="info-row">
-                        <span>C₃ Voltage:</span>
-                        <span id="v3Display">0.0 V</span>
-                    </div>
-                </div>
-                
-                <div class="info-panel">
-                    <h4>Total Energy</h4>
-                    <div class="info-row">
-                        <span>Stored Energy:</span>
-                        <span id="energyDisplay">0.0 μJ</span>
-                    </div>
-                </div>
-                
-                <div class="equation-panel">
-                    <h4>Formulas</h4>
-                    <div class="principle" style="font-size: 14px;">
-                        Series: 1/C<sub>eq</sub> = 1/C₁ + 1/C₂ + 1/C₃
-                    </div>
-                    <div class="principle" style="font-size: 14px;">
-                        Parallel: C<sub>eq</sub> = C₁ + C₂ + C₃
-                    </div>
-                    <div class="principle" style="font-size: 14px;">
-                        Q = CV, E = ½CV²
-                    </div>
-                </div>
-            </div>
-            
-            <div class="visualization-area">
-                <canvas id="mainCanvas"></canvas>
-                <canvas id="plotCanvas"></canvas>
-            </div>
-        </div>
-    </div>
-`;
+const MODES = { series: 'All three in series', parallel: 'All three in parallel', mixed: 'C₁ in series with (C₂ ∥ C₃)' };
+sim.select('mode', { label: 'Wiring', options: MODES, value: 'series' });
+sim.slider('V', { label: 'Battery voltage', unit: 'V', min: 1, max: 24, step: 0.5, value: 12 });
+sim.slider('R', { label: 'Charging resistor R', unit: 'kΩ', min: 10, max: 500, step: 10, value: 100 });
+sim.slider('C1', { label: 'C₁', unit: 'μF', min: 1, max: 50, step: 1, value: 10 });
+sim.slider('C2', { label: 'C₂', unit: 'μF', min: 1, max: 50, step: 1, value: 20 });
+sim.slider('C3', { label: 'C₃', unit: 'μF', min: 1, max: 50, step: 1, value: 30 });
 
-const style = document.createElement('style');
-style.textContent = `
-    .physics-sim-container {
-        padding: 20px;
-        max-width: 1400px;
-        margin: 0 auto;
-    }
-    
-    .sim-header {
-        text-align: center;
-        margin-bottom: 20px;
-        padding: 15px;
-        background: rgba(0, 69, 139, 0.1);
-        border-radius: 8px;
-    }
-    
-    .sim-header h2 {
-        color: #00458b;
-        margin-bottom: 10px;
-    }
-    
-    .sim-layout {
-        display: flex;
-        gap: 20px;
-    }
-    
-    .controls-panel {
-        min-width: 280px;
-        background: #f8f8f8;
-        padding: 20px;
-        border-radius: 8px;
-        height: fit-content;
-    }
-    
-    .controls-panel h3 {
-        margin-top: 0;
-        color: #00458b;
-    }
-    
-    .control-group {
-        margin-bottom: 20px;
-    }
-    
-    .control-group label {
-        display: block;
-        margin-bottom: 5px;
-        font-weight: bold;
-        font-size: 14px;
-    }
-    
-    .control-group select {
-        width: 100%;
-        padding: 8px;
-        border-radius: 5px;
-        border: 1px solid #ccc;
-        font-size: 14px;
-    }
-    
-    .control-group input[type="range"] {
-        width: 100%;
-        margin: 5px 0;
-    }
-    
-    .control-group span {
-        display: inline-block;
-        min-width: 60px;
-        font-family: monospace;
-        color: #00458b;
-    }
-    
-    .button-group {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        margin: 20px 0;
-    }
-    
-    .button-group button {
-        padding: 10px;
-        background: #00458b;
-        color: white;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        font-size: 14px;
-    }
-    
-    .button-group button:hover {
-        background: #003366;
-    }
-    
-    .info-panel, .equation-panel {
-        background: white;
-        padding: 15px;
-        border-radius: 5px;
-        margin-top: 20px;
-    }
-    
-    .info-panel h4, .equation-panel h4 {
-        margin-top: 0;
-        color: #00458b;
-    }
-    
-    .info-row {
-        display: flex;
-        justify-content: space-between;
-        margin: 8px 0;
-        font-size: 14px;
-    }
-    
-    .info-row span:last-child {
-        font-family: monospace;
-        font-weight: bold;
-        color: #00458b;
-    }
-    
-    .principle {
-        text-align: center;
-        font-size: 18px;
-        font-weight: bold;
-        color: #00458b;
-        margin: 10px 0;
-        font-family: 'Times New Roman', serif;
-        padding: 8px;
-        background: #f0f8ff;
-        border-radius: 5px;
-    }
-    
-    .visualization-area {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-    
-    #mainCanvas {
-        width: 100%;
-        height: 400px;
-        background: white;
-        border: 2px solid #ddd;
-        border-radius: 8px;
-    }
-    
-    #plotCanvas {
-        width: 100%;
-        height: 250px;
-        background: white;
-        border: 2px solid #ddd;
-        border-radius: 8px;
-    }
-    
-    @media (prefers-color-scheme: dark) {
-        .sim-header {
-            background: rgba(125, 179, 240, 0.1);
-        }
-        
-        .sim-header h2 {
-            color: #7db3f0;
-        }
-        
-        .controls-panel {
-            background: #2a2a2a;
-        }
-        
-        .controls-panel h3 {
-            color: #7db3f0;
-        }
-        
-        .control-group label {
-            color: #e4e4e4;
-        }
-        
-        .control-group select {
-            background: #1a1a1a;
-            color: #e4e4e4;
-            border-color: #404040;
-        }
-        
-        .control-group span {
-            color: #7db3f0;
-        }
-        
-        .info-panel, .equation-panel {
-            background: #1a1a1a;
-            color: #e4e4e4;
-        }
-        
-        .info-panel h4, .equation-panel h4 {
-            color: #7db3f0;
-        }
-        
-        .info-row span:last-child {
-            color: #7db3f0;
-        }
-        
-        .principle {
-            color: #7db3f0;
-            background: #0a1a2a;
-        }
-        
-        #mainCanvas, #plotCanvas {
-            background: #1a1a1a;
-            border-color: #404040;
-        }
-    }
-    
-    @media (max-width: 768px) {
-        .sim-layout {
-            flex-direction: column;
-        }
-        
-        .controls-panel {
-            width: 100%;
-        }
-    }
-`;
-document.head.appendChild(style);
+const scene = sim.canvas('Press Play to close the switch. Dots: the current, slowing as the capacitors fill. + and − show the charge on each plate.', 16 / 8, 1 / 1);
+const qPlot = sim.canvas('Charge on each capacitor. In series all three carry the same charge, so their curves lie on top of each other.', 5 / 2);
+const vPlot = sim.canvas('Voltage across each capacitor (grey dashed: the battery). In parallel they share one voltage.', 5 / 2);
+sim.addReadouts({
+  ceq: ['Equivalent capacitance', 'μF', 2],
+  tau: ['Time constant R·C_eq', 's', 3],
+  qmax: ['Final charge C_eq·V', 'μC', 1],
+  I: ['Current now', 'mA', 4],
+  E: ['Energy stored', 'mJ', 3],
+  cs: ['If all in series', 'μF', 2],
+  cp: ['If all in parallel', 'μF', 2],
+});
 
-class CapacitorCircuits {
-    constructor() {
-        this.mainCanvas = document.getElementById('mainCanvas');
-        this.plotCanvas = document.getElementById('plotCanvas');
-        this.mainCtx = this.mainCanvas.getContext('2d');
-        this.plotCtx = this.plotCanvas.getContext('2d');
-        
-        // Circuit parameters
-        this.circuitType = 'series';
-        this.cap1 = 10; // μF
-        this.cap2 = 20; // μF
-        this.cap3 = 30; // μF
-        this.voltage = 12; // V
-        
-        // Calculated values
-        this.ceq = 0;
-        this.q1 = 0;
-        this.q2 = 0;
-        this.q3 = 0;
-        this.v1 = 0;
-        this.v2 = 0;
-        this.v3 = 0;
-        this.energy = 0;
-        
-        // Charging animation
-        this.charging = false;
-        this.chargeLevel = 0;
-        this.time = 0;
-        this.lastTime = 0;
-        
-        // Data for plotting
-        this.timeData = [];
-        this.chargeData = [];
-        this.voltageData = [];
-        this.maxDataPoints = 200;
-        
-        this.setupCanvas();
-        this.setupEventListeners();
-        this.calculate();
-        this.updateDisplays();
-        this.draw();
-        this.drawPlot();
-    }
-    
-    setupCanvas() {
-        this.mainCanvas.width = this.mainCanvas.offsetWidth;
-        this.mainCanvas.height = this.mainCanvas.offsetHeight;
-        this.plotCanvas.width = this.plotCanvas.offsetWidth;
-        this.plotCanvas.height = this.plotCanvas.offsetHeight;
-    }
-    
-    setupEventListeners() {
-        document.getElementById('circuitType').addEventListener('change', (e) => {
-            this.circuitType = e.target.value;
-            this.calculate();
-            this.updateDisplays();
-            this.draw();
-        });
-        
-        document.getElementById('cap1').addEventListener('input', (e) => {
-            this.cap1 = parseFloat(e.target.value);
-            document.getElementById('cap1Value').textContent = this.cap1;
-            this.calculate();
-            this.updateDisplays();
-            this.draw();
-        });
-        
-        document.getElementById('cap2').addEventListener('input', (e) => {
-            this.cap2 = parseFloat(e.target.value);
-            document.getElementById('cap2Value').textContent = this.cap2;
-            this.calculate();
-            this.updateDisplays();
-            this.draw();
-        });
-        
-        document.getElementById('cap3').addEventListener('input', (e) => {
-            this.cap3 = parseFloat(e.target.value);
-            document.getElementById('cap3Value').textContent = this.cap3;
-            this.calculate();
-            this.updateDisplays();
-            this.draw();
-        });
-        
-        document.getElementById('voltage').addEventListener('input', (e) => {
-            this.voltage = parseFloat(e.target.value);
-            document.getElementById('voltageValue').textContent = this.voltage;
-            this.calculate();
-            this.updateDisplays();
-            this.draw();
-        });
-        
-        document.getElementById('calculate').addEventListener('click', () => {
-            this.calculate();
-            this.updateDisplays();
-            this.draw();
-        });
-        
-        document.getElementById('charge').addEventListener('click', () => {
-            if (!this.charging) {
-                this.charging = true;
-                this.chargeLevel = 0;
-                this.time = 0;
-                this.timeData = [];
-                this.chargeData = [];
-                this.voltageData = [];
-                this.lastTime = performance.now();
-                this.animate();
-            }
-        });
-        
-        document.getElementById('discharge').addEventListener('click', () => {
-            this.charging = false;
-            this.chargeLevel = 0;
-            this.time = 0;
-            this.timeData = [];
-            this.chargeData = [];
-            this.voltageData = [];
-            this.draw();
-            this.drawPlot();
-        });
-        
-        window.addEventListener('resize', () => this.setupCanvas());
-    }
-    
-    calculate() {
-        if (this.circuitType === 'series') {
-            // Series: 1/Ceq = 1/C1 + 1/C2 + 1/C3
-            this.ceq = 1 / (1/this.cap1 + 1/this.cap2 + 1/this.cap3);
-            
-            // In series, charge is same on all capacitors
-            const totalQ = this.ceq * this.voltage;
-            this.q1 = totalQ;
-            this.q2 = totalQ;
-            this.q3 = totalQ;
-            
-            // V = Q/C for each
-            this.v1 = this.q1 / this.cap1;
-            this.v2 = this.q2 / this.cap2;
-            this.v3 = this.q3 / this.cap3;
-        } else {
-            // Parallel: Ceq = C1 + C2 + C3
-            this.ceq = this.cap1 + this.cap2 + this.cap3;
-            
-            // In parallel, voltage is same on all capacitors
-            this.v1 = this.voltage;
-            this.v2 = this.voltage;
-            this.v3 = this.voltage;
-            
-            // Q = CV for each
-            this.q1 = this.cap1 * this.v1;
-            this.q2 = this.cap2 * this.v2;
-            this.q3 = this.cap3 * this.v3;
-        }
-        
-        // Total energy: E = ½CV²
-        this.energy = 0.5 * this.ceq * this.voltage * this.voltage;
-    }
-    
-    updateDisplays() {
-        document.getElementById('ceqDisplay').textContent = this.ceq.toFixed(2) + ' μF';
-        
-        document.getElementById('q1Display').textContent = (this.q1 * this.chargeLevel).toFixed(2) + ' μC';
-        document.getElementById('v1Display').textContent = (this.v1 * this.chargeLevel).toFixed(2) + ' V';
-        
-        document.getElementById('q2Display').textContent = (this.q2 * this.chargeLevel).toFixed(2) + ' μC';
-        document.getElementById('v2Display').textContent = (this.v2 * this.chargeLevel).toFixed(2) + ' V';
-        
-        document.getElementById('q3Display').textContent = (this.q3 * this.chargeLevel).toFixed(2) + ' μC';
-        document.getElementById('v3Display').textContent = (this.v3 * this.chargeLevel).toFixed(2) + ' V';
-        
-        document.getElementById('energyDisplay').textContent = (this.energy * this.chargeLevel * this.chargeLevel).toFixed(2) + ' μJ';
-    }
-    
-    draw() {
-        const ctx = this.mainCtx;
-        const canvas = this.mainCanvas;
-        
-        ctx.fillStyle = getComputedStyle(canvas).backgroundColor;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
-        const centerX = canvas.width / 2;
-        const centerY = canvas.height / 2;
-        
-        if (this.circuitType === 'series') {
-            this.drawSeriesCircuit(ctx, centerX, centerY);
-        } else {
-            this.drawParallelCircuit(ctx, centerX, centerY);
-        }
-    }
-    
-    drawSeriesCircuit(ctx, centerX, centerY) {
-        const spacing = 150;
-        
-        // Draw battery
-        const batteryX = centerX - spacing * 1.5;
-        this.drawBattery(ctx, batteryX, centerY, this.voltage);
-        
-        // Draw capacitors
-        const cap1X = centerX - spacing * 0.5;
-        const cap2X = centerX + spacing * 0.5;
-        const cap3X = centerX + spacing * 1.5;
-        
-        this.drawCapacitor(ctx, cap1X, centerY, this.cap1, this.chargeLevel, 'C₁');
-        this.drawCapacitor(ctx, cap2X, centerY, this.cap2, this.chargeLevel, 'C₂');
-        this.drawCapacitor(ctx, cap3X, centerY, this.cap3, this.chargeLevel, 'C₃');
-        
-        // Draw wires
-        ctx.strokeStyle = window.matchMedia('(prefers-color-scheme: dark)').matches ? '#666' : '#000';
-        ctx.lineWidth = 3;
-        
-        // Top wire
-        ctx.beginPath();
-        ctx.moveTo(batteryX + 15, centerY - 40);
-        ctx.lineTo(cap1X - 30, centerY - 40);
-        ctx.lineTo(cap1X - 30, centerY);
-        ctx.stroke();
-        
-        ctx.beginPath();
-        ctx.moveTo(cap1X + 30, centerY);
-        ctx.lineTo(cap1X + 30, centerY - 40);
-        ctx.lineTo(cap2X - 30, centerY - 40);
-        ctx.lineTo(cap2X - 30, centerY);
-        ctx.stroke();
-        
-        ctx.beginPath();
-        ctx.moveTo(cap2X + 30, centerY);
-        ctx.lineTo(cap2X + 30, centerY - 40);
-        ctx.lineTo(cap3X - 30, centerY - 40);
-        ctx.lineTo(cap3X - 30, centerY);
-        ctx.stroke();
-        
-        // Bottom wire
-        ctx.beginPath();
-        ctx.moveTo(batteryX + 15, centerY + 40);
-        ctx.lineTo(cap3X + 30, centerY + 40);
-        ctx.lineTo(cap3X + 30, centerY);
-        ctx.stroke();
-        
-        // Current arrows (if charging)
-        if (this.charging && this.chargeLevel < 1) {
-            this.drawCurrentArrow(ctx, batteryX + 60, centerY - 40, true);
-            this.drawCurrentArrow(ctx, cap1X + 60, centerY - 40, true);
-            this.drawCurrentArrow(ctx, cap2X + 60, centerY - 40, true);
-        }
-    }
-    
-    drawParallelCircuit(ctx, centerX, centerY) {
-        const spacing = 100;
-        
-        // Draw battery
-        const batteryX = centerX - 200;
-        this.drawBattery(ctx, batteryX, centerY, this.voltage);
-        
-        // Draw junction points
-        const junctionX1 = centerX - 80;
-        const junctionX2 = centerX + 180;
-        
-        // Draw capacitors at different heights
-        const cap1Y = centerY - spacing;
-        const cap2Y = centerY;
-        const cap3Y = centerY + spacing;
-        
-        this.drawCapacitor(ctx, centerX + 50, cap1Y, this.cap1, this.chargeLevel, 'C₁');
-        this.drawCapacitor(ctx, centerX + 50, cap2Y, this.cap2, this.chargeLevel, 'C₂');
-        this.drawCapacitor(ctx, centerX + 50, cap3Y, this.cap3, this.chargeLevel, 'C₃');
-        
-        // Draw wires
-        ctx.strokeStyle = window.matchMedia('(prefers-color-scheme: dark)').matches ? '#666' : '#000';
-        ctx.lineWidth = 3;
-        
-        // From battery to first junction
-        ctx.beginPath();
-        ctx.moveTo(batteryX + 15, centerY - 40);
-        ctx.lineTo(junctionX1, centerY - 40);
-        ctx.lineTo(junctionX1, centerY - spacing);
-        ctx.stroke();
-        
-        // Junction to capacitors
-        ctx.beginPath();
-        ctx.moveTo(junctionX1, cap1Y);
-        ctx.lineTo(centerX + 50 - 30, cap1Y);
-        ctx.stroke();
-        
-        ctx.beginPath();
-        ctx.moveTo(junctionX1, centerY - 40);
-        ctx.lineTo(centerX + 50 - 30, cap2Y);
-        ctx.stroke();
-        
-        ctx.beginPath();
-        ctx.moveTo(junctionX1, centerY - 40);
-        ctx.lineTo(junctionX1, cap3Y);
-        ctx.lineTo(centerX + 50 - 30, cap3Y);
-        ctx.stroke();
-        
-        // From capacitors to second junction
-        ctx.beginPath();
-        ctx.moveTo(centerX + 50 + 30, cap1Y);
-        ctx.lineTo(junctionX2, cap1Y);
-        ctx.lineTo(junctionX2, centerY + 40);
-        ctx.stroke();
-        
-        ctx.beginPath();
-        ctx.moveTo(centerX + 50 + 30, cap2Y);
-        ctx.lineTo(junctionX2, cap2Y);
-        ctx.stroke();
-        
-        ctx.beginPath();
-        ctx.moveTo(centerX + 50 + 30, cap3Y);
-        ctx.lineTo(junctionX2, cap3Y);
-        ctx.stroke();
-        
-        // Back to battery
-        ctx.beginPath();
-        ctx.moveTo(junctionX2, centerY + 40);
-        ctx.lineTo(batteryX + 15, centerY + 40);
-        ctx.stroke();
-        
-        // Current arrows (if charging)
-        if (this.charging && this.chargeLevel < 1) {
-            this.drawCurrentArrow(ctx, batteryX + 80, centerY - 40, true);
-        }
-    }
-    
-    drawCapacitor(ctx, x, y, capacitance, chargeLevel, label) {
-        const plateWidth = 40;
-        const plateHeight = 5;
-        const plateGap = 20;
-        
-        // Draw plates
-        ctx.fillStyle = window.matchMedia('(prefers-color-scheme: dark)').matches ? '#888' : '#333';
-        ctx.fillRect(x - plateWidth/2, y - plateGap/2 - plateHeight, plateWidth, plateHeight);
-        ctx.fillRect(x - plateWidth/2, y + plateGap/2, plateWidth, plateHeight);
-        
-        // Draw charge indicators
-        if (chargeLevel > 0) {
-            const numCharges = Math.floor(chargeLevel * 5) + 1;
-            
-            // Negative charges on top plate
-            ctx.fillStyle = '#0066ff';
-            for (let i = 0; i < numCharges; i++) {
-                const chargeX = x - plateWidth/2 + plateWidth * (i + 0.5) / numCharges;
-                ctx.beginPath();
-                ctx.arc(chargeX, y - plateGap/2 - plateHeight - 8, 4, 0, Math.PI * 2);
-                ctx.fill();
-                
-                ctx.font = '10px Arial';
-                ctx.textAlign = 'center';
-                ctx.fillText('-', chargeX, y - plateGap/2 - plateHeight - 5);
-            }
-            
-            // Positive charges on bottom plate
-            ctx.fillStyle = '#ff0000';
-            for (let i = 0; i < numCharges; i++) {
-                const chargeX = x - plateWidth/2 + plateWidth * (i + 0.5) / numCharges;
-                ctx.beginPath();
-                ctx.arc(chargeX, y + plateGap/2 + plateHeight + 8, 4, 0, Math.PI * 2);
-                ctx.fill();
-                
-                ctx.font = '10px Arial';
-                ctx.textAlign = 'center';
-                ctx.fillText('+', chargeX, y + plateGap/2 + plateHeight + 11);
-            }
-        }
-        
-        // Draw connecting wires
-        ctx.strokeStyle = window.matchMedia('(prefers-color-scheme: dark)').matches ? '#666' : '#000';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(x - 30, y);
-        ctx.lineTo(x, y - plateGap/2 - plateHeight);
-        ctx.stroke();
-        
-        ctx.beginPath();
-        ctx.moveTo(x, y + plateGap/2 + plateHeight);
-        ctx.lineTo(x + 30, y);
-        ctx.stroke();
-        
-        // Label
-        ctx.fillStyle = window.matchMedia('(prefers-color-scheme: dark)').matches ? '#e4e4e4' : '#333';
-        ctx.font = '14px Arial';
-        ctx.textAlign = 'center';
-        ctx.fillText(label, x, y - 40);
-        ctx.font = '11px Arial';
-        ctx.fillText(capacitance + ' μF', x, y - 25);
-    }
-    
-    drawBattery(ctx, x, y, voltage) {
-        const width = 30;
-        const height = 50;
-        
-        // Draw battery symbol
-        ctx.strokeStyle = window.matchMedia('(prefers-color-scheme: dark)').matches ? '#666' : '#000';
-        ctx.lineWidth = 4;
-        
-        // Positive terminal (longer)
-        ctx.beginPath();
-        ctx.moveTo(x - width/2, y - 20);
-        ctx.lineTo(x + width/2, y - 20);
-        ctx.stroke();
-        
-        // Negative terminal (shorter)
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(x - width/4, y + 20);
-        ctx.lineTo(x + width/4, y + 20);
-        ctx.stroke();
-        
-        // Middle bars
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(x - width/3, y - 5);
-        ctx.lineTo(x + width/3, y - 5);
-        ctx.stroke();
-        
-        ctx.beginPath();
-        ctx.moveTo(x - width/3, y + 5);
-        ctx.lineTo(x + width/3, y + 5);
-        ctx.stroke();
-        
-        // Connecting wires
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(x, y - 20);
-        ctx.lineTo(x, y - 40);
-        ctx.lineTo(x + 15, y - 40);
-        ctx.stroke();
-        
-        ctx.beginPath();
-        ctx.moveTo(x, y + 20);
-        ctx.lineTo(x, y + 40);
-        ctx.lineTo(x + 15, y + 40);
-        ctx.stroke();
-        
-        // Labels
-        ctx.fillStyle = window.matchMedia('(prefers-color-scheme: dark)').matches ? '#e4e4e4' : '#333';
-        ctx.font = '12px Arial';
-        ctx.textAlign = 'left';
-        ctx.fillText('+', x + width/2 + 5, y - 15);
-        ctx.fillText('-', x + width/2 + 5, y + 25);
-        
-        ctx.font = '14px Arial';
-        ctx.textAlign = 'center';
-        ctx.fillText(voltage + ' V', x, y + height + 20);
-    }
-    
-    drawCurrentArrow(ctx, x, y, direction) {
-        ctx.strokeStyle = '#ff6600';
-        ctx.fillStyle = '#ff6600';
-        ctx.lineWidth = 2;
-        
-        const arrowLength = 15;
-        const endX = x + (direction ? arrowLength : -arrowLength);
-        
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(endX, y);
-        ctx.stroke();
-        
-        ctx.beginPath();
-        ctx.moveTo(endX, y);
-        ctx.lineTo(endX - 5 * (direction ? 1 : -1), y - 4);
-        ctx.lineTo(endX - 5 * (direction ? 1 : -1), y + 4);
-        ctx.closePath();
-        ctx.fill();
-    }
-    
-    drawPlot() {
-        const ctx = this.plotCtx;
-        const canvas = this.plotCanvas;
-        
-        ctx.fillStyle = getComputedStyle(canvas).backgroundColor;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
-        if (this.timeData.length < 2) {
-            ctx.fillStyle = window.matchMedia('(prefers-color-scheme: dark)').matches ? '#666' : '#999';
-            ctx.font = '16px Arial';
-            ctx.textAlign = 'center';
-            ctx.fillText('Charging Curve - Voltage vs Time', 
-                        canvas.width / 2, canvas.height / 2);
-            return;
-        }
-        
-        const padding = 50;
-        const plotWidth = canvas.width - 2 * padding;
-        const plotHeight = canvas.height - 2 * padding;
-        
-        const maxTime = Math.max(...this.timeData);
-        const maxVoltage = this.voltage;
-        
-        // Draw axes
-        ctx.strokeStyle = window.matchMedia('(prefers-color-scheme: dark)').matches ? '#666' : '#333';
-        ctx.lineWidth = 2;
-        
-        ctx.beginPath();
-        ctx.moveTo(padding, padding);
-        ctx.lineTo(padding, canvas.height - padding);
-        ctx.lineTo(canvas.width - padding, canvas.height - padding);
-        ctx.stroke();
-        
-        // Labels
-        ctx.fillStyle = window.matchMedia('(prefers-color-scheme: dark)').matches ? '#e4e4e4' : '#333';
-        ctx.font = '14px Arial';
-        ctx.textAlign = 'center';
-        ctx.fillText('Time (s)', canvas.width / 2, canvas.height - 10);
-        
-        ctx.save();
-        ctx.translate(15, canvas.height / 2);
-        ctx.rotate(-Math.PI / 2);
-        ctx.fillText('Voltage (V)', 0, 0);
-        ctx.restore();
-        
-        // Draw voltage curve
-        ctx.strokeStyle = '#0088ff';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        
-        for (let i = 0; i < this.timeData.length; i++) {
-            const x = padding + (this.timeData[i] / maxTime) * plotWidth;
-            const y = canvas.height - padding - (this.voltageData[i] / maxVoltage) * plotHeight * 0.9;
-            
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-    }
-    
-    animate() {
-        if (!this.charging) return;
-        
-        const currentTime = performance.now();
-        const dt = Math.min((currentTime - this.lastTime) / 1000, 0.05);
-        this.lastTime = currentTime;
-        
-        // Exponential charging: Q(t) = Q_max(1 - e^(-t/τ))
-        const tau = 1; // Time constant in seconds
-        this.time += dt;
-        this.chargeLevel = 1 - Math.exp(-this.time / tau);
-        
-        if (this.chargeLevel >= 0.99) {
-            this.chargeLevel = 1;
-            this.charging = false;
-        }
-        
-        // Store data
-        this.timeData.push(this.time);
-        this.voltageData.push(this.voltage * this.chargeLevel);
-        
-        if (this.timeData.length > this.maxDataPoints) {
-            this.timeData.shift();
-            this.voltageData.shift();
-        }
-        
-        this.updateDisplays();
-        this.draw();
-        this.drawPlot();
-        
-        if (this.charging) {
-            requestAnimationFrame(() => this.animate());
-        }
-    }
+const UF = 1e-6;
+const series = (...cs) => 1 / cs.reduce((s, c) => s + 1 / c, 0);
+const C = k => sim.v[`C${k}`] * UF;
+function ceq() {
+  const { mode } = sim.v;
+  if (mode === 'series') return series(C(1), C(2), C(3));
+  if (mode === 'parallel') return C(1) + C(2) + C(3);
+  return series(C(1), C(2) + C(3));
+}
+const tau = () => sim.v.R * 1e3 * ceq();
+
+/** Charge on each capacitor when the battery has pushed charge Q into the network. */
+function shares(Q) {
+  const { mode } = sim.v;
+  if (mode === 'series') return [Q, Q, Q];
+  if (mode === 'parallel') { const Vc = Q / ceq(); return [C(1) * Vc, C(2) * Vc, C(3) * Vc]; }
+  const Vp = Q / (C(2) + C(3));
+  return [Q, C(2) * Vp, C(3) * Vp];
 }
 
-new CapacitorCircuits();
+let Q;   // charge delivered by the battery so far
+sim.setup = () => { Q = 0; };
+sim.step = dt => {
+  // exact solution, so the result doesn't depend on the step size
+  Q = ceq() * sim.v.V * (1 - Math.exp(-(sim.time + dt) / tau()));
+  if (sim.time + dt >= 5 * tau() - 1e-9) sim.finish();
+};
+const current = () => (sim.v.V / (sim.v.R * 1e3)) * Math.exp(-sim.time / tau());
+
+sim.sample = () => {
+  const q = shares(Q);
+  const Vs = q.map((x, k) => x / C(k + 1));
+  const I = sim.time === 0 ? 0 : current();     // the switch closes as the clock starts
+  return [sim.time, I, Q, q[0], Vs[0], q[1], Vs[1], q[2], Vs[2], 0.5 * Q * Q / ceq()];
+};
+
+/** Wires (with the charge that has flowed through each) and component positions. */
+function circuit(w, h) {
+  const q = shares(Q);
+  const L = 60, Rx = w - 50, T = 40, B = h - 40;
+  const batTop = T + (B - T) * 0.25 - 14, batBot = batTop + 28, rY = T + (B - T) * 0.7;
+  const main = [[L, batTop], [L, T]];
+  const back = [[L, B], [L, batBot]];
+  if (sim.v.mode === 'series') {
+    return {
+      wires: [{ path: [...main, [Rx, T], [Rx, B], ...back], q: Q }],
+      caps: [[0, (L + Rx) / 2, T, false, -1], [1, Rx, (T + B) / 2, true, -1], [2, (L + Rx) / 2, B, false, 1]],
+      rY,
+    };
+  }
+  if (sim.v.mode === 'parallel') {
+    const xs = [L + (Rx - L) * 0.35, L + (Rx - L) * 0.67, Rx];
+    return {
+      wires: [
+        { path: [...main, [xs[0], T]], q: Q }, { path: [[xs[0], T], [xs[1], T]], q: q[1] + q[2] }, { path: [[xs[1], T], [xs[2], T]], q: q[2] },
+        ...xs.map((x, k) => ({ path: [[x, T], [x, B]], q: q[k] })),
+        { path: [[xs[2], B], [xs[1], B]], q: q[2] }, { path: [[xs[1], B], [xs[0], B]], q: q[1] + q[2] }, { path: [[xs[0], B], ...back], q: Q },
+      ],
+      caps: xs.map((x, k) => [k, x, (T + B) / 2, true, -1]),
+      junctions: [[xs[0], T], [xs[1], T], [xs[0], B], [xs[1], B]],
+      rY,
+    };
+  }
+  const x2 = L + (Rx - L) * 0.62;
+  return {
+    wires: [
+      { path: [...main, [x2, T]], q: Q }, { path: [[x2, T], [Rx, T]], q: q[2] }, { path: [[x2, T], [x2, B]], q: q[1] },
+      { path: [[Rx, T], [Rx, B], [x2, B]], q: q[2] }, { path: [[x2, B], ...back], q: Q },
+    ],
+    caps: [[0, (L + x2) / 2, T, false, -1], [1, x2, (T + B) / 2, true, -1], [2, Rx, (T + B) / 2, true, -1]],
+    junctions: [[x2, T], [x2, B]],
+    rY,
+  };
+}
+
+/** A capacitor across a wire; plus = -1 puts the + plate on the local −x side (top or left). */
+function drawCap(ctx, x, y, vertical, plus, frac, c, label) {
+  const gap = 10, plate = 34;
+  ctx.save();
+  ctx.translate(x, y);
+  if (vertical) ctx.rotate(Math.PI / 2);
+  ctx.fillStyle = c.bg; ctx.fillRect(-gap / 2, -6, gap, 12);
+  ctx.strokeStyle = c.fg; ctx.lineWidth = 3;
+  for (const sx of [-gap / 2, gap / 2]) { ctx.beginPath(); ctx.moveTo(sx, -plate / 2); ctx.lineTo(sx, plate / 2); ctx.stroke(); }
+  // charges: up to 5 signs per plate, in proportion to the charge
+  const n = Math.round(frac * 5);
+  for (let k = 0; k < n; k++) {
+    const yy = -plate / 2 + (k + 0.5) * plate / 5;
+    for (const [sx, sign, col] of [[plus * (gap / 2 + 7), '+', c.series[3]], [-plus * (gap / 2 + 7), '−', c.series[0]]]) {
+      ctx.save(); ctx.translate(sx, yy); if (vertical) ctx.rotate(-Math.PI / 2);
+      Sim.text(ctx, sign, 0, 4, { color: col, align: 'center', size: 12, weight: 700 });
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+  const below = !vertical && y < scene.h / 2;
+  label.forEach((line, k) => Sim.text(ctx, line, vertical ? x - 26 : x, vertical ? y - 4 + k * 14 : below ? y + 34 + k * 14 : y - 26 - (label.length - 1 - k) * 14,
+    { color: k ? c.muted : c.fg, align: vertical ? 'right' : 'center', size: 11, weight: k ? 400 : 600 }));
+}
+
+sim.draw = () => {
+  const c = sim.colors;
+  const { ctx, w, h } = scene;
+  const { wires, caps, junctions = [], rY } = circuit(w, h);
+  const q = shares(Q), qFinal = shares(ceq() * sim.v.V), qBig = Math.max(...qFinal);
+  const L = 60;
+
+  ctx.strokeStyle = c.fg; ctx.lineWidth = 2;
+  for (const { path } of wires) {
+    ctx.beginPath(); ctx.moveTo(...path[0]);
+    for (const p of path.slice(1)) ctx.lineTo(...p);
+    ctx.stroke();
+  }
+  ctx.fillStyle = c.fg;
+  for (const [x, y] of junctions) { ctx.beginPath(); ctx.arc(x, y, 4, 0, 2 * Math.PI); ctx.fill(); }
+
+  // dots move with the charge that has passed: the main wire's dots travel 10 gaps in all
+  if (sim.time > 0) {
+    ctx.fillStyle = c.series[1];
+    const Qf = ceq() * sim.v.V;
+    for (const { path, q: qw } of wires) {
+      const segs = path.slice(1).map((p, k) => [path[k], p, Math.hypot(p[0] - path[k][0], p[1] - path[k][1])]);
+      const total = segs.reduce((s, x) => s + x[2], 0);
+      const off = (240 * qw / Qf) % 24;
+      for (let d = off; d < total; d += 24) {
+        let rem = d;
+        for (const [a, b, len] of segs) {
+          if (rem <= len) {
+            const f = rem / len;
+            ctx.beginPath(); ctx.arc(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 3, 0, 2 * Math.PI); ctx.fill();
+            break;
+          }
+          rem -= len;
+        }
+      }
+    }
+  }
+
+  for (const [k, x, y, vertical, plus] of caps) {
+    drawCap(ctx, x, y, vertical, plus, q[k] / qBig, c,
+      scene.narrow ? [`C${'₁₂₃'[k]} ${(q[k] / UF).toFixed(0)} μC`]
+                   : [`C${'₁₂₃'[k]} = ${sim.v[`C${k + 1}`]} μF`, `${(q[k] / UF).toFixed(1)} μC, ${(q[k] / C(k + 1)).toFixed(2)} V`]);
+  }
+
+  // battery (top of the left wire) and the charging resistor (below it)
+  const T = 40, B = h - 40, batMid = T + (B - T) * 0.25;
+  ctx.fillStyle = c.bg; ctx.fillRect(L - 20, batMid - 12, 40, 24);
+  ctx.strokeStyle = c.fg;
+  ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(L - 16, batMid - 6); ctx.lineTo(L + 16, batMid - 6); ctx.stroke();
+  ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(L - 8, batMid + 6); ctx.lineTo(L + 8, batMid + 6); ctx.stroke();
+  Sim.text(ctx, '+', L + 20, batMid - 4, { color: c.fg, size: 14, weight: 700 });
+  Sim.text(ctx, `${sim.v.V} V`, L - 22, batMid + 4, { color: c.fg, align: 'right', size: 12, weight: 600 });
+  ctx.fillStyle = c.bg; ctx.fillRect(L - 10, rY - 25, 20, 50);
+  ctx.strokeStyle = c.fg; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(L, rY - 23);
+  for (let k = 1; k < 8; k++) ctx.lineTo(L + (k % 2 ? -8 : 8), rY - 23 + k * 46 / 8);
+  ctx.lineTo(L, rY + 23); ctx.stroke();
+  Sim.text(ctx, `R = ${sim.v.R} kΩ`, L + 14, rY - 2, { color: c.fg, size: 11, weight: 600 });
+  Sim.text(ctx, `${(sim.time === 0 ? 0 : current() * 1000).toFixed(3)} mA`, L + 14, rY + 12, { color: c.series[1], size: 11 });
+
+  const RUN = 5 * tau(), t = sim.rows.map(r => r[0]);
+  const s = (col, k, scale) => ({ points: sim.rows.map((r, i) => [t[i], r[col] * scale]), color: c.series[[0, 2, 4][k]], label: `C${'₁₂₃'[k]}`, dash: [null, [8, 4], [2, 3]][k] || undefined });   // dashes keep equal curves visible
+  Sim.plot(qPlot, {
+    colors: c, x: { label: 'Time (s)', min: 0, max: RUN }, y: { label: 'Charge (μC)', min: 0, max: qBig / UF * 1.4 },
+    series: [s(3, 0, 1e6), s(5, 1, 1e6), s(7, 2, 1e6)],
+  });
+  Sim.plot(vPlot, {
+    colors: c, x: { label: 'Time (s)', min: 0, max: RUN }, y: { label: 'Voltage (V)', min: 0, max: sim.v.V * 1.5 },
+    series: [{ points: [[0, sim.v.V], [RUN, sim.v.V]], color: c.muted, dash: [6, 4], label: 'Battery' }, s(4, 0, 1), s(6, 1, 1), s(8, 2, 1)],
+  });
+
+  sim.show('ceq', ceq() / UF);
+  sim.show('tau', tau());
+  sim.show('qmax', ceq() * sim.v.V / UF);
+  sim.show('I', sim.time === 0 ? 0 : current() * 1000);
+  sim.show('E', 0.5 * Q * Q / ceq() * 1000);
+  sim.show('cs', series(C(1), C(2), C(3)) / UF);
+  sim.show('cp', (C(1) + C(2) + C(3)) / UF);
+};
+
+sim.start();
