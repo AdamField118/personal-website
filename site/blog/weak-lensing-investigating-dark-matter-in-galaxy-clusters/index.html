@@ -18,6 +18,9 @@
 <article>
 <h1>Weak Lensing: Investigating Dark Matter in Galaxy Clusters</h1>
 <p class="byline"><time datetime="2026-04-06">April 6, 2026</time></p>
+<div class="note">
+<p><b>Updated November 2026.</b> Section 8 now gives ShearNet's measured PSF leakage in place of an unquantified claim, and drops a claim about FEMMI that I had not tested. The <a href="/research/shearnet/">ShearNet</a> and <a href="/research/femmi/">FEMMI</a> project pages have the current results.</p>
+</div>
 
 <p>This post is a written companion to the talk I gave with my collaborator <strong>Natalie</strong> for Professor Källan Berglund’s class <a href="https://youtu.be/0vm9ev15PZw">linked here</a>, covering the weak gravitational lensing pipeline we worked on together with Northeastern University. The talk had two halves: Natalie presented the physics motivation, the nature of dark matter, and how gravitational lensing works conceptually, while I covered the computational pipeline and active research directions. I have tried to preserve that structure here. <strong>Sections 1 through 4 cover Natalie’s material</strong> and closely follow her presentation, so the intellectual content, framing, and explanations there are hers. Sections 5 onwards cover my portion.</p>
 <h2 id="why-study-dark-matter-natalies-section">1. Why Study Dark Matter? <em>(Natalie’s section)</em></h2>
@@ -130,15 +133,15 @@
 </ol>
 <h2 id="active-research">8. Active Research</h2>
 <h3 id="shearnet">8.1 ShearNet</h3>
-<p><strong>ShearNet</strong> is a neural-network-based shear estimator I have been developing with Dr. Sayan Saha at Northeastern, with the goal of replacing ngmix as the shape measurer in the pipeline. The input is a PSF-corrected galaxy stamp and a PSF image; the outputs are the shear components $(g_1 , g_2)$, half-light radius, and flux.</p>
-<p>The main motivation is PSF leakage. ngmix relies on accurate models of the PSF to deconvolve that model from the galaxy image along with metacalibration for PSF response to minimize leakage. A trained neural network can learn to minimize leakage at every train step, leading to a PSF leakage consistent with zero in both ellipticity components!</p>
+<p><strong>ShearNet</strong> is a neural-network-based shear estimator I have been developing with Dr. Sayan Saha at Northeastern, with the goal of replacing ngmix as the shape measurer in the pipeline. The input is the observed galaxy stamp and an image of the PSF, with no PSF correction applied; the outputs are the shear components $(g_1 , g_2)$, half-light radius, and flux.</p>
+<p>The main motivation is PSF leakage. ngmix relies on accurate models of the PSF to deconvolve that model from the galaxy image along with metacalibration for PSF response to minimize leakage. A neural network can instead be trained to minimize leakage directly. In our current simulation tests with SuperBIT PSFs, ShearNet without any PSF correction leaks 5–10 times less PSF ellipticity than ngmix does uncorrected ($alpha_1, alpha_2 = -0.005, -0.009$ against $+0.048, +0.036$), about as little as ngmix after its metacalibration correction ($+0.004, +0.001$).</p>
 <h3 id="femmi">8.2 FEMMI</h3>
 <p><strong>FEMMI</strong> (Finite Element Mass Map Inversion) is my independent research project tackling the mass inversion step differently. Instead of the Fourier-space Kaiser-Squires approach, FEMMI uses the finite element method to solve the forward model directly on an unstructured mesh.</p>
 <p>The algorithm works iteratively. Start with an initial guess at the convergence map $kappa^((0))$. Solve the Poisson equation $nabla^2 psi = 2 kappa^((0))$ using FEM. Compute the predicted shear $gamma^((0))$ from $psi$ via equation (4). Compare predicted to observed shear, compute the residual, and update $kappa$ using adjoint-based gradients with Tikhonov regularization. Repeat until convergence.</p>
-<p>Advantages over Kaiser-Squires: FEMMI handles irregular survey boundaries and masks naturally, is able to be catalog native (avoiding an imprecise interpolation step), and often needs less galaxy density for a comparable convergence map. Disadvantages: it is much more computationally expensive and not as rigorously backed by decades of usage.</p>
+<p>Intended advantages over Kaiser-Squires: FEMMI is built to handle irregular survey boundaries and masks, and it works directly from the catalog, avoiding an interpolation step onto a grid. Disadvantages: it is much more computationally expensive and not as rigorously backed by decades of usage.</p>
 <h3 id="future-pipeline-my-mqp">8.3 Future Pipeline: My MQP</h3>
 <p>My undergraduate thesis project at WPI will be to apply ShearNet to real SuperBIT, Euclid, Roman, and even Rubin data if time permits. The goal will be to use ShearNet as the primary shape estimator to produce convergence maps.</p>
-<p>PSK leakage is the primary improvement ShearNet has over methods like ngmix with metacalibration, so this could result in some of the best convergence maps corresponding to the data accessible, since PSF leakage propegates into spurious structure in the output convergence map.</p>
+<p>Low PSF leakage is the primary improvement ShearNet has over methods like ngmix with metacalibration, and it matters for mass maps because PSF leakage propagates into spurious structure in the output convergence map.</p>
 <h2 id="conclusions">9. Conclusions</h2>
 <p>Weak gravitational lensing offers one of the few direct, mass-model-independent probes of dark matter. By measuring the tiny coherent distortions that galaxy clusters imprint on the shapes of background galaxies, we can reconstruct the projected mass distribution, including the dark matter that contributes the majority of it.</p>
 <p>The pipeline to do this is long. Telescope, co-addition, source detection, PSF correction, shape measurement, metacalibration, mass inversion, NFW fitting, cluster mass. Each step involves real complications (de-blending, PSF variability, shape noise, estimator bias) and each step is fertile ground for research. The SuperBIT collaboration has now processed 30 merging galaxy clusters from the 2023 flight, and Saha et al. (2026) present the resulting shape catalogs with a final multiplicative shear bias of $(1.54 plus.minus 6.0)$%.</p>
@@ -148,7 +151,7 @@
 <ol type="1">
 <li><strong>Shaaban, M. M., Gill, A. S., McCleary, J., et al. (2022).</strong> “Weak Lensing in the Blue: A Counter-intuitive Strategy for Stratospheric Observations.” <em>AJ</em>, 164, 245.</li>
 <li><strong>McCleary, J. E., Everett, S. W., Shaaban, M. M., et al. (2023).</strong> “Lensing in the Blue. II. Estimating the Sensitivity of Stratospheric Balloons to Weak Gravitational Lensing.” AJ, 166, 134.</li>
-<li><strong>Saha, S., McCleary, J. E., Everett, S. W., et al. (2026).</strong> “Lensing in the Blue III: Weak Lensing Shape Catalogs of 30 Merging Galaxy Clusters.” <em>arXiv:2603.18376</em></li>
+<li><strong>Saha, S., McCleary, J. E., Everett, S. W., et al. (2026).</strong> “Lensing in the Blue. III. Weak-lensing Shape Catalogs of 30 Merging Galaxy Clusters.” <em>ApJ</em>, 1011, 102. <a href="https://arxiv.org/abs/2603.18376">arXiv:2603.18376</a></li>
 <li><strong>Bertin, E. &amp; Arnouts, S. (1996).</strong> “SExtractor: Software for source extraction.” <em>A&amp;AS</em>, 117, 393.</li>
 <li><strong>Bertin, E. (2011).</strong> PSFEx. Astronomical Data Analysis Software and Systems XX, 435.</li>
 <li><strong>Sheldon, E. S. (2014).</strong> “An implementation of Bayesian lensing shear measurement.” <em>MNRAS</em>, 444, L25.</li>

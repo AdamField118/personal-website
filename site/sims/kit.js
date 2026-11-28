@@ -26,6 +26,9 @@ const Sim = (() => {
     dark:  ['#74b0ff', '#ff8a4c', '#69db7c', '#f783ac', '#b197fc', '#3bc9db'],
   };
 
+  let uid = 0;
+  const newId = () => `sim-control-${++uid}`;   // ties each control to its visible label
+
   function el(tag, props = {}, ...children) {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(props)) {
@@ -83,7 +86,8 @@ const Sim = (() => {
         narrowAspect, if given, is used when the canvas is under 560 px wide (phones),
         where a wide, short scene would be too small to read; view.narrow says which. */
     canvas(caption, aspect = 16 / 9, narrowAspect = aspect) {
-      const canvas = el('canvas');
+      // screen readers get the caption as the canvas's name
+      const canvas = el('canvas', caption ? { role: 'img', 'aria-label': caption } : {});
       let applied = aspect;
       canvas.style.aspectRatio = aspect;
       const figure = el('figure', {}, canvas);
@@ -110,32 +114,38 @@ const Sim = (() => {
 
     slider(key, { label, unit = '', min, max, step, value, digits }) {
       digits ??= Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
-      const input = el('input', { type: 'range', min, max, step, value });
-      const output = el('output');
-      const show = () => { output.textContent = `${fmt(+input.value, digits)}${unit ? ' ' + unit : ''}`; };
+      const id = newId();
+      const input = el('input', { type: 'range', min, max, step, value, id, 'aria-labelledby': `${id}-label` });
+      const output = el('output', { for: id, 'aria-hidden': 'true' });
+      const show = () => {
+        output.textContent = `${fmt(+input.value, digits)}${unit ? ' ' + unit : ''}`;
+        input.setAttribute('aria-valuetext', output.textContent);   // read the value with its unit
+      };
       input.addEventListener('input', () => { this.v[key] = +input.value; show(); this.changed(key); });
       this.v[key] = +value;
       show();
-      this.controls.append(el('label', { class: 'slider' }, el('span', {}, label), output, input));
+      this.controls.append(el('label', { class: 'slider', for: id }, el('span', { id: `${id}-label` }, label), output, input));
       return input;
     }
 
     select(key, { label, options, value }) {
-      const select = el('select');
+      const id = newId();
+      const select = el('select', { id, 'aria-labelledby': `${id}-label` });
       for (const [v, text] of Object.entries(options)) select.append(el('option', { value: v }, text));
       select.value = value;
       select.addEventListener('change', () => { this.v[key] = select.value; this.changed(key); });
       this.v[key] = value;
-      this.controls.append(el('label', { class: 'select' }, el('span', {}, label), select));
+      this.controls.append(el('label', { class: 'select', for: id }, el('span', { id: `${id}-label` }, label), select));
       return select;
     }
 
     checkbox(key, { label, value = false }) {
-      const box = el('input', { type: 'checkbox' });
+      const id = newId();
+      const box = el('input', { type: 'checkbox', id, 'aria-labelledby': `${id}-label` });
       box.checked = value;
       box.addEventListener('change', () => { this.v[key] = box.checked; this.changed(key); });
       this.v[key] = value;
-      this.controls.append(el('label', { class: 'checkbox' }, box, el('span', {}, label)));
+      this.controls.append(el('label', { class: 'checkbox', for: id }, box, el('span', { id: `${id}-label` }, label)));
       return box;
     }
 

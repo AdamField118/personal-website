@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShearNet — Adam Field</title>
+<meta name="description" content="ShearNet, a PSF-conditioned neural network for weak-lensing galaxy shape measurement: what it does, my contribution, and its validated results against ngmix metacalibration.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<header>
+<a class="name" href="/">Adam Field</a>
+<nav><a href="/blog/">Blog</a> <a href="/sims/">Simulations</a> <a href="/cv.pdf">CV</a></nav>
+</header>
+<main>
+<article>
+<h1>ShearNet: neural shape measurement for weak lensing</h1>
+<p class="byline">Research project · Northeastern University, with Dr. Sayan Saha and Prof. Jacqueline McCleary's SuperBIT group · June 2025 to present · <a href="https://github.com/s-Sayan/ShearNet">Code</a><br>
+This page summarises the project as it stands (updated November 2026). The <a href="#history">development log</a> keeps the earlier posts.</p>
+
+<h2 id="problem">The problem</h2>
+<p>Weak lensing by a galaxy cluster stretches the images of background galaxies by a few percent. To recover that shear, a shape estimator has to work through the galaxies' own intrinsic shapes, pixel noise, and the telescope's point-spread function (PSF), which blurs and slightly elongates every image. Any shape estimator is biased at some level. Over a population of galaxies, the measured shear is commonly modelled as</p>
+<p>$ g^"obs" = (1 + m) thin g^"true" + alpha thin e^"PSF" + c, $</p>
+<p>where $m$ is the multiplicative bias, $c$ the additive bias, and $alpha$ the PSF leakage: how much of the PSF's own ellipticity $e^"PSF"$ leaks into the inferred shear. For cluster lensing, a residual $alpha$ prints the PSF pattern straight into the mass map.</p>
+
+<h2 id="what-it-does">What ShearNet does, and what I built</h2>
+<p>ShearNet is a neural network, written in JAX and Flax, that takes the observed galaxy stamp together with an image of the PSF at that position and predicts the reduced shear $(g_1, g_2)$, the half-light radius, and the flux. It applies no explicit PSF correction: the galaxy and PSF images go through separate branches joined by cross-attention, and a group average over the eight symmetries of the square (rotations and reflections) constrains how the shape outputs transform.</p>
+<p>ShearNet began as Dr. Saha's project; since June 2025 I have been its main developer, and I am first author of the paper in preparation. My contributions:</p>
+<ul>
+<li>the PSF-conditioned architecture described above;</li>
+<li>training through a differentiable simulator (JAX-GalSim), with shear-, PSF- and centroid-response terms added to the usual ellipticity, size and flux losses;</li>
+<li>the validation tooling: paired ±shear and ring tests, metacalibration responses, and PSF-leakage measurements with jackknife errors, run on SLURM GPU clusters;</li>
+<li>two merged pull requests to <a href="https://github.com/GalSim-developers/JAX-GalSim">JAX-GalSim</a>: a reader for PSFEx PSF models (how SuperBIT's PSFs are stored), and a fix capping the k-space interpolation stencil at one period.</li>
+</ul>
+
+<h2 id="results">Results on simulations</h2>
+<p>The paper's four unit tests use one model while making the simulation more realistic step by step: a circular Gaussian PSF (UT1); empirical SuperBIT PSFEx PSFs (UT2); COSMOS-catalogue sizes (UT3); and COSMOS sizes and fluxes together (UT4, the fiducial case). Galaxies are isolated, one per stamp. Each estimator is evaluated in a ring test, with the metacalibration selection response included. The comparison is ngmix metacalibration, fitting the PSF with a five-Gaussian mixture as in <i>Lensing in the Blue III</i>.</p>
+<figure>
+<div class="fig-row">
+<svg class="fig" viewBox="0 0 340 268" role="img" aria-labelledby="fig1a-t fig1a-d">
+<title id="fig1a-t">(a) Multiplicative bias on UT4</title>
+<desc id="fig1a-d">m1 is +0.6 ± 1.5 ×10⁻³ for ShearNet and +0.8 ± 2.2 ×10⁻³ for ngmix: both consistent with zero.</desc>
+<text x="4" y="20" class="h">(a) Multiplicative bias, UT4</text>
+<line x1="209.0" y1="44" x2="209.0" y2="200" class="zero"/>
+<text x="80" y="91" text-anchor="end">ShearNet</text>
+<line x1="182.7" y1="90" x2="270.4" y2="90" class="sn bar"/>
+<line x1="182.7" y1="84" x2="182.7" y2="96" class="sn bar"/>
+<line x1="270.4" y1="84" x2="270.4" y2="96" class="sn bar"/>
+<circle cx="226.5" cy="90" r="5" class="sn dot"/>
+<text x="80" y="109" text-anchor="end" class="small">+0.6 ± 1.5</text>
+<text x="80" y="153" text-anchor="end">ngmix</text>
+<line x1="168.0" y1="152" x2="296.8" y2="152" class="ng bar"/>
+<line x1="168.0" y1="146" x2="168.0" y2="158" class="ng bar"/>
+<line x1="296.8" y1="146" x2="296.8" y2="158" class="ng bar"/>
+<circle cx="232.4" cy="152" r="5" class="ng dot"/>
+<text x="80" y="171" text-anchor="end" class="small">+0.8 ± 2.2</text>
+<line x1="92" y1="200" x2="326" y2="200" class="axis"/>
+<line x1="92.0" y1="200" x2="92.0" y2="205" class="axis"/>
+<text x="92.0" y="219" text-anchor="middle" class="small">-4</text>
+<line x1="150.5" y1="200" x2="150.5" y2="205" class="axis"/>
+<text x="150.5" y="219" text-anchor="middle" class="small">-2</text>
+<line x1="209.0" y1="200" x2="209.0" y2="205" class="axis"/>
+<text x="209.0" y="219" text-anchor="middle" class="small">0</text>
+<line x1="267.5" y1="200" x2="267.5" y2="205" class="axis"/>
+<text x="267.5" y="219" text-anchor="middle" class="small">+2</text>
+<line x1="326.0" y1="200" x2="326.0" y2="205" class="axis"/>
+<text x="326.0" y="219" text-anchor="middle" class="small">+4</text>
+<text x="209" y="241" text-anchor="middle" class="small">m₁ (×10⁻³), ±1σ</text>
+</svg>
+<svg class="fig" viewBox="0 0 340 268" role="img" aria-labelledby="fig1b-t fig1b-d">
+<title id="fig1b-t">(b) PSF leakage on UT4</title>
+<desc id="fig1b-d">Alpha1, alpha2: −0.005, −0.009 for ShearNet without PSF correction; +0.048, +0.036 for ngmix without correction; +0.004, +0.001 for ngmix after its metacalibration PSF correction.</desc>
+<text x="4" y="20" class="h">(b) PSF leakage α, UT4</text>
+<line x1="213.5" y1="44" x2="213.5" y2="200" class="zero"/>
+<text x="164" y="72" text-anchor="end">ShearNet,</text>
+<text x="164" y="87" text-anchor="end">no PSF correction</text>
+<circle cx="204.1" cy="78" r="5" class="sn dot"/>
+<rect x="192.1" y="73.5" width="9" height="9" class="sn open"/>
+<text x="164" y="122" text-anchor="end">ngmix,</text>
+<text x="164" y="137" text-anchor="end">no PSF correction</text>
+<circle cx="303.5" cy="128" r="5" class="ng dot"/>
+<rect x="276.5" y="123.5" width="9" height="9" class="ng open"/>
+<text x="164" y="172" text-anchor="end">ngmix, after</text>
+<text x="164" y="187" text-anchor="end">metacal correction</text>
+<circle cx="221.0" cy="178" r="5" class="ng dot"/>
+<rect x="210.9" y="173.5" width="9" height="9" class="ng open"/>
+<line x1="176" y1="200" x2="326" y2="200" class="axis"/>
+<line x1="176.0" y1="200" x2="176.0" y2="205" class="axis"/>
+<text x="176.0" y="219" text-anchor="middle" class="small">−0.02</text>
+<line x1="213.5" y1="200" x2="213.5" y2="205" class="axis"/>
+<text x="213.5" y="219" text-anchor="middle" class="small">0</text>
+<line x1="251.0" y1="200" x2="251.0" y2="205" class="axis"/>
+<text x="251.0" y="219" text-anchor="middle" class="small">0.02</text>
+<line x1="288.5" y1="200" x2="288.5" y2="205" class="axis"/>
+<text x="288.5" y="219" text-anchor="middle" class="small">0.04</text>
+<line x1="326.0" y1="200" x2="326.0" y2="205" class="axis"/>
+<text x="326.0" y="219" text-anchor="middle" class="small">0.06</text>
+<text x="251" y="241" text-anchor="middle" class="small">α   (● α₁   □ α₂)</text>
+</svg>
+</div>
+<figcaption>UT4, the fiducial simulation. (a) Multiplicative bias $m_1$ with 1σ uncertainties: both estimators are consistent with zero. (b) PSF leakage. ShearNet without any PSF correction leaks 5–10 times less PSF ellipticity than ngmix does uncorrected, about as little as ngmix after its metacalibration PSF correction. The uncertainties on α are not reproduced here.</figcaption>
+</figure>
+<table>
+<thead><tr><th>UT4 (fiducial)</th><th>ShearNet</th><th>ngmix metacalibration</th></tr></thead>
+<tbody>
+<tr><td>Multiplicative bias $m_1$</td><td>$(+0.6 plus.minus 1.5) times 10^(-3)$</td><td>$(+0.8 plus.minus 2.2) times 10^(-3)$</td></tr>
+<tr><td>PSF leakage $(alpha_1, alpha_2)$</td><td>$-0.005, -0.009$ (no PSF correction)</td><td>$+0.048, +0.036$ uncorrected; $+0.004, +0.001$ corrected</td></tr>
+<tr><td>Half-light radius error (RMS)</td><td>0.016″</td><td>0.030″</td></tr>
+<tr><td>Flux error (RMS)</td><td>0.052 mag</td><td>0.077 mag</td></tr>
+</tbody>
+</table>
+<ul>
+<li>The multiplicative bias is consistent with zero in all four unit tests, for both estimators. On the same galaxies, ShearNet's statistical uncertainty on $m$ is 1.1 to 2 times smaller than ngmix's.</li>
+<li>With the worst SuperBIT PSF in the set (from the Abell 3411 field), ngmix's corrected leakage is $alpha_2 = +0.014$; ShearNet's is $+0.004$.</li>
+<li>Size and flux errors are about half of ngmix's.</li>
+</ul>
+
+<h2 id="limits">What this does not show yet</h2>
+<ul>
+<li>These are simulations: SuperBIT PSFs, COSMOS-derived galaxy properties, isolated galaxies. Blending, detection and selection on real images are not part of the test.</li>
+<li>A bias consistent with zero at the $10^(-3)$ level is a statement about these simulations and their statistical precision, not a demonstrated calibration for a survey.</li>
+<li>I have not published a timing benchmark here. ShearNet needs no PSF-model fit at measurement time, but a fair throughput comparison has to fix the hardware and the pipeline stages being timed.</li>
+</ul>
+<p>The next step, and my undergraduate thesis (Major Qualifying Project, advisor Prof. William Sanguinet), is to run ShearNet on real SuperBIT and JWST imaging and reconstruct convergence maps from its shears. That is where <a href="/research/femmi/">FEMMI</a> comes in.</p>
+
+<h2 id="dissemination">Paper and talks</h2>
+<ul>
+<li>A. Field, S. Saha, J. E. McCleary, “ShearNet: Differentiable Neural Shape Estimation for Weak Lensing”, in preparation for <i>The Open Journal of Astrophysics</i>.</li>
+<li>Accepted 5-minute oral presentation, AAS 249th Meeting, session “Observational Cosmology I”, January 13, 2027.</li>
+<li>Poster, APS New England Section Annual Meeting, November 2026.</li>
+<li>“Learning How to Measure Weak Gravitational Lensing”, 15-minute talk, WPI Physics Symposium, December 4, 2026.</li>
+</ul>
+
+<h2 id="history">Development log</h2>
+<p>Posts I wrote along the way, kept as written at the time (apart from spelling fixes), with notes where my understanding has since changed:</p>
+<ul>
+<li><a href="/blog/part-1-my-main-research/">Part 1: My Main Research</a> · August 2025</li>
+<li><a href="/blog/part-2-shearnets-progress/">Part 2: ShearNet's Progress</a> · August 2025</li>
+<li><a href="/blog/shearnet-deconvnet-development/">ShearNet: DeconvNet Development</a> · September 2025</li>
+<li><a href="/blog/weak-lensing-investigating-dark-matter-in-galaxy-clusters/">Weak Lensing: Investigating Dark Matter in Galaxy Clusters</a> · April 2026</li>
+</ul>
+</article>
+</main>
+<footer>
+<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a></p>
+</footer>
+</body>
+</html>

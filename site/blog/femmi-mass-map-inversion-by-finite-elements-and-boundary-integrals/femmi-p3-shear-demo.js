@@ -1,7 +1,7 @@
 // FEMMI: Why P3 Elements Demo
 // Shows that recovering shear (the second derivative of the lensing potential)
 // requires cubic P3 elements: P1 gives zero, P2 gives a piecewise-constant
-// staircase, P3 gives a converging piecewise-linear approximation.
+// staircase that converges only at first order, P3 a piecewise-linear one converging at second order.
 
 (function() {
     const container = document.currentScript.previousElementSibling;
@@ -14,7 +14,7 @@
         <h3>Why P3 Cubic Elements: Recovering Shear from Curvature</h3>
         <p>The shear is the second derivative of the lensing potential ψ. Approximate a
         smooth ψ slice with piecewise polynomials of a given order, then look at the recovered
-        second derivative (the shear). Only cubic P3 elements converge.</p>
+        second derivative (the shear). P1 gives none, P2 converges slowly, P3 converges at second order.</p>
 
         <div class="controls">
             <div style="display:flex; gap:10px; justify-content:center; margin-bottom:12px; flex-wrap:wrap;">
@@ -209,7 +209,7 @@
         orderLabel.textContent = 'P' + order + (order === 1 ? ' (linear)' : order === 2 ? ' (quadratic)' : ' (cubic)');
         const notes = {
             1: 'P1 second derivatives are identically zero — no shear signal at all.',
-            2: 'P2 second derivatives are piecewise-constant: a staircase that never converges to the smooth curve.',
+            2: 'P2 second derivatives are piecewise-constant: a staircase that converges only as O(h).',
             3: 'P3 second derivatives are piecewise-linear and converge as O(h²). This is why FEMMI uses 10-node cubic elements.',
         };
         noteLabel.textContent = notes[order];

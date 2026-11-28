@@ -1,8 +1,9 @@
 // FEMMI: The Boundary Truncation Error Demo
 // Forcing psi = 0 on a finite box boundary injects a harmonic error field e,
 // with e = psi_true on the boundary. By the maximum principle it spreads through
-// the whole interior and biases the recovered mass. FEMMI's FEM-BEM coupling
-// sets this error to zero exactly.
+// the whole interior and biases the recovered mass. The second mode is the ideal
+// reference: an exact exterior has no truncation error by construction. It is
+// not a measurement of FEMMI's discrete solver, which has small discretization errors.
 
 (function() {
     const container = document.currentScript.previousElementSibling;
@@ -13,14 +14,14 @@
 
     container.innerHTML = `
         <h3>The Boundary Truncation Error</h3>
-        <p>The true lensing potential ψ never reaches zero at a finite distance. Clamping
-        ψ = 0 on the box boundary injects a harmonic error field that, by the maximum principle,
-        contaminates the entire interior — the optimizer then invents spurious mass to fit it.</p>
+        <p>The true lensing potential ψ is not constant around a finite box (unless the lens is
+        centred and circular), and with net mass it grows logarithmically. Clamping ψ = 0 on the box boundary injects a harmonic error field that, by the maximum principle,
+        contaminates the entire interior, and the optimizer can invent spurious mass to fit it.</p>
 
         <div class="controls">
             <div style="display:flex; gap:10px; justify-content:center; margin-bottom:12px; flex-wrap:wrap;">
                 <button id="dirichlet-btn" class="active" style="width:190px;">Dirichlet ψ=0 (truncated)</button>
-                <button id="bem-btn" style="width:190px;">FEM–BEM (exact far field)</button>
+                <button id="bem-btn" style="width:190px;">Ideal exterior (reference)</button>
             </div>
             <label style="display:flex; flex-direction:column; max-width:420px; margin:0 auto;">
                 Box half-size L: <span id="box-val" style="font-weight:bold;">2.5</span>
@@ -117,7 +118,7 @@
         const field = computeErrorField();
         const e = field.e;
 
-        // in BEM mode the exterior is exact => interior error is zero
+        // the ideal reference: an exact exterior has no truncation error, by construction
         const showZero = (mode === 'bem');
 
         let amax = 1e-9, interiorMax = 0;
@@ -153,8 +154,8 @@
 
         // contamination readout = interior error relative to boundary excess amplitude
         const cont = showZero ? 0 : (interiorMax / amax) * 100;
-        contLabel.textContent = cont.toFixed(0) + '% of boundary error reaches the interior';
-        modeLabel.textContent = showZero ? 'FEM–BEM (exact)' : 'Dirichlet ψ=0';
+        contLabel.textContent = showZero ? 'none by construction' : cont.toFixed(0) + '% of boundary error reaches the interior';
+        modeLabel.textContent = showZero ? 'ideal exterior (reference, not a solver measurement)' : 'Dirichlet ψ=0';
     }
 
     dirBtn.addEventListener('click', () => {

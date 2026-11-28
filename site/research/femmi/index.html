@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEMMI — Adam Field</title>
+<meta name="description" content="FEMMI, a finite- and boundary-element weak-lensing mass-mapping code: method, verification against manufactured solutions, and a first, mixed comparison with Kaiser–Squires.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<header>
+<a class="name" href="/">Adam Field</a>
+<nav><a href="/blog/">Blog</a> <a href="/sims/">Simulations</a> <a href="/cv.pdf">CV</a></nav>
+</header>
+<main>
+<article>
+<h1>FEMMI: weak-lensing mass maps by finite and boundary elements</h1>
+<p class="byline">Directed research · Worcester Polytechnic Institute, with Prof. William Sanguinet · February 2026 to present · <a href="https://github.com/AdamField118/FEMMI">Code</a> · <a href="https://github.com/AdamField118/FEMMI/tree/main/docs">Documentation</a><br>
+This page summarises the project as it stands (updated November 2026). The July 2026 <a href="/blog/femmi-mass-map-inversion-by-finite-elements-and-boundary-integrals/">write-up</a> explains the method at more length.</p>
+
+<h2 id="problem">The problem</h2>
+<p><a href="/research/shearnet/">ShearNet</a> turns galaxy images into shear measurements; mass mapping turns those shears into the projected mass, the convergence $kappa$. The two are linked through the lensing potential $psi$:</p>
+<p>$ nabla^2 psi = 2 kappa, wide gamma_1 = 1/2 (psi_(x x) - psi_(y y)), wide gamma_2 = psi_(x y). $</p>
+<p>The standard method, Kaiser–Squires, inverts these relations with fast Fourier transforms on a grid. That is fast and well understood, but it needs shears binned onto a grid, and the FFT treats the field as periodic, so the real edges of a survey field and masked regions become sources of error. FEMMI asks what changes if the same equations are solved on a mesh fitted to the field, with the region outside the field modelled explicitly.</p>
+
+<h2 id="method">The method</h2>
+<ul>
+<li><b>Catalogue-native.</b> FEMMI fits each galaxy's shear at its own position instead of binning onto a grid.</li>
+<li><b>Finite elements inside.</b> Shear is a second derivative of $psi$, so the element choice matters. FEMMI supports cubic Lagrange (P3) elements and the $C^1$ Hsieh–Clough–Tocher (cubic) and Argyris (quintic) elements.</li>
+<li><b>Boundary elements outside.</b> Outside the mesh, $psi$ is taken to be harmonic: no mass beyond the field. A boundary-element representation, coupled to the interior with a symmetric (Steinbach) coupling, carries that exterior without periodic padding or an artificial boundary value. If the field has net mass, $psi$ grows like $(1 \/ pi) (integral kappa thin d^2 theta) ln r$ far away rather than vanishing, so the coupling does not assume $psi -> 0$ at infinity; a discrete gauge fixes the potential's reference level instead.</li>
+<li><b>Regularised inversion.</b> The convergence map is a regularised (maximum a posteriori) estimate with a Matérn/Wiener prior; the regularisation strength can be chosen by Morozov's discrepancy principle. The code also provides E/B-mode diagnostics, posterior sampling, and FITS catalogue input and output.</li>
+</ul>
+<p>The exterior model is an assumption, not a cure-all: like any method that works from shear alone, FEMMI cannot by itself determine an absolute mass sheet.</p>
+
+<h2 id="verification">Verification</h2>
+<p>These checks compare FEMMI with exact, manufactured solutions on regular meshes. They test that the code solves its equations correctly; they do not yet test it on realistic cluster data.</p>
+<table>
+<thead><tr><th>Check</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Poisson solve with cubic (P3) elements, $L^2$ error</td><td>converges at order 4.08 (theory: 4)</td></tr>
+<tr><td>Shear from a full solve: quintic Argyris against cubic HCT elements</td><td>Argyris converges at about fourth order, HCT at about 1.5 to 2. On the finest mesh the Argyris shear error is 0.004 against 0.114, about 30 times smaller.</td></tr>
+<tr><td>Forward and adjoint operators agree</td><td>relative error about $10^(-14)$; superposition holds to about $10^(-8)$</td></tr>
+<tr><td>Optional Numba backend against the NumPy reference</td><td>agrees to about $10^(-13)$; boundary assembly 1.5 to 1.7 times faster at test size, total runtime unchanged</td></tr>
+</tbody>
+</table>
+
+<h2 id="comparison">A first comparison with Kaiser–Squires</h2>
+<p>On simulated NFW clusters, with Kaiser–Squires given its best smoothing, FEMMI reduced reconstruction errors at the field edge for an isolated halo, which is what its boundary treatment is designed for. It did worse on low-noise fields with several offset halos. I am working on that case before a full benchmark against the <a href="https://github.com/GeorgeVassilakis/SMPy">SMPy</a> mass-mapping package.</p>
+<p>I am not quoting numbers from this comparison yet. It uses a regular grid of source positions rather than a galaxy catalogue, an untuned prior, idealised noise levels, and FEMMI's own Kaiser–Squires implementation rather than SMPy's.</p>
+
+<h2 id="talks">Talks</h2>
+<ul>
+<li>“Simulating PDEs by Breaking Space Apart”, co-presented 15-minute talk on the finite- and boundary-element foundations, WPI Pi Mu Epsilon Undergraduate Mathematics Symposium, March 2026.</li>
+</ul>
+</article>
+</main>
+<footer>
+<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a></p>
+</footer>
+</body>
+</html>

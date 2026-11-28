@@ -18,6 +18,9 @@
 <article>
 <h1>Weak Gravitational Lensing: From the Geodesic Equation to Mass Reconstruction</h1>
 <p class="byline"><time datetime="2025-12-03">December 3, 2025</time></p>
+<div class="note">
+<p><b>Revised November 2026.</b> Corrected the sign of $h_00$ in equation (6) and the derivation of equation (7), which now includes the spatial-metric term that supplies half of the factor of 2. The results are unchanged.</p>
+</div>
 
 <h2 id="abstract">Abstract</h2>
 <p>Gravitational lensing provides a direct probe of the matter distribution in the universe. We present a complete derivation of weak lensing theory from first principles, starting with the geodesic equation in curved spacetime, deriving the deflection angle in the weak-field limit, developing the thin-lens formalism, and constructing the convergence-shear formalism used in modern surveys. We connect the theoretical framework to practical observational challenges and discuss neural network approaches to shear estimation.</p>
@@ -40,14 +43,14 @@
 <p>For a <strong>static, non-rotating</strong> mass distribution with Newtonian potential $Phi(upright(bold(x)))$ (where $|Phi|<< c^2$), the weak-field metric to first order in $Phi \/ c^2$ is:</p>
 <p>$ d s^2 = -(1 + (2 Phi)/(c^2)) c^2 d t^2 + (1 - (2 Phi)/(c^2))(d x^2 + d y^2 + d z^2) wide bold((5)) $</p>
 <p>In coordinates $(x^0 , x^1 , x^2 , x^3) = (c t, x, y, z)$:</p>
-<p>$ h_00 = (2 Phi)/(c^2) , wide h_(i j) = - (2 Phi)/(c^2) delta_(i j) wide bold((6)) $</p>
+<p>$ h_00 = - (2 Phi)/(c^2) , wide h_(i j) = - (2 Phi)/(c^2) delta_(i j) wide bold((6)) $</p>
 <h3 id="spatial-components-of-the-geodesic-equation">2.3 Spatial Components of the Geodesic Equation</h3>
 <p>For a photon traveling primarily in the $z$-direction with small transverse velocity, we parameterize the path as $upright(bold(x)) (z) = (xi_1 (z), xi_2 (z), z)$ where $bold(xi) = (xi_1 , xi_2)$ are transverse coordinates.</p>
 <p>The spatial components of equation (1) give (to first order in $Phi \/ c^2$):</p>
 <p>$ (d^2 xi_i)/(d z^2) = - 2/(c^2) (partial Phi)/(partial xi_i) wide(i = 1, 2) wide bold((7)) $</p>
-<p><strong>Derivation:</strong> The Christoffel symbols contain terms like $Gamma_00^i ~ partial_i h_00$ and $Gamma_(j j)^i ~ partial_i h_(j j)$. For a photon with $d x^0 \/ d lambda ~ d x^3 \/ d lambda >> d x^i \/ d lambda$, the dominant contribution comes from:</p>
-<p>$ Gamma_00^i = 1/2 eta^(i j) (partial h_00)/(partial x^j) = 1/(c^2) (partial Phi)/(partial xi_i) $</p>
-<p>Substituting into the geodesic equation and using $lambda approx z \/ c$ (affine parameter approximately equal to coordinate distance for small deflections) gives equation (7).</p>
+<p><strong>Derivation:</strong> For a photon with $d x^0 \/ d lambda approx d x^3 \/ d lambda >> d x^i \/ d lambda$, the transverse ($i = 1, 2$) geodesic equation is dominated by two Christoffel symbols. For a static field, equation (2) gives</p>
+<p>$ Gamma_00^i = - 1/2 eta^(i j) (partial h_00)/(partial x^j) = 1/(c^2) (partial Phi)/(partial xi_i) , wide Gamma_33^i = - 1/2 eta^(i j) (partial h_33)/(partial x^j) = 1/(c^2) (partial Phi)/(partial xi_i) . $</p>
+<p>The first comes from the time part of the metric and the second from the spatial part; each contributes equally. Choosing the affine parameter so that $lambda approx z$ (and so $d x^0 \/ d lambda approx 1$), the geodesic equation becomes $d^2 xi_i \/ d z^2 = -(Gamma_00^i + Gamma_33^i)$, which is equation (7).</p>
 <h3 id="deflection-angle-for-a-point-mass">2.4 Deflection Angle for a Point Mass</h3>
 <p>Consider a point mass $M$ at the origin. The Newtonian potential is:</p>
 <p>$ Phi(upright(bold(x))) = - (G M)/(|upright(bold(x))|) wide bold((8)) $</p>
