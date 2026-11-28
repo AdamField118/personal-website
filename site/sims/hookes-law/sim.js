@@ -21,7 +21,7 @@ sim.addReadouts({
   stretch: ['Equilibrium stretch mg/k', 'cm', 1],
   T0: ['Period 2π√(m/k)', 's', 3],
   T: ['Measured period', 's', 3],
-  E: ['Energy ½mv² + ½kx²', 'J', 4],
+  E: ['Energy 1/2mv² + 1/2kx²', 'J', 4],
 });
 
 const L0 = 0.25;  // natural length of the spring, m

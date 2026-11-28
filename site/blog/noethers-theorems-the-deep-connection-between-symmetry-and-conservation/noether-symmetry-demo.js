@@ -4,14 +4,14 @@
 (function() {
     const container = document.currentScript.previousElementSibling;
     if (!container) {
-        console.error('Code container not found!');
+        console.error('demo container not found');
         return;
     }
     
     // Create HTML structure
     container.innerHTML = `
         <h3>Symmetries and Conservation Laws</h3>
-        <p>Watch how different symmetries of the system lead to conserved quantities via Noether's theorem!</p>
+        <p>Watch how different symmetries of the system lead to conserved quantities through Noether's theorem.</p>
         
         <div class="controls">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
@@ -20,10 +20,10 @@
                     <label style="display: flex; flex-direction: column;">
                         Symmetry Type:
                         <select id="symmetry-select" style="width: 100%; padding: 5px;">
-                            <option value="time">Time Translation → Energy Conservation</option>
-                            <option value="space">Spatial Translation → Momentum Conservation</option>
-                            <option value="rotation">Rotation → Angular Momentum Conservation</option>
-                            <option value="none">No Symmetry → No Conservation</option>
+                            <option value="time">Time translation: energy conserved</option>
+                            <option value="space">Spatial translation: momentum conserved</option>
+                            <option value="rotation">Rotation: angular momentum conserved</option>
+                            <option value="none">No symmetry: nothing conserved</option>
                         </select>
                     </label>
                     <label style="display: flex; flex-direction: column; margin-top: 10px;">
@@ -51,9 +51,9 @@
             </div>
             
             <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
-                <button id="start-btn" style="width: 120px;">▶ Start</button>
-                <button id="pause-btn" style="width: 120px;">⏸ Pause</button>
-                <button id="reset-btn" style="width: 120px;">⟲ Reset</button>
+                <button id="start-btn" style="width: 120px;">Start</button>
+                <button id="pause-btn" style="width: 120px;">Pause</button>
+                <button id="reset-btn" style="width: 120px;">Reset</button>
             </div>
         </div>
         
@@ -72,7 +72,7 @@
         <div style="margin-top: 15px; padding: 10px; background: #f0f0f0; color: #000; border-radius: 5px;">
             <strong>Current Symmetry:</strong> <span id="symmetry-info">Time translation</span><br>
             <strong>Conserved Quantity:</strong> <span id="conserved-info">Energy E</span><br>
-            <strong>Conservation Status:</strong> <span id="conservation-status" style="font-weight: bold; color: #4CAF50;">Conserved ✓</span><br>
+            <strong>Conservation Status:</strong> <span id="conservation-status" style="font-weight: bold; color: #4CAF50;">Conserved</span><br>
             <strong>Relative Change:</strong> <span id="relative-change">0.00%</span>
         </div>
         
@@ -163,7 +163,7 @@
                 return { fx: -x, fy: -y };
                 
             case 'central':
-                // F = -∇V = -∇(-1/r) = -1/r² * r̂
+                // F = -∇V = -∇(-1/r) = -1/r² * r_hat
                 if (r < 0.1) {
                     // Near origin, use constant strong force to avoid singularity
                     return { fx: 0, fy: 0 };
@@ -251,13 +251,13 @@
             relativeChange.textContent = relChange.toFixed(2) + '%';
             
             if (relChange < 1) {
-                conservationStatus.textContent = 'Conserved ✓';
+                conservationStatus.textContent = 'Conserved';
                 conservationStatus.style.color = '#4CAF50';
             } else if (relChange < 5) {
                 conservationStatus.textContent = 'Approximately conserved ~';
                 conservationStatus.style.color = '#FF9800';
             } else {
-                conservationStatus.textContent = 'Not conserved ✗';
+                conservationStatus.textContent = 'Not conserved';
                 conservationStatus.style.color = '#f44336';
             }
         }
@@ -560,7 +560,7 @@
         switch(symmetry) {
             case 'time':
                 symmetryInfo.textContent = 'Time translation invariance';
-                conservedInfo.textContent = 'Energy E = ½mv² + V';
+                conservedInfo.textContent = 'Energy E = 1/2mv² + V';
                 break;
             case 'space':
                 symmetryInfo.textContent = 'Spatial translation invariance (x-direction)';
@@ -663,5 +663,4 @@
     pauseBtn.disabled = true;
     initialize();
     
-    console.log('Noether symmetry demonstration loaded successfully!');
 })();

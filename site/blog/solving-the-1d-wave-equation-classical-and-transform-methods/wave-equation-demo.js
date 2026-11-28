@@ -4,14 +4,14 @@
 (function() {
     const container = document.currentScript.previousElementSibling;
     if (!container) {
-        console.error('Code container not found!');
+        console.error('demo container not found');
         return;
     }
     
     // Create the HTML structure
     container.innerHTML = `
         <h3>1D Wave Equation: Real-Time Simulation</h3>
-        <p>Visualizing the solution: u(x,t) = ½[u₀(x-ct) + u₀(x+ct)] + (1/2c)∫ v₀(ξ)dξ</p>
+        <p>Visualizing the solution: u(x,t) = 1/2[u0(x-ct) + u0(x+ct)] + (1/2c)∫ v0(ξ)dξ</p>
         
         <div class="controls">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
@@ -46,9 +46,9 @@
             </div>
             
             <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
-                <button id="play-btn" style="width: 120px;">▶ Play</button>
-                <button id="pause-btn" style="width: 120px;">⏸ Pause</button>
-                <button id="reset-btn" style="width: 120px;">⟲ Reset</button>
+                <button id="play-btn" style="width: 120px;">Play</button>
+                <button id="pause-btn" style="width: 120px;">Pause</button>
+                <button id="reset-btn" style="width: 120px;">Reset</button>
             </div>
         </div>
         
@@ -56,10 +56,10 @@
         
         <div style="margin-top: 15px; padding: 10px; background: #f0f0f0; color: #000;border-radius: 5px;">
             <strong>Legend:</strong><br>
-            <span style="color: #2563eb;">━━</span> Current Wave u(x,t)<br>
-            <span style="color: #dc2626; opacity: 0.5;">- - -</span> Initial Condition u₀(x)<br>
-            <span style="color: #16a34a;">━━</span> Right-traveling wave ½u₀(x-ct)<br>
-            <span style="color: #ea580c;">━━</span> Left-traveling wave ½u₀(x+ct)
+            <span style="color: #2563eb;">---</span> Current Wave u(x,t)<br>
+            <span style="color: #dc2626; opacity: 0.5;">- - -</span> Initial Condition u0(x)<br>
+            <span style="color: #16a34a;">---</span> Right-traveling wave 1/2u0(x-ct)<br>
+            <span style="color: #ea580c;">---</span> Left-traveling wave 1/2u0(x+ct)
         </div>
     `;
     
@@ -134,12 +134,12 @@
     
     // Initial velocity (zero for all cases here)
     function v0(x) {
-        return 0;  // For simplicity, v₀ = 0
+        return 0;  // For simplicity, v0 = 0
     }
     
     // d'Alembert's solution for zero initial velocity
     function waveFunction(x, time) {
-        // u(x,t) = 0.5 * [u₀(x-ct) + u₀(x+ct)]
+        // u(x,t) = 0.5 * [u0(x-ct) + u0(x+ct)]
         const leftWave = 0.5 * u0(x - c * time);
         const rightWave = 0.5 * u0(x + c * time);
         return leftWave + rightWave;
@@ -322,5 +322,4 @@
     pauseBtn.disabled = true;
     draw();
     
-    console.log('Wave equation simulation loaded successfully!');
 })();

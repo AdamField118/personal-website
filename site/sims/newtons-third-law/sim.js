@@ -23,9 +23,9 @@ sim.addReadouts({
   FB: ['Force on B', 'N', 2],
   aA: ['Acceleration of A', 'm/s²', 2],
   aB: ['Acceleration of B', 'm/s²', 2],
-  pA: ['Momentum of A', 'kg·m/s', 2],
-  pB: ['Momentum of B', 'kg·m/s', 2],
-  p: ['Total momentum', 'kg·m/s', 2],
+  pA: ['Momentum of A', 'kg m/s', 2],
+  pB: ['Momentum of B', 'kg m/s', 2],
+  p: ['Total momentum', 'kg m/s', 2],
 });
 
 const W = 0.5;  // cart width, m
@@ -124,7 +124,7 @@ sim.draw = () => {
   });
   const pMax = sim.v.mode === 'push' ? sim.v.F * sim.v.tau : sim.v.F * 2;
   Sim.plot(momPlot, {
-    colors: c, x: { label: 'Time (s)', min: 0, max: RUN }, y: { label: 'Momentum (kg·m/s)', zero: true, min: -pMax * 1.15, max: pMax * 1.15 },
+    colors: c, x: { label: 'Time (s)', min: 0, max: RUN }, y: { label: 'Momentum (kg m/s)', zero: true, min: -pMax * 1.15, max: pMax * 1.15 },
     series: [series(4, c.series[3], 'A'), series(8, c.series[0], 'B'), { ...series(9, c.fg, 'Total'), dash: [6, 4] }],
   });
 

@@ -18,8 +18,8 @@ const plot = sim.canvas('Flux through a sphere at the same centre, against its r
 sim.addReadouts({
   qin: ['Charge inside', 'nC', 2],
   qout: ['Charge outside', 'nC', 2],
-  gauss: ['Q_inside / ε₀', 'N·m²/C', 1],
-  flux: ['∮ E · dA (numerical)', 'N·m²/C', 1],
+  gauss: ['Q_inside / ε0', 'N m²/C', 1],
+  flux: ['∮ E · dA (numerical)', 'N m²/C', 1],
 });
 
 const WIDTH = 3;   // metres across the scene
@@ -161,9 +161,9 @@ sim.draw = () => {
   const P = Sim.plot(plot, {
     colors: c,
     x: { label: 'Sphere radius (m)', min: 0, max: 1.5 },
-    y: { label: 'Flux (N·m²/C)', zero: true, max: Math.max(...rows.map(r => r[2]), 0) * 1.3 || 50 },   // headroom for the legend
+    y: { label: 'Flux (N m²/C)', zero: true, max: Math.max(...rows.map(r => r[2]), 0) * 1.3 || 50 },   // headroom for the legend
     series: [
-      { points: rows.map(r => [r[0], r[2]]), color: c.fg, label: 'Q_inside / ε₀', dash: [6, 4] },
+      { points: rows.map(r => [r[0], r[2]]), color: c.fg, label: 'Q_inside / ε0', dash: [6, 4] },
       { points: rows.map(r => [r[0], r[1]]), color: c.series[2], label: 'Numerical ∮ E · dA' },
     ],
   });

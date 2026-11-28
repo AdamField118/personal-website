@@ -7,17 +7,17 @@ const sim = new Sim({
 
 const MATERIALS = [[1.0, 'vacuum/air'], [1.33, 'water'], [1.46, 'fused silica'], [1.52, 'glass'],
                    [1.77, 'sapphire'], [2.42, 'diamond']];
-const angleInput = sim.slider('theta', { label: 'Incident angle θ₁', unit: '°', min: 0, max: 89, step: 1, value: 45 });
-sim.slider('n1', { label: 'Upper medium n₁', min: 1, max: 2.5, step: 0.01, value: 1.0 });
-sim.slider('n2', { label: 'Lower medium n₂', min: 1, max: 2.5, step: 0.01, value: 1.52 });
+const angleInput = sim.slider('theta', { label: 'Incident angle θ1', unit: '°', min: 0, max: 89, step: 1, value: 45 });
+sim.slider('n1', { label: 'Upper medium n1', min: 1, max: 2.5, step: 0.01, value: 1.0 });
+sim.slider('n2', { label: 'Lower medium n2', min: 1, max: 2.5, step: 0.01, value: 1.52 });
 sim.onChange = () => sim.render();
 
 const scene = sim.canvas('Drag on the picture to aim the ray. Line weight shows how much light each ray carries.', 16 / 10);
 const plot = sim.canvas('Fraction of light reflected and transmitted at each angle, for these two media.', 5 / 2);
 sim.addReadouts({
-  t1: ['Incident angle θ₁', '°', 1],
+  t1: ['Incident angle θ1', '°', 1],
   tr: ['Reflected angle', '°', 1],
-  t2: ['Refracted angle θ₂', '°', 1],
+  t2: ['Refracted angle θ2', '°', 1],
   tc: ['Critical angle', '°', 1],
   R: ['Reflected R', '', 3],
   T: ['Transmitted T', '', 3],
@@ -72,8 +72,8 @@ sim.draw = () => {
   ctx.fillStyle = shade(n2); ctx.fillRect(0, oy, w, h - oy);
   ctx.strokeStyle = c.fg; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.stroke();
-  Sim.text(ctx, `n₁ = ${n1.toFixed(2)} (${material(n1)})`, 12, 22, { color: c.fg });
-  Sim.text(ctx, `n₂ = ${n2.toFixed(2)} (${material(n2)})`, 12, h - 12, { color: c.fg });
+  Sim.text(ctx, `n1 = ${n1.toFixed(2)} (${material(n1)})`, 12, 22, { color: c.fg });
+  Sim.text(ctx, `n2 = ${n2.toFixed(2)} (${material(n2)})`, 12, h - 12, { color: c.fg });
 
   // normal
   ctx.strokeStyle = c.muted; ctx.setLineDash([5, 5]); ctx.lineWidth = 1;
@@ -101,9 +101,9 @@ sim.draw = () => {
   };
   const up = -Math.PI / 2;
   if (sim.v.theta > 0.5) {
-    arc(up - t1, up, 46, 'θ₁', c.fg);
-    arc(up, up + t1, 62, 'θ₁', c.fg);
-    if (!Number.isNaN(o.t2) && o.t2 > 0.005) arc(Math.PI / 2, Math.PI / 2 - o.t2, 46, 'θ₂', c.fg);
+    arc(up - t1, up, 46, 'θ1', c.fg);
+    arc(up, up + t1, 62, 'θ1', c.fg);
+    if (!Number.isNaN(o.t2) && o.t2 > 0.005) arc(Math.PI / 2, Math.PI / 2 - o.t2, 46, 'θ2', c.fg);
   }
   if (Number.isNaN(o.t2)) {
     Sim.text(ctx, 'Total internal reflection', ox + 14, oy + 28, { color: c.series[3], weight: 600 });
@@ -117,7 +117,7 @@ sim.draw = () => {
   }
   const { X, Y } = Sim.plot(plot, {
     colors: c,
-    x: { label: 'Incident angle θ₁ (°)', min: 0, max: 90 },
+    x: { label: 'Incident angle θ1 (°)', min: 0, max: 90 },
     y: { label: 'Fraction', min: 0, max: 1 },
     series: [{ points: R, color: c.series[3], label: 'Reflected R' }, { points: T, color: c.series[0], label: 'Transmitted T' }],
   });
@@ -129,7 +129,7 @@ sim.draw = () => {
   sim.show('t1', sim.v.theta);
   sim.show('tr', sim.v.theta);
   sim.show('t2', Number.isNaN(o.t2) ? 'none (TIR)' : deg(o.t2));
-  sim.show('tc', n1 > n2 ? deg(Math.asin(n2 / n1)) : 'none (n₁ ≤ n₂)');
+  sim.show('tc', n1 > n2 ? deg(Math.asin(n2 / n1)) : 'none (n1 ≤ n2)');
   sim.show('R', o.R);
   sim.show('T', o.T);
 };

@@ -4,20 +4,20 @@
 (function() {
     const container = document.currentScript.previousElementSibling;
     if (!container) {
-        console.error('Code container not found!');
+        console.error('demo container not found');
         return;
     }
     
     container.innerHTML = `
         <h3>Lensing Challenge: Design and Recover</h3>
-        <p>Design a galaxy cluster, measure the shear from background galaxies, and try to recover the mass!</p>
+        <p>Design a galaxy cluster, measure the shear from background galaxies, and try to recover the mass.</p>
         
         <div class="controls">
             <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 15px; flex-wrap: wrap;">
-                <button id="measure-btn" style="width: 160px;">📏 Measure Shear</button>
-                <button id="reconstruct-btn" style="width: 160px;">🔍 Reconstruct</button>
-                <button id="check-btn" style="width: 160px;">✓ Check Answer</button>
-                <button id="reset-btn" style="width: 160px;">🔄 New Challenge</button>
+                <button id="measure-btn" style="width: 160px;">Measure Shear</button>
+                <button id="reconstruct-btn" style="width: 160px;">Reconstruct</button>
+                <button id="check-btn" style="width: 160px;">Check answer</button>
+                <button id="reset-btn" style="width: 160px;">New Challenge</button>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
                 <label style="display: flex; flex-direction: column;">
@@ -41,10 +41,10 @@
         <div style="margin-top: 15px; padding: 10px; background: #f0f0f0; color: #000; border-radius: 5px;">
             <strong>Your Mission:</strong><br>
             1. Click "Measure Shear" to simulate observing background galaxies<br>
-            2. More galaxies = better statistics (but takes longer!)<br>
+            2. More galaxies give better statistics but take longer.<br>
             3. Click "Reconstruct" to invert the shear and find the mass<br>
-            4. Click "Check Answer" to see how close you got!<br>
-            <strong>Pro tip:</strong> More galaxies help beat down the intrinsic shape noise!
+            4. Click "Check answer" to compare with the true mass.<br>
+            More galaxies beat down the intrinsic shape noise.
         </div>
     `;
     
@@ -246,9 +246,9 @@
             <strong>Number of Galaxies Used:</strong> ${galaxies.length}<br>
             <strong>Shape Noise Level:</strong> ${noise.toFixed(2)}<br>
             <br>
-            <em>${quality === 'Excellent' ? '🎉 Great job! You successfully recovered the mass distribution!' :
-                quality === 'Good' ? '👍 Not bad! Try more galaxies for better precision.' :
-                '💡 Tip: More galaxies help average out the intrinsic shape noise!'}</em>
+            <em>${quality === 'Excellent' ? 'You recovered the mass distribution.' :
+                quality === 'Good' ? 'Close. More galaxies would improve the precision.' :
+                'More galaxies average down the intrinsic shape noise.'}</em>
         `;
         
         resultsDisplay.style.display = 'block';
@@ -266,7 +266,7 @@
             ctx.fillStyle = '#eee';
             ctx.font = '20px Arial';
             ctx.textAlign = 'center';
-            ctx.fillText('Click "Measure Shear" to observe galaxies!', width / 2, height / 2);
+            ctx.fillText('Click "Measure shear" to observe galaxies', width / 2, height / 2);
         }
         else if (stage === 'measured') {
             // Draw galaxies with observed ellipticities
@@ -349,5 +349,4 @@
     
     generateChallenge();
     draw();
-    console.log('Lensing challenge loaded!');
 })();

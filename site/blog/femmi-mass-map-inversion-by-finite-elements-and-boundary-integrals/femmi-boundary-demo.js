@@ -8,7 +8,7 @@
 (function() {
     const container = document.currentScript.previousElementSibling;
     if (!container) {
-        console.error('Code container not found!');
+        console.error('demo container not found');
         return;
     }
 
@@ -34,8 +34,8 @@
         </div>
 
         <div style="margin-top:12px; padding:10px; background:#f0f0f0; color:#000; border-radius:5px;">
-            <strong>Mode:</strong> <span id="mode-label">Dirichlet ψ=0</span> &nbsp;|&nbsp;
-            <strong>Interior contamination:</strong> <span id="cont-label">—</span><br>
+            <strong>Mode:</strong> <span id="mode-label">Dirichlet ψ=0</span>  | 
+            <strong>Interior contamination:</strong> <span id="cont-label">-</span><br>
             <span id="note-label">Blue/red is the boundary-induced error in ψ. The dashed circle marks the lens.</span>
         </div>
     `;
@@ -174,5 +174,4 @@
     });
 
     draw();
-    console.log('FEMMI boundary demo loaded!');
 })();

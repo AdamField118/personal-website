@@ -4,14 +4,14 @@
 (function() {
     const container = document.currentScript.previousElementSibling;
     if (!container) {
-        console.error('Code container not found!');
+        console.error('demo container not found');
         return;
     }
     
     // Create HTML structure
     container.innerHTML = `
         <h3>From Classical Particles to Quantum Waves</h3>
-        <p>Adjust ℏ to see the transition from quantum wave packets to classical point particles. Watch how the uncertainty principle emerges!</p>
+        <p>Adjust ℏ to see the transition from quantum wave packets to classical point particles. The width of the packet shows the uncertainty principle at work.</p>
         
         <div class="controls">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
@@ -20,7 +20,7 @@
                     <input type="range" id="hbar-slider" min="0.1" max="5.0" step="0.1" value="1.0" style="width: 100%;" />
                 </label>
                 <label style="display: flex; flex-direction: column;">
-                    Initial Momentum (p₀): <span id="p0-val" style="font-weight: bold;">3.0</span>
+                    Initial Momentum (p0): <span id="p0-val" style="font-weight: bold;">3.0</span>
                     <input type="range" id="p0-slider" min="1.0" max="8.0" step="0.5" value="3.0" style="width: 100%;" />
                 </label>
                 <label style="display: flex; flex-direction: column;">
@@ -28,15 +28,15 @@
                     <input type="range" id="time-slider" min="0" max="5.0" step="0.05" value="0" style="width: 100%;" />
                 </label>
                 <label style="display: flex; flex-direction: column;">
-                    Packet Width (σ₀): <span id="sigma-val" style="font-weight: bold;">1.0</span>
+                    Packet Width (σ0): <span id="sigma-val" style="font-weight: bold;">1.0</span>
                     <input type="range" id="sigma-slider" min="0.5" max="3.0" step="0.1" value="1.0" style="width: 100%;" />
                 </label>
             </div>
             
             <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
-                <button id="play-btn" style="width: 120px;">▶ Play</button>
-                <button id="pause-btn" style="width: 120px;">⏸ Pause</button>
-                <button id="reset-btn" style="width: 120px;">⟲ Reset</button>
+                <button id="play-btn" style="width: 120px;">Play</button>
+                <button id="pause-btn" style="width: 120px;">Pause</button>
+                <button id="reset-btn" style="width: 120px;">Reset</button>
             </div>
         </div>
         
@@ -48,7 +48,7 @@
             <strong>Momentum Uncertainty (Δp):</strong> <span id="delta-p">--</span><br>
             <strong>Uncertainty Product (ΔxΔp):</strong> <span id="uncertainty-product">--</span><br>
             <strong>Heisenberg Limit (ℏ/2):</strong> <span id="heisenberg-limit">--</span><br><br>
-            <span style="color: #00458b; font-weight: bold;">Note:</span> As ℏ → 0, the wave packet approaches a classical point particle (delta function). The uncertainty principle ΔxΔp ≥ ℏ/2 is always satisfied.
+            <span style="color: #00458b; font-weight: bold;">Note:</span> As ℏ goes to 0, the wave packet approaches a classical point particle (delta function). The uncertainty principle ΔxΔp ≥ ℏ/2 is always satisfied.
         </div>
     `;
     
@@ -110,22 +110,22 @@
     // Update description based on hbar value
     function updateDescription() {
         if (hbar < 0.5) {
-            probType.textContent = 'Nearly classical (small ℏ → localized)';
+            probType.textContent = 'Nearly classical (small ℏ, localized)';
         } else if (hbar < 2.0) {
             probType.textContent = 'Quantum wave packet (moderate ℏ)';
         } else {
-            probType.textContent = 'Highly quantum (large ℏ → spread out)';
+            probType.textContent = 'Highly quantum (large ℏ, spread out)';
         }
     }
     
     // Gaussian wave packet probability density
     function probabilityDensity(x, time) {
         // Time evolution of Gaussian wave packet
-        // σ(t)² = σ₀² + (ℏt/2mσ₀)²
+        // σ(t)² = σ0² + (ℏt/2mσ0)²
         const sigmaTerm = (hbar * time) / (2 * m * sigma0);
         const sigmaT = Math.sqrt(sigma0 * sigma0 + sigmaTerm * sigmaTerm);
         
-        // Center position: x₀(t) = x₀ + p₀t/m
+        // Center position: x0(t) = x0 + p0t/m
         const x0T = 100 + (p0 / m) * time * 50; // scaled for display
         
         // Probability density: |ψ|²
@@ -298,5 +298,4 @@
     updateDescription();
     draw();
     
-    console.log('Classical to quantum visualization loaded successfully!');
 })();

@@ -10,21 +10,21 @@ const sim = new Sim({
   sampleEvery: 0.01,
 });
 
-const MODES = { series: 'All three in series', parallel: 'All three in parallel', mixed: 'C₁ in series with (C₂ ∥ C₃)' };
+const MODES = { series: 'All three in series', parallel: 'All three in parallel', mixed: 'C1 in series with C2 and C3 in parallel' };
 sim.select('mode', { label: 'Wiring', options: MODES, value: 'series' });
 sim.slider('V', { label: 'Battery voltage', unit: 'V', min: 1, max: 24, step: 0.5, value: 12 });
 sim.slider('R', { label: 'Charging resistor R', unit: 'kΩ', min: 10, max: 500, step: 10, value: 100 });
-sim.slider('C1', { label: 'C₁', unit: 'μF', min: 1, max: 50, step: 1, value: 10 });
-sim.slider('C2', { label: 'C₂', unit: 'μF', min: 1, max: 50, step: 1, value: 20 });
-sim.slider('C3', { label: 'C₃', unit: 'μF', min: 1, max: 50, step: 1, value: 30 });
+sim.slider('C1', { label: 'C1', unit: 'μF', min: 1, max: 50, step: 1, value: 10 });
+sim.slider('C2', { label: 'C2', unit: 'μF', min: 1, max: 50, step: 1, value: 20 });
+sim.slider('C3', { label: 'C3', unit: 'μF', min: 1, max: 50, step: 1, value: 30 });
 
-const scene = sim.canvas('Press Play to close the switch. Dots: the current, slowing as the capacitors fill. + and − show the charge on each plate.', 16 / 8, 1 / 1);
+const scene = sim.canvas('Press Play to close the switch. Dots: the current, slowing as the capacitors fill. + and - show the charge on each plate.', 16 / 8, 1 / 1);
 const qPlot = sim.canvas('Charge on each capacitor. In series all three carry the same charge, so their curves lie on top of each other.', 5 / 2);
 const vPlot = sim.canvas('Voltage across each capacitor (grey dashed: the battery). In parallel they share one voltage.', 5 / 2);
 sim.addReadouts({
   ceq: ['Equivalent capacitance', 'μF', 2],
-  tau: ['Time constant R·C_eq', 's', 3],
-  qmax: ['Final charge C_eq·V', 'μC', 1],
+  tau: ['Time constant R C_eq', 's', 3],
+  qmax: ['Final charge C_eq V', 'μC', 1],
   I: ['Current now', 'mA', 4],
   E: ['Energy stored', 'mJ', 3],
   cs: ['If all in series', 'μF', 2],
@@ -106,7 +106,7 @@ function circuit(w, h) {
   };
 }
 
-/** A capacitor across a wire; plus = -1 puts the + plate on the local −x side (top or left). */
+/** A capacitor across a wire; plus = -1 puts the + plate on the local -x side (top or left). */
 function drawCap(ctx, x, y, vertical, plus, frac, c, label) {
   const gap = 10, plate = 34;
   ctx.save();
@@ -119,7 +119,7 @@ function drawCap(ctx, x, y, vertical, plus, frac, c, label) {
   const n = Math.round(frac * 5);
   for (let k = 0; k < n; k++) {
     const yy = -plate / 2 + (k + 0.5) * plate / 5;
-    for (const [sx, sign, col] of [[plus * (gap / 2 + 7), '+', c.series[3]], [-plus * (gap / 2 + 7), '−', c.series[0]]]) {
+    for (const [sx, sign, col] of [[plus * (gap / 2 + 7), '+', c.series[3]], [-plus * (gap / 2 + 7), '-', c.series[0]]]) {
       ctx.save(); ctx.translate(sx, yy); if (vertical) ctx.rotate(-Math.PI / 2);
       Sim.text(ctx, sign, 0, 4, { color: col, align: 'center', size: 12, weight: 700 });
       ctx.restore();
@@ -171,8 +171,8 @@ sim.draw = () => {
 
   for (const [k, x, y, vertical, plus] of caps) {
     drawCap(ctx, x, y, vertical, plus, q[k] / qBig, c,
-      scene.narrow ? [`C${'₁₂₃'[k]} ${(q[k] / UF).toFixed(0)} μC`]
-                   : [`C${'₁₂₃'[k]} = ${sim.v[`C${k + 1}`]} μF`, `${(q[k] / UF).toFixed(1)} μC, ${(q[k] / C(k + 1)).toFixed(2)} V`]);
+      scene.narrow ? [`C${'123'[k]} ${(q[k] / UF).toFixed(0)} μC`]
+                   : [`C${'123'[k]} = ${sim.v[`C${k + 1}`]} μF`, `${(q[k] / UF).toFixed(1)} μC, ${(q[k] / C(k + 1)).toFixed(2)} V`]);
   }
 
   // battery (top of the left wire) and the charging resistor (below it)
@@ -192,7 +192,7 @@ sim.draw = () => {
   Sim.text(ctx, `${(sim.time === 0 ? 0 : current() * 1000).toFixed(3)} mA`, L + 14, rY + 12, { color: c.series[1], size: 11 });
 
   const RUN = 5 * tau(), t = sim.rows.map(r => r[0]);
-  const s = (col, k, scale) => ({ points: sim.rows.map((r, i) => [t[i], r[col] * scale]), color: c.series[[0, 2, 4][k]], label: `C${'₁₂₃'[k]}`, dash: [null, [8, 4], [2, 3]][k] || undefined });   // dashes keep equal curves visible
+  const s = (col, k, scale) => ({ points: sim.rows.map((r, i) => [t[i], r[col] * scale]), color: c.series[[0, 2, 4][k]], label: `C${'123'[k]}`, dash: [null, [8, 4], [2, 3]][k] || undefined });   // dashes keep equal curves visible
   Sim.plot(qPlot, {
     colors: c, x: { label: 'Time (s)', min: 0, max: RUN }, y: { label: 'Charge (μC)', min: 0, max: qBig / UF * 1.4 },
     series: [s(3, 0, 1e6), s(5, 1, 1e6), s(7, 2, 1e6)],

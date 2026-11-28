@@ -14,11 +14,11 @@ sim.slider('b', { label: 'Damping b', unit: 'kg/s', min: 0, max: 1, step: 0.01, 
 sim.select('g', { label: 'Gravity', options: GRAVITY, value: '9.81' });
 
 const scene = sim.canvas('The pendulum, drawn to scale. Green: velocity.', 4 / 3);
-const plot = sim.canvas('Angle against time. Dashed: the small-angle prediction θ₀ cos(2πt/T₀).', 5 / 2);
+const plot = sim.canvas('Angle against time. Dashed: the small-angle prediction θ0 cos(2πt/T0).', 5 / 2);
 sim.addReadouts({
   angle: ['Angle', '°', 1],
   omega: ['Angular velocity', 'rad/s', 2],
-  T0: ['Small-angle period T₀', 's', 3],
+  T0: ['Small-angle period T0', 's', 3],
   T: ['Measured period', 's', 3],
   KE: ['Kinetic energy', 'J', 3],
   PE: ['Potential energy', 'J', 3],
@@ -67,8 +67,8 @@ sim.draw = () => {
   const c = sim.colors;
   const { ctx, w, h } = scene;
   const { L, m } = sim.v;
-  // Frame the full swing: half-width L·sin θ₀ (or L past 90°), height L plus
-  // L·|cos θ₀| above the pivot past 90°. The 1 m bar shows the scale.
+  // Frame the full swing: half-width L sin θ0 (or L past 90°), height L plus
+  // L |cos θ0| above the pivot past 90°. The 1 m bar shows the scale.
   const th0r = sim.v.theta0 * Math.PI / 180;
   const above = Math.max(0, -Math.cos(th0r)) * L;
   const halfWidth = (th0r > Math.PI / 2 ? 1 : Math.sin(th0r)) * L;

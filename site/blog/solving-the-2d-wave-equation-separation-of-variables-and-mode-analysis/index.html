@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solving the 2D Wave Equation: Separation of Variables and Mode Analysis — Adam Field</title>
+<title>Solving the 2D Wave Equation: Separation of Variables and Mode Analysis | Adam Field</title>
 <meta name="description" content="Analytical solution to the two-dimensional wave equation via separation of variables, with normal mode analysis and interactive visualization.">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/favicon.ico">
-<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field — Blog">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field: Blog">
 </head>
 <body>
 <header>
@@ -22,27 +22,27 @@
 <h2 id="abstract">Abstract</h2>
 <p>We derive the analytical solution to the two-dimensional wave equation on a rectangular domain using the method of separation of variables. The solution emerges as an infinite double sum of normal modes, each corresponding to a characteristic frequency determined by the domain geometry. We provide a complete mathematical derivation, physical interpretation of standing wave patterns, and an interactive demonstration that visualizes the rich dynamics of 2D wave propagation.</p>
 <h2 id="problem-statement">1. Problem Statement</h2>
-<p>Consider a rectangular membrane with sides of length $a$ and $b$, fixed at all edges. Let $u(x, y, t)$ represent the vertical displacement of the membrane at position $(x, y)$ and time $t$. The membrane’s motion is governed by the <strong>two-dimensional wave equation</strong>:</p>
+<p>Consider a rectangular membrane with sides of length $a$ and $b$, fixed at all edges. Let $u(x, y, t)$ represent the vertical displacement of the membrane at position $(x, y)$ and time $t$. The membrane's motion is governed by the <strong>two-dimensional wave equation</strong>:</p>
 <p>$ u_(t t) = c^2 (u_(x x) + u_(y y)), wide bold((1)) $</p>
 <p>where $c in RR^+$ is the wave speed, determined by the tension and mass density of the membrane.</p>
 <p><strong>Boundary Conditions</strong> (fixed edges):</p>
 <p>$ u(0, y, t) = u(a, y, t) = 0, quad u(x, 0, t) = u(x, b, t) = 0, wide bold((2)) $</p>
-<p><strong>Initial Conditions</strong>:</p>
+<p><em>Initial Conditions.</em> </p>
 <p>$ u(x, y, 0) = f(x, y), quad u_t (x, y, 0) = g(x, y), wide bold((3)) $</p>
 <p>where $f(x, y)$ is the initial displacement and $g(x, y)$ is the initial velocity.</p>
-<p><strong>Goal</strong>: Find $u(x, y, t)$ that satisfies (1), (2), and (3).</p>
+<p><em>Goal.</em> Find $u(x, y, t)$ that satisfies (1), (2), and (3).</p>
 <h2 id="method-of-separation-of-variables">2. Method of Separation of Variables</h2>
 <h3 id="ansatz-product-solutions">2.1 Ansatz: Product Solutions</h3>
 <p>Following the method of separation of variables, we seek solutions of the special form:</p>
 <p>$ u(x, y, t) = X(x) Y(y) T(t), wide bold((4)) $</p>
 <p>where $X(x)$ depends only on $x$, $Y(y)$ depends only on $y$, and $T(t)$ depends only on $t$.</p>
-<p><strong>Key Insight</strong>: While not all solutions have this form, the wave equation is linear, so any superposition of such solutions is also a solution. We will find a complete set of separable solutions and combine them to satisfy arbitrary initial conditions.</p>
+<p>Not all solutions have this form, but the wave equation is linear, so any superposition of such solutions is also a solution. We will find a complete set of separable solutions and combine them to satisfy arbitrary initial conditions.</p>
 <h3 id="substitution-and-separation">2.2 Substitution and Separation</h3>
 <p>Substituting (4) into (1):</p>
 <p>$ X(x) Y(y) T^(' ') (t) = c^2 [X^(' ') (x) Y(y) T(t) + X(x) Y^(' ') (y) T(t)] . $</p>
 <p>Dividing both sides by $c^2 X(x) Y(y) T(t)$:</p>
 <p>$ (T^(' ') (t))/(c^2 T(t)) = (X^(' ') (x))/(X(x)) + (Y^(' ') (y))/(Y(y)) . wide bold((5)) $</p>
-<p><strong>Separation Principle</strong>: The left side depends only on $t$, while the right side depends only on $x$ and $y$. For this equality to hold for all $x$, $y$, and $t$, both sides must equal the same constant. We denote this constant by $-lambda$ (the negative sign anticipates oscillatory solutions):</p>
+<p><em>Separation Principle.</em> The left side depends only on $t$, while the right side depends only on $x$ and $y$. For this equality to hold for all $x$, $y$, and $t$, both sides must equal the same constant. We denote this constant by $-lambda$ (the negative sign anticipates oscillatory solutions):</p>
 <p>$ (T^(' ') (t))/(c^2 T(t)) = - lambda, quad (X^(' ') (x))/(X(x)) + (Y^(' ') (y))/(Y(y)) = - lambda . wide bold((6)) $</p>
 <h3 id="further-separation-in-space">2.3 Further Separation in Space</h3>
 <p>The spatial equation can be separated further. Rearranging:</p>
@@ -82,7 +82,7 @@
 <h3 id="normal-modes">4.2 Normal Modes</h3>
 <p>Combining spatial and temporal parts, each pair $(m, n)$ gives a <strong>normal mode</strong>:</p>
 <p>$ u_(m n) (x, y, t) = sin((m pi x)/a) sin((n pi y)/b) [A_(m n) cos(omega_(m n) t) + B_(m n) sin(omega_(m n) t)] . wide bold((17)) $</p>
-<p><strong>Physical Interpretation</strong>: Each mode $(m, n)$ is a standing wave pattern with:</p>
+<p><em>Physical Interpretation.</em> Each mode $(m, n)$ is a standing wave pattern with:</p>
 <ul>
 <li>$m$ half-wavelengths in the $x$-direction</li>
 <li>$n$ half-wavelengths in the $y$-direction</li>
@@ -124,7 +124,7 @@
 <h3 id="fundamental-mode">6.3 Fundamental Mode</h3>
 <p>The <strong>fundamental mode</strong> $(m, n) = (1, 1)$ has the lowest frequency:</p>
 <p>$ omega_(1, 1) = c pi sqrt(1/(a^2) + 1/(b^2)) . $</p>
-<p>This mode has no internal nodes and represents the membrane oscillating as a single “drumhead.”</p>
+<p>This mode has no internal nodes and represents the membrane oscillating as a single "drumhead."</p>
 <h2 id="energy-considerations">7. Energy Considerations</h2>
 <h3 id="total-energy">7.1 Total Energy</h3>
 <p>The total energy of the membrane is the sum of kinetic and potential energies:</p>
@@ -139,13 +139,13 @@
 <p>The total energy is the sum of modal energies (no energy transfer between modes for the linear wave equation).</p>
 <h2 id="comparison-with-1d-wave-equation">8. Comparison with 1D Wave Equation</h2>
 <p>The 2D wave equation exhibits fundamentally different behavior than the 1D case:</p>
-<h3 id="no-dalembert-type-solution">8.1 No d’Alembert-Type Solution</h3>
+<h3 id="no-dalembert-type-solution">8.1 No d'Alembert-Type Solution</h3>
 <p>Unlike the 1D wave equation, the 2D equation does <strong>not</strong> admit a simple traveling wave solution of the form $u = f(x - c t, y - c t)$. The reason is geometric: wavefronts in 2D spread circularly, and energy is conserved over expanding circles, leading to amplitude decay $prop 1 \/ sqrt(r)$, which does not satisfy the wave equation for arbitrary functions.</p>
-<p><strong>Exception</strong>: In 1D and 3D, traveling wave solutions exist due to special dimensional properties (Huygens’ principle holds). In 2D, waves exhibit “tails”—disturbances persist after the main wavefront passes.</p>
+<p><em>Exception.</em> In 1D and 3D, traveling wave solutions exist due to special dimensional properties (Huygens' principle holds). In 2D, waves have "tails": the disturbance persists after the main wavefront passes.</p>
 <h3 id="standing-waves-vs-traveling-waves">8.2 Standing Waves vs Traveling Waves</h3>
 <ul>
 <li><strong>1D with fixed boundaries</strong>: Solution is a superposition of standing waves (like 2D)</li>
-<li><strong>1D on infinite domain</strong>: d’Alembert solution shows two traveling waves</li>
+<li><strong>1D on infinite domain</strong>: d'Alembert solution shows two traveling waves</li>
 <li><strong>2D with boundaries</strong>: Only standing wave solutions exist (normal modes)</li>
 <li><strong>2D on infinite domain</strong>: More complex behavior; Kirchhoff formula involves integrals over circles</li>
 </ul>
@@ -158,7 +158,7 @@
 </ul>
 <h2 id="interactive-demonstration">9. Interactive Demonstration</h2>
 <p>The simulation below visualizes the 2D wave equation solution in real time. You can select different initial conditions and mode combinations to see how the membrane vibrates.</p>
-<p><strong>How to use</strong>: Choose an initial shape, select which modes to include, adjust the wave speed, and observe the complex standing wave patterns that emerge!</p>
+<p><em>How to use.</em> Choose an initial shape, select which modes to include, adjust the wave speed, and watch the standing-wave pattern.</p>
 <div class="demo" data-src="wave-equation-2d-demo.js"></div>
 <h2 id="special-cases-and-examples">10. Special Cases and Examples</h2>
 <h3 id="single-mode-excitation">10.1 Single Mode Excitation</h3>
@@ -187,7 +187,7 @@
 <li><strong>Total</strong>: For $P$ spatial points and $Q$ time steps, complexity is $O(M N P Q)$</li>
 </ul>
 <h3 id="stability">11.3 Stability</h3>
-<p>The analytical solution is inherently stable—no numerical stability issues arise from the separation of variables method. However, computing the coefficients accurately requires care with:</p>
+<p>The series solution has no numerical stability problems of its own. However, computing the coefficients accurately requires care with:</p>
 <ul>
 <li><strong>Integration accuracy</strong>: Use sufficient quadrature points</li>
 <li><strong>Round-off errors</strong>: Accumulation in double sums</li>
@@ -210,8 +210,8 @@
 <p>$ u_(t t) + 2 gamma u_t = c^2 (u_(x x) + u_(y y)) + h(x, y, t) . $</p>
 <p>The modes still separate, but with damped oscillations ($e^(-gamma t)$) and resonance behavior.</p>
 <h2 id="conclusion">13. Conclusion</h2>
-<p>The two-dimensional wave equation on a rectangular domain admits elegant analytical solutions via separation of variables. The solution emerges as an infinite superposition of normal modes—standing wave patterns that oscillate at characteristic frequencies determined by the membrane’s geometry and material properties.</p>
-<p>Key takeaways:</p>
+<p>The two-dimensional wave equation on a rectangular domain can be solved by separation of variables. The solution is a superposition of normal modes, standing-wave patterns that oscillate at characteristic frequencies determined by the membrane's geometry and material properties.</p>
+<p>In short:</p>
 <ol type="1">
 <li><strong>Separation of variables</strong> reduces the PDE to three ODEs (one temporal, two spatial)</li>
 <li><strong>Boundary conditions</strong> quantize the allowed wavelengths, yielding discrete eigenvalues</li>
@@ -219,8 +219,8 @@
 <li><strong>Characteristic frequencies</strong> depend on mode numbers and domain geometry</li>
 <li><strong>Energy conservation</strong> emerges naturally; no energy transfer between modes</li>
 </ol>
-<p>Unlike the 1D case with its simple d’Alembert solution, the 2D wave equation exhibits richer phenomena: nodal patterns, mode degeneracies, and complex interference. The interactive demonstration shows these wave patterns evolving in real time.</p>
-<p>The mathematical framework developed here extends broadly to other wave systems: electromagnetic cavities, quantum particle-in-a-box, vibrating plates, and acoustics—wherever waves are confined to finite domains.</p>
+<p>Unlike the 1D case with its simple d'Alembert solution, the 2D wave equation exhibits richer phenomena: nodal patterns, mode degeneracies, and complex interference. The interactive demonstration shows these wave patterns evolving in real time.</p>
+<p>The mathematical framework developed here extends broadly to other wave systems: electromagnetic cavities, quantum particle-in-a-box, vibrating plates, and acoustics: anywhere waves are confined to a finite domain.</p>
 <h2 id="references">References</h2>
 <ol type="1">
 <li><p>Strauss, W. A. (2007). <em>Partial Differential Equations: An Introduction</em> (2nd ed.). Wiley. Chapter 4: The Wave Equation.</p></li>
@@ -236,7 +236,7 @@
 </article>
 </main>
 <footer>
-<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/feed.xml">RSS</a></p>
+<p><a href="/">Adam Field</a> | <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> | <a href="/feed.xml">RSS</a></p>
 </footer>
 </body>
 </html>

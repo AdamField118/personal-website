@@ -1,4 +1,4 @@
-// Shear pattern demo — unified dark style
+// Shear pattern demo - unified dark style
 // Shows the tangential shear field of a point mass lens.
 // Each ellipse indicates the direction and magnitude of shear at that position.
 
@@ -11,7 +11,7 @@
     container.innerHTML = `
         <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
             <label style="font-size:0.93rem;display:flex;flex-direction:column;gap:4px;">
-                Shear strength:&nbsp;<span id="sp-sv"
+                Shear strength: <span id="sp-sv"
                     style="font-weight:bold;color:#f5c518;font-size:1.05rem;">1.0</span>
                 <input type="range" id="sp-ss" min="0.2" max="3.0" step="0.1" value="1.0"
                        style="width:100%;max-width:440px;" />
@@ -39,7 +39,7 @@
         ctx.fillStyle = '#060810';
         ctx.fillRect(0, 0, SZ, SZ);
 
-        // ── Shear ellipses ───────────────────────────────────────────────
+        // Shear ellipses
         const SPACING = 36;
         const BASE_R  = 9;    // base ellipse semi-axis (pixels)
         const EXCLUSION = SPACING * 0.7;  // skip points too close to lens
@@ -80,7 +80,7 @@
             }
         }
 
-        // ── Lens at centre (matching light-deflection demo style) ────────
+        // Lens at centre (matching light-deflection demo style)
         const lg = ctx.createRadialGradient(CX, CY, 14, CX, CY, 42);
         lg.addColorStop(0,    'rgba(255,118,14,0.0)');
         lg.addColorStop(0.28, 'rgba(255,118,14,0.72)');

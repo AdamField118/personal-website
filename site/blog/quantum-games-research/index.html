@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quantum Games Research — Adam Field</title>
-<meta name="description" content="Zero-sum Rock Paper Scissors Simulation">
+<title>Quantum Games Research | Adam Field</title>
+<meta name="description" content="Zero-sum rock-paper-scissors on a ring of agents, and the bugs I found in our strategy selection.">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/favicon.ico">
-<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field — Blog">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field: Blog">
 </head>
 <body>
 <header>
@@ -19,27 +19,27 @@
 <h1>Quantum Games Research</h1>
 <p class="byline"><time datetime="2025-08-07">August 7, 2025</time></p>
 
-<p>With Dr. Jackson Henry of WPI’s HPC, I work to extend the work of <a href="https://arxiv.org/pdf/2206.13160">Community Formation in Wealth-Mediated Thermodynamic Strategy Evolution (Olsen et. al.)</a>. I created this <a href="https://github.com/AdamField118/game_theory">GitHub repository</a> to learn the basics of this work.</p>
+<p>With Dr. Jackson Henry of WPI's HPC, I work to extend the work of <a href="https://arxiv.org/pdf/2206.13160">Community Formation in Wealth-Mediated Thermodynamic Strategy Evolution (Olsen et. al.)</a>. I created this <a href="https://github.com/AdamField118/game_theory">GitHub repository</a> to learn the basics of this work.</p>
 <h2 id="what-is-the-paper-talking-about">What Is The Paper Talking About?</h2>
-<p>So at the most basic level there are what we call <strong>“agents” or players</strong> in the simulation, they have a <strong>bank value</strong> which keeps track of their performance. These agents play <strong>rock paper scissors</strong> with their neighboring agents. One of the main forms of modularity between simulations is a <strong>payoff matrix</strong>, which basically describes what the reward (or punishment) is for winning, losing, or tying.<br>
+<p>So at the most basic level there are what we call <strong>"agents" or players</strong> in the simulation, they have a <strong>bank value</strong> which keeps track of their performance. These agents play <strong>rock paper scissors</strong> with their neighboring agents. One of the main forms of modularity between simulations is a <strong>payoff matrix</strong>, which basically describes what the reward (or punishment) is for winning, losing, or tying.<br>
 There are a different types of payoff matrices, such as the positive, symmetric payoff matrix defined in the <em>Olsen et. al.</em> equation 3:</p>
 <p>$ A(epsilon.alt, delta) = mat(delim: "[", 1 + delta, 0, 2 + epsilon.alt; 2 + epsilon.alt, 1 + delta, 0; 0, 2 + epsilon.alt, 1 + delta) $</p>
-<p>Another key form of modularity is, and the coolest part of this simulation, is how agents decide what to play next, called the <strong>selection strategy</strong>. Instead of just copying the most successful neighbor, they a <strong>Boltzmann distribution</strong>. This is right out of physics - it’s the same math that describes how atoms behave at different temperatures in thermodynamics.</p>
-<p>Here’s the basic idea: each agent looks at their neighborhood and calculates something called <strong>neighborhood bank values</strong> for each strategy. Think of it like this - if you’re trying to decide whether to play rock, you look around and add up all the bank values of your neighbors who are currently playing rock. Same for paper and scissors.</p>
+<p>Another key form of modularity is, and the coolest part of this simulation, is how agents decide what to play next, called the <strong>selection strategy</strong>. Instead of just copying the most successful neighbor, they a <strong>Boltzmann distribution</strong>. This is right out of physics - it's the same math that describes how atoms behave at different temperatures in thermodynamics.</p>
+<p>Here's the basic idea: each agent looks at their neighborhood and calculates something called <strong>neighborhood bank values</strong> for each strategy. Think of it like this - if you're trying to decide whether to play rock, you look around and add up all the bank values of your neighbors who are currently playing rock. Same for paper and scissors.</p>
 <p>The probability of choosing a strategy is then: $ P("choose strategy " s) = (e^(beta N_s))/("sum of " e^(beta N_k) " for all strategies") $</p>
 <p>Where:</p>
 <ul>
 <li>$N_s$ is that neighborhood bank value for strategy $s$</li>
-<li>$beta = 1/(k T)$ is like an “inverse temperature” parameter, sometimes called coldness The temperature $T$ is basically a “randomness knob” for the simulation:</li>
+<li>$beta = 1/(k T)$ is like an "inverse temperature" parameter, sometimes called coldness The temperature $T$ is basically a "randomness knob" for the simulation:</li>
 <li><strong>Low temperature</strong> (high $beta$): Agents are very rational - they almost always copy successful neighbors</li>
 <li><strong>High temperature</strong> (low $beta$): Agents are more random - they might choose poorly performing strategies just because</li>
 </ul>
-<p>As the simulation runs, agents accumulate wealth in their banks, which makes them effectively “colder” and less likely to change strategies. It’s like they get more stubborn as they get richer!</p>
-<p>Here’s where it gets really interesting. Depending on the relationship between $epsilon.alt$ (winning bonus) and $delta$ (tie bonus), you get completely different behaviors:</p>
+<p>As the simulation runs, agents accumulate wealth in their banks, which makes them effectively "colder" and less likely to change strategies. It's like they get more stubborn as they get richer!</p>
+<p>Here's where it gets really interesting. Depending on the relationship between $epsilon.alt$ (winning bonus) and $delta$ (tie bonus), you get completely different behaviors:</p>
 <p><strong>Case 1: $2 delta > epsilon.alt$ (Stationary Communities)</strong></p>
 <ul>
 <li>Communities form and stay put</li>
-<li>Like stable neighborhoods that don’t change Here is a graph generated by my code where $delta = 0.5$ and $epsilon.alt = 0.0$<br>
+<li>Like stable neighborhoods that don't change Here is a graph generated by my code where $delta = 0.5$ and $epsilon.alt = 0.0$<br>
 <img src="evolution_d0.5_e0.0.jpg" alt="stationary communities graph"> Do you see the randomness, followed by stable community formation?</li>
 </ul>
 <p><strong>Case 2: $epsilon.alt > 2 delta$ (Drifting Communities)</strong></p>
@@ -48,32 +48,48 @@ There are a different types of payoff matrices, such as the positive, symmetric 
 <li>Like nomadic tribes that gradually move Again, here is a graph generated by my code where $delta = 0.0$ and $epsilon.alt = 16.0$<br>
 <img src="evolution_d0.0_e16.0.jpg" alt="drifting communities graph"> See how the communities vary in size, sometimes even dissapearing?</li>
 </ul>
-<p>The math behind this comes from analyzing what happens at community boundaries - basically asking “what’s the probability a player at the edge of a rock community will switch to paper?” The answer depends on these parameter relationships in surprisingly precise ways.</p>
+<p>The math behind this comes from analyzing what happens at community boundaries - basically asking "what's the probability a player at the edge of a rock community will switch to paper?" The answer depends on these parameter relationships in surprisingly precise ways.</p>
 <h2 id="where-do-we-do-for-our-work">Where Do We Do For Our Work?</h2>
-<p>In our work we use a <strong>zero-payoff matrix</strong>, this just means when an agent wins they gain as much as they lose for losing, zero for a tie. Along with this, rather than using a Boltzmann distribution we use what we call a <strong>deterministic selection strategy</strong>, this is really simply compared to the Boltzmann distribution, we just have an agent choose their next strategy based off of the agents directly adjacent to them (the agents are standing in a ring). In order to select, they look at the agents next to them and choose the strategy that has the highest bank value out of those agents. This leads to interesting graphs right now, that quite frankly smell slightly of an error somewhere. Here is a graph generated with this configuration: <img src="zero_sum_evolution_512agents_400steps.jpg" alt="Zero-sum deterministic"> Isn’t this fascinating? Dr. Jackson says it reminds him of <a href="https://nam11.safelinks.protection.outlook.com/?url=https%3A%2F%2Fmathworld.wolfram.com%2FRule30.html&amp;data=05%7C02%7Cadfield%40wpi.edu%7C9943b28b1b3f40876ee208ddd038c122%7C589c76f5ca1541f9884b55ec15a0672a%7C0%7C0%7C638895664361279650%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=DanvLevhk0TyqHjMKsqPHgIp5p4LMR5xUijP%2BaXettc%3D&amp;reserved=0">rule 30</a> which leads to him believing an error in the code, but him and I both independtly arrived at this result.</p>
+<p>In our work we use a <strong>zero-payoff matrix</strong>, this just means when an agent wins they gain as much as they lose for losing, zero for a tie. Along with this, rather than using a Boltzmann distribution we use what we call a <strong>deterministic selection strategy</strong>, this is really simply compared to the Boltzmann distribution, we just have an agent choose their next strategy based off of the agents directly adjacent to them (the agents are standing in a ring). In order to select, they look at the agents next to them and choose the strategy that has the highest bank value out of those agents. This leads to interesting graphs right now, that quite frankly smell slightly of an error somewhere. Here is a graph generated with this configuration: <img src="zero_sum_evolution_512agents_400steps.jpg" alt="Zero-sum deterministic"> Isn't this fascinating? Dr. Jackson says it reminds him of <a href="https://mathworld.wolfram.com/Rule30.html">rule 30</a> which leads to him believing an error in the code, but him and I both independtly arrived at this result.</p>
 <p>After producing this graph, my advisor noticed a slight error in the selection strategy, what he said to me is this, If we consider three agent in a horizontal row like:</p>
-<p>+—+ +—+ +—+ | R | | P | | R | | 2 | | 4 | | 2 | +—+ +—+ +—+</p>
+<pre>
++---+ +---+ +---+
+| R | | P | | R |
+| 2 | | 4 | | 2 |
++---+ +---+ +---+
+</pre>
 <blockquote>
-<p>“Then both R and P have the same apparant success from the middle agent perspective, but actually P has better fitness for every local individual playing that strategy.”</p>
+<p>"Then both R and P have the same apparant success from the middle agent perspective, but actually P has better fitness for every local individual playing that strategy."</p>
 </blockquote>
 <p>This basically says that rock wins in the example and the paper agent strays from its strategy even through it would do better to stay paper, tying at worst next round. I accounted for this by counting the amount of agents using a strategy and dividing the sum of their banks by that amount so for example:</p>
 <p>Rock: total=4, count=2 -&gt; average = 4/2 = 2 Paper: total=4, count=1 -&gt; average = 4/1 = 4 Scissors: total=0, count=0 -&gt; average = 0 Result: [2, 4, 0] -&gt; Paper is chosen</p>
 <p>This small small changed resulted in a drastic difference in how the system evolved:</p>
 <p><img src="local_fitness.jpg" alt="local fitness correction"> This result seems a bit fishy to me though, do you see around time step 160 how the boundary between paper and scissors suddenly changes? Along with the other side of that very same paper community changing the same way at the very moment it wraps to the other side of the graph.</p>
 <p>What I think is happening here is a fundamental error in how we select the next strategy in the event of a three way tie. Meaning we already (most likely) fixed a two way tie that does not include the agent in question, but how does an agent select their strategy if the situation is this:</p>
-<p>+—+ +—+ +—+ | R | | P | | S | | 1 | | 1 | | 1 | +—+ +—+ +—+</p>
+<pre>
++---+ +---+ +---+
+| R | | P | | S |
+| 1 | | 1 | | 1 |
++---+ +---+ +---+
+</pre>
 <p>In my code, the paper agent would simply default to rock. It has a priority list: if three way tie, then rock-&gt;paper-&gt;scissors. So if the situation was this:</p>
-<p>+—+ +—+ +—+ | S | | P | | P | | 1 | | 1 | | 1 | +—+ +—+ +—+ It would choose paper.</p>
+<pre>
++---+ +---+ +---+
+| S | | P | | P |
+| 1 | | 1 | | 1 |
++---+ +---+ +---+
+</pre>
+<p>It would choose paper.</p>
 <p>This to me is a glaring issue. It heavily favors low index strategies and to me reveals why it seems the rock community is steadily growing larger while the scissors communities seem to be dissapearing.</p>
-<p>I have yet to tackle this issue in my own way, but I want to make a sort of “peaking” method, where the agent “looks” one more agent farther in each direction, taking their bank values, and encorporating it into their calculation for their next strategy, hence the “peaking”. The agent would keep extending their sight until they reached a conclusion.<br>
+<p>I have yet to tackle this issue in my own way, but I want to make a sort of "peaking" method, where the agent "looks" one more agent farther in each direction, taking their bank values, and encorporating it into their calculation for their next strategy, hence the "peaking". The agent would keep extending their sight until they reached a conclusion.<br>
 My advisor has briefly discussed with me his thought of just having an agent choose to stay the same in the event of a three way tie.</p>
 <h2 id="conclusion">Conclusion</h2>
-<p>Email me if you have ideas or questions, you probably know me if you’re on this site, but my email is adfield@wpi.edu.</p>
+<p>Email me if you have ideas or questions, you probably know me if you're on this site, but my email is adfield@wpi.edu.</p>
 
 </article>
 </main>
 <footer>
-<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/feed.xml">RSS</a></p>
+<p><a href="/">Adam Field</a> | <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> | <a href="/feed.xml">RSS</a></p>
 </footer>
 </body>
 </html>

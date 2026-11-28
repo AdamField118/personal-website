@@ -6,7 +6,7 @@
 (function() {
     const container = document.currentScript.previousElementSibling;
     if (!container) {
-        console.error('Code container not found!');
+        console.error('demo container not found');
         return;
     }
 
@@ -40,8 +40,8 @@
         </div>
 
         <div style="margin-top:12px; padding:10px; background:#f0f0f0; color:#000; border-radius:5px;">
-            <strong>Element order:</strong> <span id="order-label">P3 (cubic)</span> &nbsp;|&nbsp;
-            <strong>Shear L² error:</strong> <span id="err-label">—</span><br>
+            <strong>Element order:</strong> <span id="order-label">P3 (cubic)</span>  | 
+            <strong>Shear L² error:</strong> <span id="err-label">-</span><br>
             <span id="note-label"></span>
         </div>
     `;
@@ -201,14 +201,14 @@
         });
         d2Ctx.stroke();
         d2Ctx.fillStyle = '#888'; d2Ctx.font = '12px Arial'; d2Ctx.textAlign = 'left';
-        d2Ctx.fillText('true ψ′′', pad + 4, pad + 6);
+        d2Ctx.fillText("true ψ''", pad + 4, pad + 6);
         d2Ctx.fillStyle = '#b21f1f'; d2Ctx.fillText('recovered', pad + 4, pad + 22);
 
         const rms = Math.sqrt(l2err / cnt);
         errLabel.textContent = rms.toFixed(3);
         orderLabel.textContent = 'P' + order + (order === 1 ? ' (linear)' : order === 2 ? ' (quadratic)' : ' (cubic)');
         const notes = {
-            1: 'P1 second derivatives are identically zero — no shear signal at all.',
+            1: 'P1 second derivatives are identically zero, so there is no shear signal at all.',
             2: 'P2 second derivatives are piecewise-constant: a staircase that converges only as O(h).',
             3: 'P3 second derivatives are piecewise-linear and converge as O(h²). This is why FEMMI uses 10-node cubic elements.',
         };
@@ -231,5 +231,4 @@
     });
 
     draw();
-    console.log('FEMMI P3 shear demo loaded!');
 })();

@@ -4,7 +4,7 @@
 (function() {
     const container = document.currentScript.previousElementSibling;
     if (!container) {
-        console.error('Code container not found!');
+        console.error('demo container not found');
         return;
     }
     
@@ -20,7 +20,7 @@
                     <input type="range" id="mass-slider" min="0.5" max="3.0" step="0.1" value="1.0" style="width: 100%;" />
                 </label>
                 <label style="display: flex; flex-direction: column;">
-                    Potential Strength (V₀): <span id="potential-val" style="font-weight: bold;">0.0</span>
+                    Potential Strength (V0): <span id="potential-val" style="font-weight: bold;">0.0</span>
                     <input type="range" id="potential-slider" min="0.0" max="2.0" step="0.1" value="0.0" style="width: 100%;" />
                 </label>
                 <label style="display: flex; flex-direction: column;">
@@ -34,9 +34,9 @@
             </div>
             
             <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
-                <button id="play-btn" style="width: 120px;">▶ Play</button>
-                <button id="pause-btn" style="width: 120px;">⏸ Pause</button>
-                <button id="reset-btn" style="width: 120px;">⟲ Reset</button>
+                <button id="play-btn" style="width: 120px;">Play</button>
+                <button id="pause-btn" style="width: 120px;">Pause</button>
+                <button id="reset-btn" style="width: 120px;">Reset</button>
             </div>
         </div>
         
@@ -44,10 +44,10 @@
         
         <div style="margin-top: 15px; padding: 10px; background: #f0f0f0; color: #000; border-radius: 5px;">
             <strong>Legend:</strong><br>
-            <span style="color: #00458b;">━━</span> Wavefronts of constant action S(r,t)<br>
-            <span style="color: #FFD700; font-weight: bold;">●</span> Particle position (follows ∇S)<br>
-            <span style="color: #FF6B6B;">●</span> Start point A<br>
-            <span style="color: #4CAF50;">●</span> End point B<br><br>
+            <span style="color: #00458b;">---</span> Wavefronts of constant action S(r,t)<br>
+            <span style="display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#FFD700"></span> Particle position (follows ∇S)<br>
+            <span style="display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#FF6B6B"></span> Start point A<br>
+            <span style="display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#4CAF50"></span> End point B<br><br>
             <strong>Note:</strong> The particle trajectory is always perpendicular to the action wavefronts, just as light rays are perpendicular to optical wavefronts.
         </div>
     `;
@@ -282,5 +282,4 @@
     pauseBtn.disabled = true;
     draw();
     
-    console.log('Action wavefronts visualization loaded successfully!');
 })();

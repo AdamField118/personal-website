@@ -8,12 +8,12 @@ const sim = new Sim({
   dt: 1 / 60,
 });
 
-const MODES = { series: 'All three in series', parallel: 'All three in parallel', mixed: 'R₁ in series with (R₂ ∥ R₃)' };
+const MODES = { series: 'All three in series', parallel: 'All three in parallel', mixed: 'R1 in series with R2 and R3 in parallel' };
 sim.select('mode', { label: 'Wiring', options: MODES, value: 'series' });
 sim.slider('V', { label: 'Battery voltage', unit: 'V', min: 1, max: 24, step: 0.5, value: 12 });
-sim.slider('R1', { label: 'R₁', unit: 'Ω', min: 1, max: 100, step: 1, value: 10 });
-sim.slider('R2', { label: 'R₂', unit: 'Ω', min: 1, max: 100, step: 1, value: 20 });
-sim.slider('R3', { label: 'R₃', unit: 'Ω', min: 1, max: 100, step: 1, value: 30 });
+sim.slider('R1', { label: 'R1', unit: 'Ω', min: 1, max: 100, step: 1, value: 10 });
+sim.slider('R2', { label: 'R2', unit: 'Ω', min: 1, max: 100, step: 1, value: 20 });
+sim.slider('R3', { label: 'R3', unit: 'Ω', min: 1, max: 100, step: 1, value: 30 });
 sim.onChange = () => sim.render();
 
 const scene = sim.canvas('Dots show the current: faster dots, more current. It splits at a junction and rejoins after.', 16 / 8, 1 / 1);
@@ -152,7 +152,7 @@ sim.draw = () => {
   for (const [k, x, y, vertical] of resistors) {
     const [R, V, i] = parts[k];
     // on a phone the bars below carry the volts and amps
-    drawResistor(ctx, x, y, vertical, c, scene.narrow ? [`R${'₁₂₃'[k]} ${R} Ω`] : [`R${'₁₂₃'[k]} = ${R} Ω`, `${V.toFixed(2)} V, ${i.toFixed(3)} A`]);
+    drawResistor(ctx, x, y, vertical, c, scene.narrow ? [`R${'123'[k]} ${R} Ω`] : [`R${'123'[k]} = ${R} Ω`, `${V.toFixed(2)} V, ${i.toFixed(3)} A`]);
   }
 
   // battery: long plate +, short plate -
@@ -174,7 +174,7 @@ sim.draw = () => {
   Sim.text(b, 'Current', m.l + half + gap, m.t + 2, { color: c.muted, size: 11 });
   parts.forEach(([R, V, i], k) => {
     const y = m.t + 12 + k * rowH, hh = rowH * 0.5;
-    Sim.text(b, `R${'₁₂₃'[k]}`, m.l - 10, y + hh / 2 + 8, { color: c.fg, align: 'right', size: 12, weight: 600 });
+    Sim.text(b, `R${'123'[k]}`, m.l - 10, y + hh / 2 + 8, { color: c.fg, align: 'right', size: 12, weight: 600 });
     b.fillStyle = c.series[0]; b.fillRect(m.l, y + 6, half * V / maxV, hh);
     b.fillStyle = c.series[1]; b.fillRect(m.l + half + gap, y + 6, half * i / maxI, hh);
     Sim.text(b, `${V.toFixed(2)} V`, m.l + half * V / maxV + 4, y + 6 + hh / 2 + 4, { color: c.fg, size: 11 });

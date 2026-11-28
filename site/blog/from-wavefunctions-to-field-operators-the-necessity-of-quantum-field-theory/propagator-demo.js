@@ -40,7 +40,7 @@
                 <strong>Physical interpretation:</strong><br>
                 <strong>Position space:</strong> Amplitude decreases exponentially beyond r ∼ 1/m (Compton wavelength). 
                 Massive particles have finite-range propagation.<br>
-                <strong>Momentum space:</strong> Poles at k⁰ = ±ω_k show particle/antiparticle contributions. 
+                <strong>Momentum space:</strong> Poles at k0 = ±ω_k show particle/antiparticle contributions. 
                 The iε prescription (not shown) determines causality.
             </div>
         </div>
@@ -88,7 +88,7 @@
             momSpaceBtn.style.color = 'white';
             
             infoBox.innerHTML = `
-                <strong>Momentum Space:</strong> Magnitude of |Δ̃_F(k)| = 1/|k² - m²| vs. momentum k<br>
+                <strong>Momentum Space:</strong> Magnitude of |Δ_F(k)| = 1/|k² - m²| vs. momentum k<br>
                 <strong>Key feature:</strong> Poles at k = ±m (on-shell condition). The propagator diverges when k² = m² (particle is on its mass shell).
                 Away from poles, propagator falls as 1/k².
             `;
@@ -116,7 +116,7 @@
     
     // Momentum space propagator
     function momentumPropagator(k) {
-        // |Δ̃_F(k)| = 1/|k² - m²|
+        // |Δ_F(k)| = 1/|k² - m²|
         const k2 = k * k;
         const m2 = m * m;
         const denom = Math.abs(k2 - m2) + 0.01; // small regularization to avoid infinity
@@ -306,7 +306,7 @@
         // Labels
         ctx.fillStyle = '#000';
         ctx.font = '14px Arial';
-        ctx.fillText('|Δ̃_F(k)|', 10, marginTop - 10);
+        ctx.fillText('|Δ_F(k)|', 10, marginTop - 10);
         ctx.fillText('Momentum k', marginLeft + plotWidth / 2 - 40, marginTop + plotHeight + 40);
         
         // Axis ticks
@@ -343,5 +343,4 @@
     // Initialize
     draw();
     
-    console.log('Propagator visualization loaded successfully!');
 })();

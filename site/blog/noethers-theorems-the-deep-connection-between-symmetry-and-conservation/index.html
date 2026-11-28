@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noether's Theorems: The Deep Connection Between Symmetry and Conservation — Adam Field</title>
-<meta name="description" content="A rigorous derivation of Noether&#x27;s first and second theorems from the calculus of variations, revealing how every continuous symmetry gives rise to a conserved quantity and connecting to gauge theories, quantum mechanics, and general relativity.">
+<title>Noether's Theorems: Symmetry and Conservation | Adam Field</title>
+<meta name="description" content="Deriving Noether&#x27;s first and second theorems from the calculus of variations, and what they say about gauge theories, quantum mechanics, and general relativity.">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/favicon.ico">
-<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field — Blog">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field: Blog">
 </head>
 <body>
 <header>
@@ -16,11 +16,11 @@
 </header>
 <main>
 <article>
-<h1>Noether's Theorems: The Deep Connection Between Symmetry and Conservation</h1>
+<h1>Noether's Theorems: Symmetry and Conservation</h1>
 <p class="byline"><time datetime="2025-11-30">November 30, 2025</time></p>
 
 <h2 id="abstract">Abstract</h2>
-<p>Emmy Noether’s 1918 theorems represent one of the most profound insights in theoretical physics: <strong>every continuous symmetry of a physical system corresponds to a conserved quantity</strong>. We derive both of Noether’s theorems from first principles using the calculus of variations, prove the fundamental connection between symmetries and conservation laws, and explore applications ranging from classical mechanics to quantum field theory and general relativity. Interactive visualizations demonstrate how symmetries manifest as conserved quantities in real physical systems.</p>
+<p>Emmy Noether's 1918 theorems say that every continuous symmetry of a physical system comes with a conserved quantity. In this post I derive both theorems from the calculus of variations and then go through examples from classical mechanics, quantum field theory, and general relativity. The demos show the conserved quantities in a few simple systems.</p>
 <h2 id="historical-context-and-motivation">1. Historical Context and Motivation</h2>
 <h3 id="the-mystery-of-conservation-laws">1.1 The Mystery of Conservation Laws</h3>
 <p>By the early 20th century, physicists had identified several fundamental conservation laws:</p>
@@ -31,11 +31,11 @@
 <li><strong>Electric charge</strong> is conserved in all processes</li>
 </ul>
 <p>But <em>why</em> are these quantities conserved? What is the underlying principle?</p>
-<h3 id="emmy-noethers-breakthrough">1.2 Emmy Noether’s Breakthrough</h3>
-<p>In 1918, Emmy Noether proved a stunning result: <strong>conservation laws are not independent physical principles—they are mathematical consequences of symmetries</strong>.</p>
+<h3 id="emmy-noethers-breakthrough">1.2 Emmy Noether's Breakthrough</h3>
+<p>In 1918, Emmy Noether proved that conservation laws are not separate physical principles. They follow mathematically from symmetries.</p>
 <p>Her theorems revealed:</p>
-<p><strong>Noether’s First Theorem</strong>: Every continuous symmetry of the action corresponds to a conserved quantity.</p>
-<p><strong>Noether’s Second Theorem</strong>: Every local (gauge) symmetry leads to an identity among the equations of motion (a constraint).</p>
+<p><em>Noether's First Theorem.</em> Every continuous symmetry of the action corresponds to a conserved quantity.</p>
+<p><em>Noether's Second Theorem.</em> Every local (gauge) symmetry leads to an identity among the equations of motion (a constraint).</p>
 <p>These theorems unified previously disparate conservation laws under a single framework and became foundational for modern physics.</p>
 <h2 id="mathematical-prerequisites">2. Mathematical Prerequisites</h2>
 <h3 id="the-action-principle">2.1 The Action Principle</h3>
@@ -47,13 +47,13 @@
 </ul>
 <p>The <strong>action</strong> is defined as:</p>
 <p>$ S = integral_(t_1)^(t_2) L(q_i , dot(q)_i , t) thin d t wide bold((1)) $</p>
-<p><strong>Hamilton’s Principle</strong>: The physical path taken by the system is the one that makes the action stationary:</p>
+<p><em>Hamilton's Principle.</em> The physical path taken by the system is the one that makes the action stationary:</p>
 <p>$ delta S = 0 wide bold((2)) $</p>
 <h3 id="euler-lagrange-equations">2.2 Euler-Lagrange Equations</h3>
-<p>From Hamilton’s principle, we derive the <strong>Euler-Lagrange equations</strong>:</p>
+<p>From Hamilton's principle, we derive the <strong>Euler-Lagrange equations</strong>:</p>
 <p>$ d/(d t) ((partial L)/(partial dot(q)_i)) - (partial L)/(partial q_i) = 0 wide bold((3)) $</p>
 <p>These are the equations of motion for the system.</p>
-<p><strong>Derivation</strong>: Consider a variation $delta q_i (t)$ with $delta q_i (t_1) = delta q_i (t_2) = 0$:</p>
+<p><em>Derivation.</em> Consider a variation $delta q_i (t)$ with $delta q_i (t_1) = delta q_i (t_2) = 0$:</p>
 <p>$ delta S = integral_(t_1)^(t_2) [(partial L)/(partial q_i) delta q_i + (partial L)/(partial dot(q)_i) delta dot(q)_i] d t $</p>
 <p>Using $delta dot(q)_i = d/(d t) (delta q_i)$ and integrating by parts:</p>
 <p>$ delta S = integral_(t_1)^(t_2) [(partial L)/(partial q_i) - d/(d t) ((partial L)/(partial dot(q)_i))] delta q_i thin d t $</p>
@@ -62,50 +62,50 @@
 <p>A <strong>continuous symmetry</strong> is a transformation that can be built from infinitesimal changes:</p>
 <p>$ q_i -> q'_i = q_i + epsilon.alt thin Delta q_i (q, t) wide bold((4)) $</p>
 <p>where $epsilon.alt << 1$ is an infinitesimal parameter and $Delta q_i$ is the <strong>generator</strong> of the transformation.</p>
-<h2 id="noethers-first-theorem">3. Noether’s First Theorem</h2>
+<h2 id="noethers-first-theorem">3. Noether's First Theorem</h2>
 <h3 id="statement-of-the-theorem">3.1 Statement of the Theorem</h3>
-<p><strong>Noether’s First Theorem</strong>: If the action is invariant under a continuous transformation with one parameter, then there exists a conserved quantity (a constant of motion).</p>
+<p><em>Noether's First Theorem.</em> If the action is invariant under a continuous transformation with one parameter, then there exists a conserved quantity (a constant of motion).</p>
 <p>More precisely: If under the transformation (4), the Lagrangian changes by at most a total time derivative:</p>
 <p>$ delta L = epsilon.alt (d F)/(d t) wide bold((5)) $</p>
 <p>for some function $F(q, t)$, then the <strong>Noether charge</strong>:</p>
 <p>$ Q = sum_i (partial L)/(partial dot(q)_i) Delta q_i - F wide bold((6)) $</p>
 <p>is conserved along the physical path: $(d Q)/(d t) = 0$.</p>
-<h3 id="proof-of-noethers-first-theorem">3.2 Proof of Noether’s First Theorem</h3>
-<p><strong>Step 1</strong>: Consider the change in the Lagrangian under the transformation (4).</p>
+<h3 id="proof-of-noethers-first-theorem">3.2 Proof of Noether's First Theorem</h3>
+<p><em>Step 1.</em> Consider the change in the Lagrangian under the transformation (4).</p>
 <p>The total variation is:</p>
 <p>$ delta L = sum_i [(partial L)/(partial q_i) delta q_i + (partial L)/(partial dot(q)_i) delta dot(q)_i] $</p>
-<p>For transformations that don’t explicitly change time:</p>
+<p>For transformations that don't explicitly change time:</p>
 <p>$ delta L = sum_i [(partial L)/(partial q_i) epsilon.alt Delta q_i + (partial L)/(partial dot(q)_i) epsilon.alt (d(Delta q_i))/(d t)] $</p>
-<p><strong>Step 2</strong>: Use the Euler-Lagrange equations.</p>
+<p><em>Step 2.</em> Use the Euler-Lagrange equations.</p>
 <p>On the physical path, equation (3) holds, so:</p>
 <p>$ (partial L)/(partial q_i) = d/(d t) ((partial L)/(partial dot(q)_i)) $</p>
 <p>Substituting:</p>
 <p>$ delta L = epsilon.alt sum_i [d/(d t) ((partial L)/(partial dot(q)_i)) Delta q_i + (partial L)/(partial dot(q)_i) (d(Delta q_i))/(d t)] $</p>
-<p><strong>Step 3</strong>: Recognize the product rule.</p>
+<p><em>Step 3.</em> Recognize the product rule.</p>
 <p>The product rule states:</p>
 <p>$ d/(d t) ((partial L)/(partial dot(q)_i) Delta q_i) = d/(d t) ((partial L)/(partial dot(q)_i)) Delta q_i + (partial L)/(partial dot(q)_i) (d(Delta q_i))/(d t) $</p>
 <p>Therefore:</p>
 <p>$ delta L = epsilon.alt sum_i d/(d t) ((partial L)/(partial dot(q)_i) Delta q_i) = epsilon.alt d/(d t) (sum_i (partial L)/(partial dot(q)_i) Delta q_i) $</p>
-<p><strong>Step 4</strong>: Apply the symmetry condition.</p>
+<p><em>Step 4.</em> Apply the symmetry condition.</p>
 <p>By assumption (equation 5), $delta L = epsilon.alt (d F)/(d t)$. Equating:</p>
 <p>$ epsilon.alt d/(d t) (sum_i (partial L)/(partial dot(q)_i) Delta q_i) = epsilon.alt (d F)/(d t) $</p>
 <p>Canceling $epsilon.alt$ and rearranging:</p>
 <p>$ d/(d t) (sum_i (partial L)/(partial dot(q)_i) Delta q_i - F) = 0 $</p>
-<p><strong>Conclusion</strong>: The quantity:</p>
+<p>So the quantity:</p>
 <p>$ boxed(Q = sum_i (partial L)/(partial dot(q)_i) Delta q_i - F) wide bold((7)) $</p>
-<p>is conserved: $(d Q)/(d t) = 0$. This is the <strong>Noether charge</strong> associated with the symmetry. ∎</p>
+<p>is conserved: $(d Q)/(d t) = 0$. This is the <strong>Noether charge</strong> associated with the symmetry. </p>
 <h3 id="physical-interpretation">3.3 Physical Interpretation</h3>
 <p>The conserved Noether charge has two components:</p>
 <ol type="1">
-<li><strong>$sum_i (partial L)/(partial dot(q)_i) Delta q_i$</strong>: The “momentum” associated with the symmetry transformation</li>
+<li><strong>$sum_i (partial L)/(partial dot(q)_i) Delta q_i$</strong>: The "momentum" associated with the symmetry transformation</li>
 <li><strong>$-F$</strong>: A correction term from the total derivative in the Lagrangian</li>
 </ol>
 <p>The canonical momentum is $p_i = (partial L)/(partial dot(q)_i)$, so:</p>
 <p>$ Q = sum_i p_i Delta q_i - F $</p>
-<p>This shows that <strong>conserved quantities are the “momenta” conjugate to the symmetry transformations</strong>.</p>
-<h2 id="applications-of-noethers-first-theorem">4. Applications of Noether’s First Theorem</h2>
-<h3 id="time-translation-symmetry-energy-conservation">4.1 Time Translation Symmetry → Energy Conservation</h3>
-<p><strong>Symmetry</strong>: Physics doesn’t change if we shift the origin of time.</p>
+<p>This shows that <strong>conserved quantities are the "momenta" conjugate to the symmetry transformations</strong>.</p>
+<h2 id="applications-of-noethers-first-theorem">4. Applications of Noether's First Theorem</h2>
+<h3 id="time-translation-symmetry-energy-conservation">4.1 Time Translation Symmetry and Energy Conservation</h3>
+<p><em>Symmetry.</em> Physics doesn't change if we shift the origin of time.</p>
 <p>Consider a time translation $t -> t' = t + epsilon.alt$. For the same physical event viewed in different time coordinates:</p>
 <p>$ q'_i (t') = q_i (t) $</p>
 <p>At the same coordinate value of time $t$, this becomes:</p>
@@ -122,9 +122,9 @@
 <p>$ Q = sum_i (partial L)/(partial dot(q)_i) (- dot(q)_i) - L = -(sum_i p_i dot(q)_i - L) $</p>
 <p>Recognizing the Hamiltonian $H = sum_i p_i dot(q)_i - L$:</p>
 <p>$ boxed(Q = H = E) wide bold((8)) $</p>
-<p><strong>Conclusion</strong>: Time translation invariance gives energy conservation!</p>
-<h3 id="spatial-translation-symmetry-momentum-conservation">4.2 Spatial Translation Symmetry → Momentum Conservation</h3>
-<p><strong>Symmetry</strong>: Physics doesn’t change under spatial translations.</p>
+<p>So time translation invariance gives energy conservation.</p>
+<h3 id="spatial-translation-symmetry-momentum-conservation">4.2 Spatial Translation Symmetry and Momentum Conservation</h3>
+<p><em>Symmetry.</em> Physics doesn't change under spatial translations.</p>
 <p>Consider a translation $upright(bold(r)) -> upright(bold(r)) + epsilon.alt upright(bold(n))$, where $upright(bold(n))$ is a unit vector.</p>
 <p>For a particle with Lagrangian $L = 1/2 m dot(upright(bold(r)))^2 - V(upright(bold(r)))$, the transformation gives $Delta upright(bold(r)) = upright(bold(n))$.</p>
 <p>The change in the Lagrangian:</p>
@@ -133,11 +133,11 @@
 <p>If the potential is <strong>translation-invariant</strong> in the direction $upright(bold(n))$ (i.e., $(partial V)/(partial n) = 0$), then $delta L = 0$, so $F = 0$.</p>
 <p>The Noether charge is:</p>
 <p>$ Q = (partial L)/(partial dot(upright(bold(r)))) dot.op upright(bold(n)) = m dot(upright(bold(r))) dot.op upright(bold(n)) = upright(bold(p)) dot.op upright(bold(n)) $</p>
-<p><strong>Conclusion</strong>: Spatial translation symmetry in direction $upright(bold(n))$ gives conservation of momentum component $upright(bold(p)) dot.op upright(bold(n))$!</p>
+<p>So spatial translation symmetry in direction $upright(bold(n))$ gives conservation of momentum component $upright(bold(p)) dot.op upright(bold(n))$!</p>
 <p>For full 3D translation invariance (homogeneity of space), all three components of momentum are conserved:</p>
 <p>$ boxed(upright(bold(p)) = m dot(upright(bold(r))) = "const") $</p>
-<h3 id="rotational-symmetry-angular-momentum-conservation">4.3 Rotational Symmetry → Angular Momentum Conservation</h3>
-<p><strong>Symmetry</strong>: Physics doesn’t change under rotations.</p>
+<h3 id="rotational-symmetry-angular-momentum-conservation">4.3 Rotational Symmetry and Angular Momentum Conservation</h3>
+<p><em>Symmetry.</em> Physics doesn't change under rotations.</p>
 <p>For a rotation about the $z$-axis by angle $epsilon.alt$:</p>
 <p>$ upright(bold(r)) -> upright(bold(r))' = upright(bold(r)) + epsilon.alt(upright(bold(e))_z times upright(bold(r))) $</p>
 <p>So $Delta upright(bold(r)) = upright(bold(e))_z times upright(bold(r))$.</p>
@@ -147,34 +147,34 @@
 <p>Using the vector identity $upright(bold(a)) dot.op (upright(bold(b)) times upright(bold(c))) = upright(bold(b)) dot.op (upright(bold(c)) times upright(bold(a)))$:</p>
 <p>$ Q = upright(bold(e))_z dot.op (upright(bold(r)) times upright(bold(p))) = L_z $</p>
 <p>where $L_z$ is the $z$-component of angular momentum.</p>
-<p><strong>Conclusion</strong>: Rotational symmetry about an axis gives conservation of the corresponding angular momentum component!</p>
+<p>So rotational symmetry about an axis gives conservation of the corresponding angular momentum component.</p>
 <p>For full rotational invariance (isotropy of space), all three components are conserved:</p>
 <p>$ boxed(upright(bold(L)) = upright(bold(r)) times upright(bold(p)) = "const") $</p>
 <h2 id="interactive-demonstration-symmetries-and-conservation-laws">5. Interactive Demonstration: Symmetries and Conservation Laws</h2>
 <p>The simulation below demonstrates how different symmetries lead to conserved quantities in a classical particle system.</p>
 <div class="demo" data-src="noether-symmetry-demo.js"></div>
-<h2 id="noethers-second-theorem">6. Noether’s Second Theorem</h2>
+<h2 id="noethers-second-theorem">6. Noether's Second Theorem</h2>
 <h3 id="local-symmetries-and-gauge-theories">6.1 Local Symmetries and Gauge Theories</h3>
-<p>Noether’s first theorem applies to <strong>global symmetries</strong>—transformations that are the same everywhere in space and time.</p>
-<p>But what about <strong>local symmetries</strong> (gauge symmetries)—transformations that depend on position and time?</p>
+<p>Noether's first theorem applies to <strong>global symmetries</strong>: transformations that are the same everywhere in space and time.</p>
+<p>But what about <strong>local symmetries</strong> (gauge symmetries), transformations that depend on position and time?</p>
 <p>$ phi.alt -> phi.alt + epsilon.alt(x, t) Delta phi.alt wide bold((9)) $</p>
-<p>Noether’s second theorem addresses this case.</p>
-<h3 id="statement-of-noethers-second-theorem">6.2 Statement of Noether’s Second Theorem</h3>
-<p><strong>Noether’s Second Theorem</strong>: If a system has a local continuous symmetry (gauge symmetry), then the equations of motion satisfy an identity (called a <strong>Bianchi identity</strong> or <strong>constraint</strong>).</p>
-<p>More precisely: The existence of a gauge symmetry implies that the equations of motion are not all independent—there are relations between them.</p>
-<p>This has profound consequences:</p>
+<p>Noether's second theorem addresses this case.</p>
+<h3 id="statement-of-noethers-second-theorem">6.2 Statement of Noether's Second Theorem</h3>
+<p><em>Noether's Second Theorem.</em> If a system has a local continuous symmetry (gauge symmetry), then the equations of motion satisfy an identity (called a <strong>Bianchi identity</strong> or <strong>constraint</strong>).</p>
+<p>More precisely: The existence of a gauge symmetry implies that the equations of motion are not all independent: there are relations between them.</p>
+<p>This has several consequences:</p>
 <ul>
 <li>Not all initial data can be specified freely</li>
 <li>The theory has <strong>gauge constraints</strong></li>
 <li>Observables must be gauge-invariant</li>
 <li>The number of independent physical degrees of freedom is reduced</li>
 </ul>
-<h3 id="proof-of-noethers-second-theorem">6.3 Proof of Noether’s Second Theorem</h3>
-<p><strong>Setup</strong>: Consider a field theory with Lagrangian density $cal(L) (phi.alt, partial_mu phi.alt)$ where $phi.alt$ represents fields and $partial_mu = partial/(partial x^mu)$.</p>
-<p><strong>Local transformation</strong>:</p>
+<h3 id="proof-of-noethers-second-theorem">6.3 Proof of Noether's Second Theorem</h3>
+<p><em>Setup.</em> Consider a field theory with Lagrangian density $cal(L) (phi.alt, partial_mu phi.alt)$ where $phi.alt$ represents fields and $partial_mu = partial/(partial x^mu)$.</p>
+<p><em>Local transformation.</em> </p>
 <p>$ phi.alt(x) -> phi.alt(x) + epsilon.alt(x) Delta phi.alt(x) wide bold((10)) $</p>
 <p>where $epsilon.alt(x)$ is an <strong>arbitrary function</strong> of spacetime.</p>
-<p><strong>Invariance condition</strong>: The action must be invariant for <em>any</em> choice of $epsilon.alt(x)$:</p>
+<p><em>Invariance condition.</em> The action must be invariant for <em>any</em> choice of $epsilon.alt(x)$:</p>
 <p>$ delta S = integral d^4 x [(partial cal(L))/(partial phi.alt) delta phi.alt + (partial cal(L))/(partial(partial_mu phi.alt)) delta(partial_mu phi.alt)] = 0 $</p>
 <p>Substituting $delta phi.alt = epsilon.alt(x) Delta phi.alt$:</p>
 <p>$ delta(partial_mu phi.alt) = partial_mu (epsilon.alt Delta phi.alt) = epsilon.alt partial_mu Delta phi.alt + (partial_mu epsilon.alt) Delta phi.alt $</p>
@@ -193,87 +193,87 @@
 <p>$ J^mu = (partial cal(L))/(partial(partial_mu phi.alt)) Delta phi.alt wide bold((11)) $</p>
 <p>We obtain:</p>
 <p>$ boxed(partial_mu J^mu = 0) wide bold((12)) $</p>
-<p><strong>Key insight</strong>: This identity holds <strong>identically</strong>—it’s true <strong>off-shell</strong> (even when the equations of motion aren’t satisfied). This is the constraint that Noether’s second theorem guarantees. ∎</p>
+<p>This identity holds off-shell, even when the equations of motion aren't satisfied. This is the constraint that Noether's second theorem guarantees. </p>
 <h3 id="physical-interpretation-1">6.4 Physical Interpretation</h3>
 <p>The constraint $partial_mu J^mu = 0$ has important implications:</p>
 <ol type="1">
-<li><strong>Gauge freedom</strong>: Not all field configurations are physically distinct—those related by gauge transformations represent the same physical state</li>
+<li><strong>Gauge freedom</strong>: Not all field configurations are physically distinct. Those related by gauge transformations represent the same physical state</li>
 <li><strong>Reduced degrees of freedom</strong>: The gauge symmetry eliminates unphysical degrees of freedom</li>
-<li><strong>Consistency conditions</strong>: Initial data must satisfy constraints (Gauss’s law in electromagnetism)</li>
+<li><strong>Consistency conditions</strong>: Initial data must satisfy constraints (Gauss's law in electromagnetism)</li>
 <li><strong>Observables</strong>: Physical observables must be gauge-invariant</li>
 </ol>
 <h2 id="applications-to-fundamental-physics">7. Applications to Fundamental Physics</h2>
 <h3 id="electromagnetism-and-u1-gauge-symmetry">7.1 Electromagnetism and U(1) Gauge Symmetry</h3>
-<p><strong>The gauge symmetry</strong>: Electromagnetism has a local U(1) symmetry. The electromagnetic potentials transform as:</p>
+<p><em>The gauge symmetry.</em> Electromagnetism has a local U(1) symmetry. The electromagnetic potentials transform as:</p>
 <p>$ upright(bold(A)) -> upright(bold(A)) + nabla chi, quad phi.alt -> phi.alt - (partial chi)/(partial t) wide bold((13)) $</p>
 <p>where $chi(x, t)$ is an arbitrary scalar function (the gauge function).</p>
-<p><strong>Physical fields are gauge-invariant</strong>:</p>
+<p><em>Physical fields are gauge-invariant.</em> </p>
 <p>$ upright(bold(E)) = - nabla phi.alt - (partial upright(bold(A)))/(partial t) , quad upright(bold(B)) = nabla times upright(bold(A)) $</p>
 <p>are unchanged under gauge transformations.</p>
-<p><strong>Noether’s second theorem</strong>: This gauge symmetry implies the <strong>continuity equation</strong>:</p>
+<p><em>Noether's second theorem.</em> This gauge symmetry implies the <strong>continuity equation</strong>:</p>
 <p>$ (partial rho)/(partial t) + nabla dot.op upright(bold(J)) = 0 wide bold((14)) $</p>
 <p>This is the statement of <strong>local charge conservation</strong>!</p>
-<p><strong>Connection to Noether’s first theorem</strong>: If we restrict to <em>global</em> phase transformations (constant $chi$), we get a global U(1) symmetry. Noether’s first theorem then gives a conserved total charge:</p>
+<p><em>Connection to Noether's first theorem.</em> If we restrict to <em>global</em> phase transformations (constant $chi$), we get a global U(1) symmetry. Noether's first theorem then gives a conserved total charge:</p>
 <p>$ Q = integral rho thin d^3 x = "const" wide bold((15)) $</p>
 <h3 id="quantum-mechanics-and-probability-conservation">7.2 Quantum Mechanics and Probability Conservation</h3>
-<p><strong>The symmetry</strong>: The Schrödinger equation is invariant under global phase transformations:</p>
+<p><em>The symmetry.</em> The Schrödinger equation is invariant under global phase transformations:</p>
 <p>$ psi -> e^(i alpha) psi $</p>
 <p>where $alpha$ is a constant real number.</p>
-<p><strong>Noether’s first theorem</strong>: This U(1) symmetry leads to conservation of total probability:</p>
+<p><em>Noether's first theorem.</em> This U(1) symmetry leads to conservation of total probability:</p>
 <p>$ d/(d t) integral|psi|^2 d^3 x = 0 $</p>
 <p>The Noether current is the <strong>probability current</strong>:</p>
 <p>$ upright(bold(j)) = planck/(2 m i) (psi^* nabla psi - psi nabla psi^*) = planck/m "Im" (psi^* nabla psi) wide bold((16)) $</p>
 <p>which satisfies the continuity equation:</p>
 <p>$ (partial|psi|^2)/(partial t) + nabla dot.op upright(bold(j)) = 0 $</p>
-<p><strong>Physical meaning</strong>: Probability, like charge, is locally conserved—it cannot be created or destroyed, only transported.</p>
+<p><em>Physical meaning.</em> Probability, like charge, is locally conserved: it can only move around, not appear or disappear.</p>
 <h3 id="the-standard-model-and-gauge-theories">7.3 The Standard Model and Gauge Theories</h3>
 <p>The Standard Model of particle physics is built on gauge symmetries:</p>
-<p><strong>SU(3) × SU(2) × U(1)</strong>: The gauge group of the Standard Model</p>
+<p><em>SU(3) × SU(2) × U(1).</em> The gauge group of the Standard Model</p>
 <ul>
 <li>**SU(3)_C**: Color symmetry (strong force, QCD)</li>
 <li>**SU(2)_L × U(1)_Y**: Electroweak symmetry</li>
 </ul>
-<p><strong>Noether’s theorems in action</strong>:</p>
-<p><strong>First theorem</strong>: Global versions of these symmetries give conserved quantum numbers:</p>
+<p><em>Noether's theorems in action.</em> </p>
+<p><em>First theorem.</em> Global versions of these symmetries give conserved quantum numbers:</p>
 <ul>
 <li>Electric charge (from U(1)_EM)</li>
 <li>Color charge (from SU(3)_C)</li>
 <li>Weak isospin (from SU(2)_L)</li>
 </ul>
-<p><strong>Second theorem</strong>: Local gauge symmetries require the introduction of gauge bosons:</p>
+<p><em>Second theorem.</em> Local gauge symmetries require the introduction of gauge bosons:</p>
 <ul>
 <li><strong>8 gluons</strong> from SU(3)_C (strong force)</li>
-<li><strong>W±, Z⁰, γ</strong> from SU(2)_L × U(1)_Y (electroweak force)</li>
+<li><strong>W±, Z<sup>0</sup>, γ</strong> from SU(2)_L × U(1)_Y (electroweak force)</li>
 </ul>
-<p><strong>Key insight</strong>: The existence and properties of fundamental forces are <strong>dictated by gauge symmetries</strong>! The interactions are not arbitrary—they are uniquely determined (up to coupling constants) by requiring local gauge invariance.</p>
+<p>So the form of these interactions is fixed, up to coupling constants, by requiring local gauge invariance.</p>
 <h3 id="general-relativity-and-diffeomorphism-invariance">7.4 General Relativity and Diffeomorphism Invariance</h3>
-<p><strong>The symmetry</strong>: General relativity is invariant under arbitrary coordinate transformations (diffeomorphisms):</p>
+<p><em>The symmetry.</em> General relativity is invariant under arbitrary coordinate transformations (diffeomorphisms):</p>
 <p>$ x^mu -> x^(' mu) (x) wide bold((17)) $</p>
 <p>This is a gauge symmetry with <strong>four</strong> independent functions.</p>
-<p><strong>Noether’s second theorem</strong>: This gauge symmetry leads to the <strong>contracted Bianchi identities</strong>:</p>
+<p><em>Noether's second theorem.</em> This gauge symmetry leads to the <strong>contracted Bianchi identities</strong>:</p>
 <p>$ nabla_mu G^(mu nu) = 0 wide bold((18)) $</p>
 <p>where $G^(mu nu) = R^(mu nu) - 1/2 g^(mu nu) R$ is the Einstein tensor.</p>
-<p><strong>Physical meaning</strong>: Combined with Einstein’s equation $G^(mu nu) = 8 pi G T^(mu nu)$, this gives:</p>
+<p><em>Physical meaning.</em> Combined with Einstein's equation $G^(mu nu) = 8 pi G T^(mu nu)$, this gives:</p>
 <p>$ nabla_mu T^(mu nu) = 0 wide bold((19)) $</p>
 <p>This is the <strong>covariant conservation of energy-momentum</strong>!</p>
-<p><strong>Subtlety</strong>: Because diffeomorphism invariance is a gauge symmetry, there is no well-defined global conserved energy in general relativity. Energy is only locally conserved, and the total energy of the universe is not a meaningful concept in GR. This is a direct consequence of Noether’s second theorem—gauge symmetries give constraints, not global conservation laws.</p>
+<p><em>Subtlety.</em> Because diffeomorphism invariance is a gauge symmetry, there is no well-defined global conserved energy in general relativity. Energy is only locally conserved, and the total energy of the universe is not a meaningful concept in GR. This follows from Noether's second theorem: gauge symmetries give constraints, not global conservation laws.</p>
 <h3 id="spontaneous-symmetry-breaking">7.5 Spontaneous Symmetry Breaking</h3>
-<p><strong>The scenario</strong>: Sometimes the Lagrangian has a symmetry, but the ground state (vacuum) does not.</p>
-<p><strong>Example</strong>: The Higgs mechanism in the Standard Model</p>
+<p><em>The scenario.</em> Sometimes the Lagrangian has a symmetry, but the ground state (vacuum) does not.</p>
+<p><em>Example.</em> The Higgs mechanism in the Standard Model</p>
 <ul>
 <li>The Lagrangian has SU(2) × U(1) electroweak symmetry</li>
 <li>The vacuum expectation value of the Higgs field $chevron.l phi.alt chevron.r != 0$ breaks this to U(1)_EM</li>
-<li>The “broken” symmetry generators become massive gauge bosons (W±, Z⁰)</li>
+<li>The "broken" symmetry generators become massive gauge bosons (W±, Z<sup>0</sup>)</li>
 </ul>
-<p><strong>Noether’s theorem still applies</strong>: Even though the vacuum breaks the symmetry, Noether’s theorem guarantees that the current is still conserved:</p>
+<p><em>Noether's theorem still applies.</em> Even though the vacuum breaks the symmetry, Noether's theorem guarantees that the current is still conserved:</p>
 <p>$ partial_mu J^mu = 0 $</p>
-<p>However, since the vacuum is not invariant, acting with the symmetry transformation creates <strong>Goldstone bosons</strong>—massless excitations corresponding to the broken generators. In gauge theories, these Goldstone bosons are “eaten” by the gauge bosons, giving them mass (the Higgs mechanism).</p>
-<p><strong>Key result</strong>: The number of broken symmetry generators equals the number of Goldstone bosons (or equivalently, the number of massive gauge bosons in a gauge theory).</p>
+<p>However, since the vacuum is not invariant, acting with the symmetry transformation creates <strong>Goldstone bosons</strong>: massless excitations corresponding to the broken generators. In gauge theories, these Goldstone bosons are "eaten" by the gauge bosons, giving them mass (the Higgs mechanism).</p>
+<p>The number of broken symmetry generators equals the number of Goldstone bosons (or equivalently, the number of massive gauge bosons in a gauge theory).</p>
 <h2 id="interactive-demonstration-gauge-transformations">8. Interactive Demonstration: Gauge Transformations</h2>
 <p>This visualization shows how gauge transformations work in electromagnetism and how the physical fields remain unchanged.</p>
 <div class="demo" data-src="gauge-transformation-demo.js"></div>
 <h2 id="the-deep-unity-of-physics">9. The Deep Unity of Physics</h2>
-<p>Noether’s theorems reveal a profound unity in physics:</p>
+
 <h3 id="symmetry-as-the-organizing-principle">9.1 Symmetry as the Organizing Principle</h3>
 <p>Rather than viewing conservation laws as separate physical principles, Noether showed that they are <strong>consequences of symmetries</strong>:</p>
 <table>
@@ -328,7 +328,7 @@
 </tbody>
 </table>
 <h3 id="from-classical-to-quantum">9.2 From Classical to Quantum</h3>
-<p>Noether’s theorems apply equally well across all formulations of physics:</p>
+<p>Noether's theorems apply equally well across all formulations of physics:</p>
 <ul>
 <li><strong>Classical mechanics</strong>: Point particles, rigid bodies</li>
 <li><strong>Classical field theory</strong>: Electromagnetism, fluids</li>
@@ -336,73 +336,72 @@
 <li><strong>Quantum field theory</strong>: Creation/annihilation operators, path integrals</li>
 <li><strong>General relativity</strong>: Curved spacetime, gravitational fields</li>
 </ul>
-<p>The mathematical structure is universal—only the specific realization changes.</p>
+<p>The mathematical structure is the same in each case; only the realization changes.</p>
 <h3 id="predictive-power">9.3 Predictive Power</h3>
-<p>Noether’s theorems don’t just explain known conservation laws—they <strong>predict new ones</strong>:</p>
-<p><strong>Historical examples</strong>:</p>
+<p>The theorems also work in reverse, as a way to look for new conservation laws:</p>
+<p><em>Historical examples.</em> </p>
 <ol type="1">
 <li><strong>Gauge bosons</strong>: Local gauge symmetries predicted the photon, W/Z bosons, and gluons before their experimental discovery</li>
 <li><strong>Graviton</strong>: Diffeomorphism invariance predicts a spin-2 particle (graviton) as the carrier of gravity</li>
 <li><strong>Goldstone bosons</strong>: Spontaneous symmetry breaking predicts massless bosons (or massive gauge bosons via Higgs mechanism)</li>
 </ol>
-<p><strong>Methodology</strong>:</p>
+<p><em>Methodology.</em> </p>
 <ul>
-<li>Discover a new symmetry → Predict a new conserved quantity</li>
-<li>Require a conserved quantity → Search for the underlying symmetry</li>
-<li>Find a gauge symmetry → Predict the existence of gauge fields and their properties</li>
+<li>Discover a new symmetry: Predict a new conserved quantity</li>
+<li>Require a conserved quantity: Search for the underlying symmetry</li>
+<li>Find a gauge symmetry: Predict the existence of gauge fields and their properties</li>
 </ul>
 <p>This has been incredibly successful in particle physics and continues to guide theoretical development.</p>
 <h2 id="modern-extensions-and-open-questions">10. Modern Extensions and Open Questions</h2>
 <h3 id="quantum-anomalies">10.1 Quantum Anomalies</h3>
 <p>In quantum field theory, some classical symmetries can be <strong>broken by quantum effects</strong> (anomalies):</p>
 <p>$ partial_mu J_"classical"^mu = 0 quad "but" quad chevron.l partial_mu J^mu chevron.r_"quantum" != 0 $</p>
-<p><strong>Example</strong>: The chiral anomaly in QCD. Classically, the theory has a chiral symmetry, but quantum corrections (triangle diagrams) break it. This anomaly is responsible for the decay $pi^0 -> gamma gamma$.</p>
-<p><strong>Resolution</strong>: Anomalies are not failures of Noether’s theorem—they represent genuine quantum mechanical effects where the symmetry of the classical Lagrangian is not preserved by the quantum measure in the path integral.</p>
-<p><strong>Consistency requirement</strong>: For a theory to be consistent (anomaly-free), anomalies from different fields must cancel. This imposes strong constraints on the particle content of theories, leading to predictions about the number and types of particles.</p>
+<p><em>Example.</em> The chiral anomaly in QCD. Classically, the theory has a chiral symmetry, but quantum corrections (triangle diagrams) break it. This anomaly is responsible for the decay $pi^0 -> gamma gamma$.</p>
+<p><em>Resolution.</em> Anomalies are not failures of Noether's theorem. They are quantum effects where the symmetry of the classical Lagrangian is not preserved by the quantum measure in the path integral.</p>
+<p><em>Consistency requirement.</em> For a theory to be consistent (anomaly-free), anomalies from different fields must cancel. This imposes strong constraints on the particle content of theories, leading to predictions about the number and types of particles.</p>
 <h3 id="higher-form-symmetries">10.2 Higher-Form Symmetries</h3>
-<p>Recent research has extended Noether’s theorems to:</p>
-<p><strong>Higher-form symmetries</strong>: Symmetries acting on extended objects</p>
+<p>Recent research has extended Noether's theorems to:</p>
+<p><em>Higher-form symmetries.</em> Symmetries acting on extended objects</p>
 <ul>
 <li>0-form: Acts on point particles (ordinary symmetries)</li>
 <li>1-form: Acts on string-like objects</li>
 <li>2-form: Acts on membrane-like objects</li>
 </ul>
-<p><strong>Example</strong>: In 4D Maxwell theory, magnetic charge conservation comes from a 1-form symmetry acting on Wilson loops.</p>
-<p><strong>Non-invertible symmetries</strong>: Symmetries that don’t form a group</p>
+<p><em>Example.</em> In 4D Maxwell theory, magnetic charge conservation comes from a 1-form symmetry acting on Wilson loops.</p>
+<p><em>Non-invertible symmetries.</em> Symmetries that don't form a group</p>
 <ul>
 <li>These arise in certain topological field theories and conformal field theories</li>
-<li>Noether’s theorem has been generalized to handle these exotic symmetries</li>
+<li>Noether's theorem has been generalized to handle these exotic symmetries</li>
 </ul>
-<p><strong>Categorical symmetries</strong>: Symmetries described by category theory</p>
+<p><em>Categorical symmetries.</em> Symmetries described by category theory</p>
 <ul>
 <li>Allow for more general transformations than groups</li>
 <li>Active area of research in quantum field theory</li>
 </ul>
 <h3 id="quantum-information-and-thermodynamics">10.3 Quantum Information and Thermodynamics</h3>
-<p>Noether’s theorems have found surprising applications in:</p>
-<p><strong>Quantum thermodynamics</strong>: Connecting symmetries to thermodynamic laws</p>
+<p>Noether's theorems have found surprising applications in:</p>
+<p><em>Quantum thermodynamics.</em> Connecting symmetries to thermodynamic laws</p>
 <ul>
 <li>Conservation laws constrain the efficiency of quantum engines</li>
 <li>Symmetries determine the form of thermodynamic potentials</li>
 </ul>
-<p><strong>Quantum information</strong>: Resource theories and conservation laws</p>
+<p><em>Quantum information.</em> Resource theories and conservation laws</p>
 <ul>
 <li>Entanglement conservation in certain quantum operations</li>
 <li>Symmetries constrain quantum algorithms and quantum error correction</li>
 </ul>
-<p><strong>Many-body physics</strong>: Emergent symmetries in condensed matter</p>
+<p><em>Many-body physics.</em> Emergent symmetries in condensed matter</p>
 <ul>
 <li>Symmetries of effective theories at phase transitions</li>
 <li>Topological conservation laws in quantum Hall systems</li>
 </ul>
 <p>The connection between symmetry and conservation continues to yield new insights across physics.</p>
 <h2 id="conclusion">11. Conclusion</h2>
-<p>Emmy Noether’s theorems stand as one of the most elegant and powerful results in theoretical physics. They reveal that:</p>
+<p>To summarize:</p>
 <ol type="1">
-<li><strong>Conservation laws are not fundamental</strong>—they are consequences of symmetries</li>
-<li><strong>Symmetries determine dynamics</strong>—the form of physical laws is constrained by their symmetries</li>
-<li><strong>Mathematics and physics are deeply unified</strong>—geometric symmetries translate directly to physical conservation</li>
-<li><strong>Local vs. global matters</strong>—global symmetries give conservation laws, local symmetries give constraints</li>
+<li><strong>Conservation laws are not fundamental</strong>: they are consequences of symmetries</li>
+<li><strong>Symmetries determine dynamics</strong>: the form of physical laws is constrained by their symmetries</li>
+<li><strong>Local vs. global matters</strong>: global symmetries give conservation laws, local symmetries give constraints</li>
 </ol>
 <p>The theorems apply universally:</p>
 <ul>
@@ -411,31 +410,29 @@
 <li>From continuous to discrete symmetries</li>
 <li>From internal to spacetime symmetries</li>
 </ul>
-<p><strong>Summary of key results</strong>:</p>
-<p><strong>Noether’s First Theorem</strong>: Continuous global symmetry → Conserved quantity</p>
+<p></p>
+<p><em>Noether's First Theorem.</em> Continuous global symmetry: Conserved quantity</p>
 <ul>
-<li>Time translation → Energy: $E = H$</li>
-<li>Space translation → Momentum: $upright(bold(p)) = m upright(bold(v))$</li>
-<li>Rotation → Angular momentum: $upright(bold(L)) = upright(bold(r)) times upright(bold(p))$</li>
-<li>U(1) phase → Charge: $Q = integral rho thin d^3 x$</li>
+<li>Time translation: Energy: $E = H$</li>
+<li>Space translation: Momentum: $upright(bold(p)) = m upright(bold(v))$</li>
+<li>Rotation: Angular momentum: $upright(bold(L)) = upright(bold(r)) times upright(bold(p))$</li>
+<li>U(1) phase: Charge: $Q = integral rho thin d^3 x$</li>
 </ul>
-<p><strong>Noether’s Second Theorem</strong>: Continuous local symmetry (gauge) → Constraint/identity</p>
+<p><em>Noether's Second Theorem.</em> Continuous local symmetry (gauge): Constraint/identity</p>
 <ul>
-<li>U(1) gauge (EM) → Charge conservation: $partial_t rho + nabla dot.op upright(bold(J)) = 0$</li>
-<li>SU(3) gauge (QCD) → Color conservation</li>
-<li>Diffeomorphisms (GR) → Energy-momentum conservation: $nabla_mu T^(mu nu) = 0$</li>
+<li>U(1) gauge (EM): Charge conservation: $partial_t rho + nabla dot.op upright(bold(J)) = 0$</li>
+<li>SU(3) gauge (QCD): Color conservation</li>
+<li>Diffeomorphisms (GR): Energy-momentum conservation: $nabla_mu T^(mu nu) = 0$</li>
 </ul>
-<p>Noether’s work transformed our understanding of fundamental physics, showing that <strong>the deep structure of nature is encoded in its symmetries</strong>. Every time we discover a new symmetry, we unlock a conservation law—and every conservation law points us toward a hidden symmetry waiting to be uncovered.</p>
-<p>The theorems have become so fundamental that modern physics is largely organized around symmetry principles. The Standard Model, general relativity, and candidates for theories beyond (string theory, loop quantum gravity) are all fundamentally about identifying the correct symmetries of nature.</p>
-<p>As we continue to probe deeper into the structure of reality, Noether’s theorems remain our most powerful guide, showing us that <strong>symmetry is the language in which nature expresses her laws</strong>.</p>
-<h2 id="appendix-a-time-translation-complete-derivation">Appendix A: Time Translation — Complete Derivation</h2>
+<p>Much of modern physics is organized around symmetry: the Standard Model and general relativity are both built by choosing a symmetry group first.</p>
+<h2 id="appendix-a-time-translation-complete-derivation">Appendix A: Time Translation, Complete Derivation</h2>
 <p>For time translations $t -> t' = t + epsilon.alt$, we need to carefully track how both the coordinates and the Lagrangian transform.</p>
-<p><strong>Coordinate transformation</strong>: At the same physical event: $ q_i (t) = q'_i (t') $</p>
+<p><em>Coordinate transformation.</em> At the same physical event: $ q_i (t) = q'_i (t') $</p>
 <p>where $t' = t + epsilon.alt$. At the same coordinate time $t$: $ q'_i (t) = q_i (t - epsilon.alt) $</p>
 <p>Expanding to first order in $epsilon.alt$: $ q'_i (t) = q_i (t) - epsilon.alt dot(q)_i (t) + O(epsilon.alt^2) $</p>
 <p>Therefore: $delta q_i = q'_i (t) - q_i (t) = - epsilon.alt dot(q)_i$</p>
-<p><strong>Velocity transformation</strong>: $ delta dot(q)_i = d/(d t) (delta q_i) = - epsilon.alt dot.double(q)_i $</p>
-<p><strong>Variation of the Lagrangian</strong>:</p>
+<p><em>Velocity transformation.</em> $ delta dot(q)_i = d/(d t) (delta q_i) = - epsilon.alt dot.double(q)_i $</p>
+<p><em>Variation of the Lagrangian.</em> </p>
 <p>The total variation includes changes through coordinates and explicit time dependence:</p>
 <p>$ delta L = sum_i [(partial L)/(partial q_i) delta q_i + (partial L)/(partial dot(q)_i) delta dot(q)_i] + (partial L)/(partial t) epsilon.alt $</p>
 <p>Substituting the variations:</p>
@@ -458,17 +455,17 @@
 <p>$ Q = sum_i p_i Delta q_i - F = sum_i p_i (- dot(q)_i) -(- L) = - sum_i p_i dot(q)_i + L $</p>
 <p>Multiplying by $-1$:</p>
 <p>$ Q = sum_i p_i dot(q)_i - L = H $</p>
-<p>This is the Hamiltonian, which equals the total energy $E$ for time-independent systems. ∎</p>
+<p>This is the Hamiltonian, which equals the total energy $E$ for time-independent systems. </p>
 <h2 id="references">References</h2>
 <ol type="1">
-<li><p>Noether, E. (1918). “Invariante Variationsprobleme.” <em>Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse</em> 1918: 235–257.</p>
+<li><p>Noether, E. (1918). "Invariante Variationsprobleme." <em>Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse</em> 1918: 235-257.</p>
 <ul>
-<li>English translation: Tavel, M. A. (1971). <em>Transport Theory and Statistical Physics</em> 1(3): 183–207.</li>
+<li>English translation: Tavel, M. A. (1971). <em>Transport Theory and Statistical Physics</em> 1(3): 183-207.</li>
 </ul></li>
 <li><p>Goldstein, H., Poole, C., &amp; Safko, J. (2002). <em>Classical Mechanics</em> (3rd ed.). Addison-Wesley. Chapter 13: Continuous Systems and Fields.</p></li>
 <li><p>Peskin, M. E., &amp; Schroeder, D. V. (1995). <em>An Introduction to Quantum Field Theory</em>. Westview Press. Chapter 2: The Klein-Gordon Field.</p></li>
 <li><p>Weinberg, S. (1995). <em>The Quantum Theory of Fields, Volume I: Foundations</em>. Cambridge University Press. Chapter 7: Symmetries and Conservation Laws.</p></li>
-<li><p>Neuenschwander, D. E. (2011). <em>Emmy Noether’s Wonderful Theorem</em>. Johns Hopkins University Press.</p></li>
+<li><p>Neuenschwander, D. E. (2011). <em>Emmy Noether's Wonderful Theorem</em>. Johns Hopkins University Press.</p></li>
 <li><p>Wald, R. M. (1984). <em>General Relativity</em>. University of Chicago Press. Appendix E: Lagrangian and Hamiltonian Formulations.</p></li>
 <li><p>Zee, A. (2010). <em>Quantum Field Theory in a Nutshell</em> (2nd ed.). Princeton University Press. Chapter I.5: Symmetry.</p></li>
 <li><p>Schwartz, M. D. (2014). <em>Quantum Field Theory and the Standard Model</em>. Cambridge University Press. Chapter 28: Anomalies.</p></li>
@@ -479,7 +476,7 @@
 </article>
 </main>
 <footer>
-<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/feed.xml">RSS</a></p>
+<p><a href="/">Adam Field</a> | <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> | <a href="/feed.xml">RSS</a></p>
 </footer>
 </body>
 </html>

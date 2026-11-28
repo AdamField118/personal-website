@@ -16,11 +16,11 @@ sim.slider('mu', { label: 'Friction μ', min: 0, max: 0.5, step: 0.05, value: 0 
 const scene = sim.canvas('Both carts feel the same pull (orange). Red: friction, if any.', 16 / 7, 4 / 3);
 const plot = sim.canvas('Velocity against time. The slope of each line is that cart\'s acceleration.', 5 / 2);
 sim.addReadouts({
-  a1: ['Cart 1: F_net / m₁', 'm/s²', 2],
-  a2: ['Cart 2: F_net / m₂', 'm/s²', 2],
+  a1: ['Cart 1: F_net / m1', 'm/s²', 2],
+  a2: ['Cart 2: F_net / m2', 'm/s²', 2],
   v1: ['Cart 1 velocity', 'm/s', 2],
   v2: ['Cart 2 velocity', 'm/s', 2],
-  ratio: ['a₁ / a₂', '', 3],
+  ratio: ['a1 / a2', '', 3],
 });
 
 const carts = [{}, {}];

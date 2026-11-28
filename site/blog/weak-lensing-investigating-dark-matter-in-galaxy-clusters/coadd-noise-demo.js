@@ -1,4 +1,4 @@
-// Co-addition noise demo — unified dark style
+// Co-addition noise demo - unified dark style
 // Fix: instead of accumulating N frames (which had rendering bugs),
 // we directly render with sigma_eff = sigma / sqrt(N). This is the exact
 // mathematical result of averaging N independent frames.
@@ -12,13 +12,13 @@
     container.innerHTML = `
         <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
             <label style="font-size:0.93rem;display:flex;flex-direction:column;gap:4px;">
-                Stacked exposures (N):&nbsp;<span id="ca-nv"
+                Stacked exposures (N): <span id="ca-nv"
                     style="font-weight:bold;color:#f5c518;font-size:1.05rem;">1</span>
                 <input type="range" id="ca-ns" min="1" max="36" step="1" value="1"
                        style="width:100%;max-width:440px;" />
             </label>
             <label style="font-size:0.93rem;display:flex;flex-direction:column;gap:4px;">
-                Single-frame noise &sigma;:&nbsp;<span id="ca-sv"
+                Single-frame noise &sigma;: <span id="ca-sv"
                     style="font-weight:bold;color:#f5c518;font-size:1.05rem;">0.35</span>
                 <input type="range" id="ca-ss" min="0.10" max="0.65" step="0.05" value="0.35"
                        style="width:100%;max-width:440px;" />
@@ -55,7 +55,7 @@
     const nLabel   = container.querySelector('#ca-nl');
     const stats    = container.querySelector('#ca-stats');
 
-    // ── LCG random number generator ─────────────────────────────────────
+    // LCG random number generator
     function makeLCG(seed) {
         let s = seed >>> 0;
         return function () {
@@ -70,7 +70,7 @@
         return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
     }
 
-    // ── Build a fixed noiseless galaxy field (done once) ─────────────────
+    // Build a fixed noiseless galaxy field (done once)
     function buildField() {
         const rng   = makeLCG(42);
         const field = new Float32Array(W * W);
@@ -95,7 +95,7 @@
         return field;
     }
 
-    // ── Render: true field + Gaussian noise of given sigma ───────────────
+    // Render: true field + Gaussian noise of given sigma
     // seed makes the noise pattern repeatable (stable between renders).
     function renderWithNoise(ctx, field, sigma, seed) {
         const rng = makeLCG(seed);
@@ -130,7 +130,7 @@
 
         const effSig = sig / Math.sqrt(N);
 
-        // Single frame: full noise, fixed seed → stable noisy reference image
+        // Single frame: full noise, fixed seed -> stable noisy reference image
         renderWithNoise(singleCanvas.getContext('2d'), trueField, sig, 7777);
 
         // Co-add: noise reduced by 1/sqrt(N), same underlying field
@@ -138,9 +138,9 @@
 
         stats.innerHTML =
             `&sigma;<sub>single</sub> = <strong style="color:#f5c518">${sig.toFixed(2)}</strong>`+
-            `&emsp;|&emsp;`+
+            ` | `+
             `&sigma;<sub>coadd</sub> = &sigma;/&radic;N = <strong style="color:#69f0ae">${effSig.toFixed(3)}</strong>`+
-            `&emsp;|&emsp;`+
+            ` | `+
             `SNR improvement: <strong style="color:#69c9ff">&times;${Math.sqrt(N).toFixed(2)}</strong>`;
     }
 

@@ -1,7 +1,7 @@
 (function() {
     const container = document.currentScript.previousElementSibling;
     if (!container) {
-        console.error('Code container not found!');
+        console.error('demo container not found');
         return;
     }
     
@@ -25,7 +25,7 @@
                     <input type="range" id="l-slider" min="0.01" max="1.0" step="0.01" value="0.40" style="width: 100%;" />
                 </label>
                 <label style="display: flex; flex-direction: column;">
-                    Initial Speed v₀ (m/s): <span id="v0-val" style="font-weight: bold;">1,000</span>
+                    Initial Speed v0 (m/s): <span id="v0-val" style="font-weight: bold;">1,000</span>
                     <input type="range" id="v0-slider" min="1000" max="10000000" step="1000" value="1000" style="width: 100%;" />
                 </label>
             </div>
@@ -59,7 +59,7 @@
         <div id="comparison" style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 5px; border: 2px solid #ffc107; color: #000;">
             <h4 style="margin-top: 0; color: #000;">Comparison</h4>
             <div id="comparison-text" style="color: #000;">
-                Click "Start Animation" to see the difference!
+                Click "Start Animation" to see the difference.
             </div>
         </div>
         
@@ -94,7 +94,7 @@ Waiting for animation...
     const ctxIncorrect = canvasIncorrect.getContext('2d');
     
     // Physical constants
-    const k = 9.0e9;  // N·m²/C²
+    const k = 9.0e9;  // N m²/C²
     const e = 1.6e-19;  // C
     const m_e = 9.1e-31;  // kg
     
@@ -226,7 +226,7 @@ Waiting for animation...
             // Label
             ctx.fillStyle = '#000';
             ctx.font = 'bold 12px Arial';
-            ctx.fillText('e⁻', electronX, electronY - 12);
+            ctx.fillText('e-', electronX, electronY - 12);
         }
         
         return { pointA, pointB, margin, rectWidth, rectHeight };
@@ -365,14 +365,14 @@ Waiting for animation...
                 // Correct method has no real solution at B
                 let vsqTxt = Number.isFinite(physics.vB_correct_squared) ? physics.vB_correct_squared.toExponential(6) : String(physics.vB_correct_squared);
                 diffMsg = `<strong style="color:#d32f2f;">Correct method yields no real speed at B (v_B^2 = ${vsqTxt}).</strong>
-                           Physically this means the electron cannot reach point B with the current initial speed v₀; it reaches a turning point earlier and reverses direction.`;
+                           Physically this means the electron cannot reach point B with the current initial speed v0; it reaches a turning point earlier and reverses direction.`;
             } else if (!Number.isFinite(other)) {
                 diffMsg = `<strong style="color:#d32f2f;">Incorrect method produces non-real root for these parameters (sqrt of negative number).</strong>
                            Algebraic roots: +root = ${fmtNumber(physics.vB_incorrect_plus)}, -root = ${fmtNumber(physics.vB_incorrect_minus)}.`;
             } else if (pDiff === Infinity) {
-                diffMsg = `Reference v_B = 0 while other method gives ${fmtNumber(other)} → relative difference is infinite.`;
+                diffMsg = `Reference v_B = 0 while other method gives ${fmtNumber(other)}, so the relative difference is infinite.`;
             } else if (Number.isFinite(pDiff)) {
-                diffMsg = `Absolute difference: ${Math.abs(physics.vB_correct - other).toExponential(3)} m/s — relative difference: ${pDiff.toFixed(2)}%`;
+                diffMsg = `Absolute difference: ${Math.abs(physics.vB_correct - other).toExponential(3)} m/s, relative difference: ${pDiff.toFixed(2)}%`;
             } else {
                 diffMsg = `Comparison: reference = ${fmtNumber(physics.vB_correct)}, other = ${fmtNumber(other)}.`;
             }
@@ -384,7 +384,7 @@ Waiting for animation...
             const makeFmt = (x) => fmtNumber(x);
             
             calcDetails.textContent = `
-Parameters: Q = ${(physics.Q * 1e9).toFixed(3)} nC, q = ${(physics.q * 1e9).toFixed(3)} nC, l = ${physics.l.toFixed(3)} m, v₀ = ${physics.v0.toExponential(6)} m/s
+Parameters: Q = ${(physics.Q * 1e9).toFixed(3)} nC, q = ${(physics.q * 1e9).toFixed(3)} nC, l = ${physics.l.toFixed(3)} m, v0 = ${physics.v0.toExponential(6)} m/s
 
 Energy:
   U_A = ${makeExp(physics.U_A)} J
@@ -432,5 +432,4 @@ Notes:
     drawSetup(ctxCorrect, null, null, false, 4.0, -2.0);
     drawSetup(ctxIncorrect, null, null, false, 4.0, -2.0);
     
-    console.log('Energy conservation simulation loaded successfully!');
 })();

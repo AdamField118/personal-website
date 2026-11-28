@@ -17,15 +17,15 @@
                     <h4>Mode Occupation Numbers</h4>
                     <div id="mode-controls" style="display: flex; flex-direction: column; gap: 10px;">
                         <label style="display: flex; flex-direction: column;">
-                            Mode k₁ (low momentum): <span id="n1-val" style="font-weight: bold; color: #00458b;">0</span>
+                            Mode k1 (low momentum): <span id="n1-val" style="font-weight: bold; color: #00458b;">0</span>
                             <input type="range" id="n1-slider" min="0" max="5" step="1" value="0" style="width: 100%;" />
                         </label>
                         <label style="display: flex; flex-direction: column;">
-                            Mode k₂ (medium momentum): <span id="n2-val" style="font-weight: bold; color: #FF6B6B;">0</span>
+                            Mode k2 (medium momentum): <span id="n2-val" style="font-weight: bold; color: #FF6B6B;">0</span>
                             <input type="range" id="n2-slider" min="0" max="5" step="1" value="0" style="width: 100%;" />
                         </label>
                         <label style="display: flex; flex-direction: column;">
-                            Mode k₃ (high momentum): <span id="n3-val" style="font-weight: bold; color: #4CAF50;">0</span>
+                            Mode k3 (high momentum): <span id="n3-val" style="font-weight: bold; color: #4CAF50;">0</span>
                             <input type="range" id="n3-slider" min="0" max="5" step="1" value="0" style="width: 100%;" />
                         </label>
                     </div>
@@ -50,15 +50,15 @@
             </div>
             
             <div style="display: flex; gap: 10px; margin: 15px 0;">
-                <button id="play-btn" style="padding: 10px 20px; cursor: pointer;">▶ Play</button>
-                <button id="pause-btn" style="padding: 10px 20px; cursor: pointer;">⏸ Pause</button>
-                <button id="reset-btn" style="padding: 10px 20px; cursor: pointer;">⟲ Reset</button>
+                <button id="play-btn" style="padding: 10px 20px; cursor: pointer;">Play</button>
+                <button id="pause-btn" style="padding: 10px 20px; cursor: pointer;">Pause</button>
+                <button id="reset-btn" style="padding: 10px 20px; cursor: pointer;">Reset</button>
             </div>
             
             <canvas id="field-canvas" width="800" height="400" style="border: 1px solid #ddd; width: 100%; max-width: 800px; display: block; margin: 20px auto; background: white;"></canvas>
             
             <div style="margin-top: 15px; padding: 10px; background: #f9f9f9; border-left: 4px solid #00458b; color: #000;">
-                <strong>Key insight:</strong> Each particle corresponds to one quantum of excitation in a specific momentum mode. 
+                Each particle corresponds to one quantum of excitation in a specific momentum mode. 
                 The field φ(x,t) is a superposition of all occupied modes, each oscillating at its characteristic frequency ω_k = √(k² + m²).
             </div>
         </div>
@@ -129,9 +129,9 @@
             stateRep.textContent = '|0⟩ (vacuum)';
         } else {
             let parts = [];
-            if (n1 > 0) parts.push(`(a†_k₁)^${n1}`);
-            if (n2 > 0) parts.push(`(a†_k₂)^${n2}`);
-            if (n3 > 0) parts.push(`(a†_k₃)^${n3}`);
+            if (n1 > 0) parts.push(`(a†_k1)^${n1}`);
+            if (n2 > 0) parts.push(`(a†_k2)^${n2}`);
+            if (n3 > 0) parts.push(`(a†_k3)^${n3}`);
             stateRep.textContent = parts.join(' ') + ' |0⟩';
         }
     }
@@ -266,7 +266,7 @@
                 ctx.lineTo(30, legendY);
                 ctx.stroke();
                 ctx.fillStyle = '#00458b';
-                ctx.fillText(`k₁ (n=${n1})`, 35, legendY + 4);
+                ctx.fillText(`k1 (n=${n1})`, 35, legendY + 4);
                 legendY += 15;
             }
             
@@ -278,7 +278,7 @@
                 ctx.lineTo(30, legendY);
                 ctx.stroke();
                 ctx.fillStyle = '#FF6B6B';
-                ctx.fillText(`k₂ (n=${n2})`, 35, legendY + 4);
+                ctx.fillText(`k2 (n=${n2})`, 35, legendY + 4);
                 legendY += 15;
             }
             
@@ -290,7 +290,7 @@
                 ctx.lineTo(30, legendY);
                 ctx.stroke();
                 ctx.fillStyle = '#4CAF50';
-                ctx.fillText(`k₃ (n=${n3})`, 35, legendY + 4);
+                ctx.fillText(`k3 (n=${n3})`, 35, legendY + 4);
             }
         }
     }
@@ -359,5 +359,4 @@
     updateOccupations();
     draw();
     
-    console.log('Field modes demo loaded successfully!');
 })();

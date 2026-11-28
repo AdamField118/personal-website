@@ -4,7 +4,7 @@
 (function() {
     const container = document.currentScript.previousElementSibling;
     if (!container) {
-        console.error('Code container not found!');
+        console.error('demo container not found');
         return;
     }
     
@@ -59,9 +59,9 @@
             </div>
             
             <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
-                <button id="play-btn" style="width: 120px;">▶ Play</button>
-                <button id="pause-btn" style="width: 120px;">⏸ Pause</button>
-                <button id="reset-btn" style="width: 120px;">⟲ Reset</button>
+                <button id="play-btn" style="width: 120px;">Play</button>
+                <button id="pause-btn" style="width: 120px;">Pause</button>
+                <button id="reset-btn" style="width: 120px;">Reset</button>
             </div>
         </div>
         
@@ -414,5 +414,4 @@
     computeCoefficients();
     draw();
     
-    console.log('2D wave equation simulation loaded successfully!');
 })();

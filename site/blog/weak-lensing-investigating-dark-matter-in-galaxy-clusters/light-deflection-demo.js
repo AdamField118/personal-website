@@ -1,18 +1,18 @@
 // Gravitational Lensing Demo
 //
-// Layout: Observer (left) — Lens (centre) — Actual source (right), all on Y = H/2.
+// Layout: Observer (left) - Lens (centre) - Actual source (right), all on Y = H/2.
 //
 // Physics:
 //   The light passes ABOVE the optical axis. Gravity pulls it DOWN (toward the lens).
-//   The arc is a "hill" shape — light curves toward the lens the whole time.
+//   The arc is a "hill" shape - light curves toward the lens the whole time.
 //   This is attractive gravity.
 //
 // Apparent position:
-//   At M=0, CP is on the axis → straight ray → Apparent = Actual.
-//   As M increases, CP rises above the axis → arc bends more → the
+//   At M=0, CP is on the axis -> straight ray -> Apparent = Actual.
+//   As M increases, CP rises above the axis -> arc bends more -> the
 //   back-projected dashed line from Observer intersects the vertical through
 //   Actual at a point DIRECTLY ABOVE Actual (same X, higher Y).
-//   This follows exactly from the geometry: APP_Y = AXIS_Y − 2 × B × M.
+//   This follows exactly from the geometry: APP_Y = AXIS_Y - 2 × B × M.
 
 (function () {
     const container = document.currentScript.previousElementSibling;
@@ -21,7 +21,7 @@
     container.innerHTML = `
         <div style="margin-bottom:10px;">
             <label style="font-size:0.93rem;display:flex;flex-direction:column;gap:4px;">
-                Lens mass:&nbsp;<span id="ld-mv"
+                Lens mass: <span id="ld-mv"
                     style="font-weight:bold;color:#f5c518;font-size:1.05rem;">0.00</span>
                 <input type="range" id="ld-ms" min="0" max="1" step="0.01" value="0"
                        style="width:100%;max-width:440px;" />
@@ -39,7 +39,7 @@
 
     const W = canvas.width, H = canvas.height;
 
-    // ── Fixed positions — all on the optical axis Y = H/2 ──────────────
+    // Fixed positions - all on the optical axis Y = H/2
     const AX  = H / 2;                 // the optical axis
     const OBS = { x: 75,    y: AX };   // Observer: left
     const SRC = { x: W-75,  y: AX };   // Actual source: right
@@ -49,19 +49,19 @@
     // At M=1 the arc peaks B_MAX above the axis, and APP is 2×B_MAX above actual.
     const B_MAX = 68;
 
-    // ── As M increases: CP rises → arc bends more (attractive gravity) ──
+    // As M increases: CP rises -> arc bends more (attractive gravity)
     function getCP(M) {
         return { x: LNS.x, y: AX - B_MAX * M };
     }
 
-    // Apparent is directly above Actual — derived analytically from the Bezier tangent.
+    // Apparent is directly above Actual - derived analytically from the Bezier tangent.
     // For a symmetric layout (lens is equidistant between OBS and SRC):
-    //   APP_Y = AX − 2 × B_MAX × M
+    //   APP_Y = AX - 2 × B_MAX × M
     function getApparent(M) {
         return { x: SRC.x, y: AX - 2 * B_MAX * M };
     }
 
-    // ── Spacetime grid — warps toward lens with mass ─────────────────────
+    // Spacetime grid - warps toward lens with mass
     function warpPt(gx, gy, M) {
         const dx = gx - LNS.x, dy = gy - LNS.y;
         const r  = Math.sqrt(dx * dx + dy * dy);
@@ -97,7 +97,7 @@
         }
     }
 
-    // ── Glowing sphere ───────────────────────────────────────────────────
+    // Glowing sphere
     function glowDot(x, y, radius, col1, col2) {
         const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
         g.addColorStop(0,    col1);
@@ -109,7 +109,7 @@
         ctx.fill();
     }
 
-    // ── Main draw ────────────────────────────────────────────────────────
+    // Main draw
     function draw() {
         const M   = parseFloat(slider.value);
         const cp  = getCP(M);
@@ -122,7 +122,7 @@
 
         drawGrid(M);
 
-        // ── Actual light path (arc, bending above the axis toward the lens) ──
+        // Actual light path (arc, bending above the axis toward the lens)
         ctx.save();
         ctx.shadowColor = 'rgba(255,250,140,0.50)';
         ctx.shadowBlur  = 18;
@@ -134,7 +134,7 @@
         ctx.stroke();
         ctx.restore();
 
-        // ── Dashed back-projection: OBS → APP (apparent position) ──
+        // Dashed back-projection: OBS -> APP (apparent position)
         ctx.strokeStyle = 'rgba(200,215,255,0.72)';
         ctx.lineWidth   = 1.8;
         ctx.setLineDash([8, 6]);
@@ -144,7 +144,7 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // ── Thin vertical guide showing APP is directly above SRC ──
+        // Thin vertical guide showing APP is directly above SRC
         if (M > 0.02) {
             ctx.strokeStyle = 'rgba(245,220,60,0.18)';
             ctx.lineWidth   = 1;
@@ -156,7 +156,7 @@
             ctx.setLineDash([]);
         }
 
-        // ── Lens (black hole with orange glow) ──
+        // Lens (black hole with orange glow)
         const lg = ctx.createRadialGradient(LNS.x, LNS.y, 18, LNS.x, LNS.y, 52);
         lg.addColorStop(0,    'rgba(255,118,14,0)');
         lg.addColorStop(0.28, 'rgba(255,118,14,0.78)');
@@ -171,15 +171,15 @@
         ctx.arc(LNS.x, LNS.y, 19, 0, 2 * Math.PI);
         ctx.fill();
 
-        // ── Actual source (gold dot, right, on axis) ──
+        // Actual source (gold dot, right, on axis)
         glowDot(SRC.x, SRC.y, 20, '#fffbe8', '#f5c518');
 
-        // ── Apparent source (gold dot, directly above actual) ──
+        // Apparent source (gold dot, directly above actual)
         if (M > 0.01) {
             glowDot(APP.x, APP.y, 17, '#fffbe8', '#f5c518');
         }
 
-        // ── Labels ──
+        // Labels
         ctx.font         = 'bold 13px Arial, sans-serif';
         ctx.textBaseline = 'middle';
 

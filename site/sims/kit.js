@@ -43,7 +43,7 @@ const Sim = (() => {
   /** Format a number for display: fixed digits, or exponent when tiny or huge. */
   function fmt(x, digits = 2) {
     if (typeof x !== 'number') return String(x);
-    if (!Number.isFinite(x)) return '—';
+    if (!Number.isFinite(x)) return '-';
     const a = Math.abs(x);
     if (a !== 0 && (a >= 1e5 || a < 10 ** -digits)) return x.toExponential(Math.max(digits, 1));
     return x.toFixed(digits);
@@ -80,8 +80,7 @@ const Sim = (() => {
       };
     }
 
-    // ── Canvases ────────────────────────────────────────────────────────
-
+    // Canvases
     /** A canvas with a caption; draw on view.ctx in CSS pixels (view.w × view.h).
         narrowAspect, if given, is used when the canvas is under 560 px wide (phones),
         where a wide, short scene would be too small to read; view.narrow says which. */
@@ -110,8 +109,7 @@ const Sim = (() => {
       return view;
     }
 
-    // ── Controls ────────────────────────────────────────────────────────
-
+    // Controls
     slider(key, { label, unit = '', min, max, step, value, digits }) {
       digits ??= Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
       const id = newId();
@@ -155,8 +153,7 @@ const Sim = (() => {
       else this.reset();
     }
 
-    // ── Readouts ────────────────────────────────────────────────────────
-
+    // Readouts
     /** Declare readouts: { key: [label, unit, digits] }. */
     addReadouts(spec) {
       for (const [key, [label, unit = '', digits = 2]] of Object.entries(spec)) {
@@ -169,12 +166,11 @@ const Sim = (() => {
     show(key, value) {
       const r = this.readout[key];
       if (typeof value !== 'number') r.dd.textContent = value;
-      else if (!Number.isFinite(value)) r.dd.textContent = '—';
+      else if (!Number.isFinite(value)) r.dd.textContent = '-';
       else r.dd.textContent = `${fmt(value, r.digits)}${r.unit ? ' ' + r.unit : ''}`;
     }
 
-    // ── Running ─────────────────────────────────────────────────────────
-
+    // Running
     button(label, onClick, primary = false) {
       const b = el('button', { type: 'button', class: primary ? 'primary' : '' }, label);
       b.addEventListener('click', onClick);
@@ -255,8 +251,7 @@ const Sim = (() => {
       this.draw?.();
     }
 
-    // ── Data ────────────────────────────────────────────────────────────
-
+    // Data
     download() {
       const rows = this.data ? this.data() : this.rows;
       const cell = x => typeof x !== 'number' ? `"${String(x).replace(/"/g, '""')}"`
@@ -270,8 +265,7 @@ const Sim = (() => {
     }
   }
 
-  // ── Drawing helpers ─────────────────────────────────────────────────────
-
+  // Drawing helpers
   Sim.fmt = fmt;
 
   /** One fourth-order Runge-Kutta step of dy/dt = f(y) for a state array y. */

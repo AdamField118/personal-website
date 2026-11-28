@@ -19,8 +19,8 @@ const momPlot = sim.canvas('Momentum: the total (dashed) never changes.', 5 / 2)
 const kePlot = sim.canvas('Kinetic energy: the total drops in the collision unless e = 1.', 5 / 2);
 sim.addReadouts({
   status: ['Status'],
-  pBefore: ['Momentum before', 'kg·m/s', 2],
-  pAfter: ['Momentum after', 'kg·m/s', 2],
+  pBefore: ['Momentum before', 'kg m/s', 2],
+  pAfter: ['Momentum after', 'kg m/s', 2],
   keBefore: ['KE before', 'J', 2],
   keAfter: ['KE after', 'J', 2],
   keLost: ['KE lost', '%', 1],
@@ -91,7 +91,7 @@ sim.draw = () => {
   const t = sim.rows.map(r => r[0]);
   const series = (col, color, label, dash) => ({ points: sim.rows.map((r, i) => [t[i], r[col]]), color, label, dash });
   Sim.plot(momPlot, {
-    colors: c, x: { label: 'Time (s)', min: 0, max: RUN }, y: { label: 'Momentum (kg·m/s)', zero: true },
+    colors: c, x: { label: 'Time (s)', min: 0, max: RUN }, y: { label: 'Momentum (kg m/s)', zero: true },
     series: [series(3, c.series[0], 'Ball 1'), series(7, c.series[1], 'Ball 2'), series(9, c.fg, 'Total', [6, 4])],
   });
   Sim.plot(kePlot, {

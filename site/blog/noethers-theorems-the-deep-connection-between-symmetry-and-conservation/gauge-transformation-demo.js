@@ -4,14 +4,14 @@
 (function() {
     const container = document.currentScript.previousElementSibling;
     if (!container) {
-        console.error('Code container not found!');
+        console.error('demo container not found');
         return;
     }
     
     // Create HTML structure
     container.innerHTML = `
         <h3>Electromagnetic Gauge Transformations</h3>
-        <p>Noether's second theorem: Local U(1) gauge symmetry → charge conservation. Watch how potentials φ and A transform while physical fields E and B stay constant!</p>
+        <p>Noether's second theorem: local U(1) gauge symmetry and charge conservation. The potentials φ and A change under the transformation; the fields E and B do not.</p>
         
         <div class="controls">
             <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 20px;">
@@ -52,8 +52,8 @@
                         <input type="range" id="time-slider" min="0" max="6.28" step="0.05" value="0" style="width: 100%;" />
                     </label>
                     <div style="display: flex; gap: 10px; margin-top: 10px;">
-                        <button id="animate-btn" style="flex: 1; padding: 5px;">▶ Animate</button>
-                        <button id="pause-btn" style="flex: 1; padding: 5px;">⏸ Pause</button>
+                        <button id="animate-btn" style="flex: 1; padding: 5px;">Animate</button>
+                        <button id="pause-btn" style="flex: 1; padding: 5px;">Pause</button>
                     </div>
                 </div>
             </div>
@@ -69,10 +69,10 @@
                     <span style="color: #d32f2f;">A' = A + ∇χ</span> (Vector potential changes)
                 </div>
                 <div>
-                    <span style="color: #388e3c;">E = -∇φ - ∂A/∂t</span> (E-field invariant!)
+                    <span style="color: #388e3c;">E = -∇φ - ∂A/∂t</span> (E-field invariant)
                 </div>
                 <div>
-                    <span style="color: #388e3c;">B = ∇×A</span> (B-field invariant!)
+                    <span style="color: #388e3c;">B = ∇×A</span> (B-field invariant)
                 </div>
             </div>
         </div>
@@ -82,7 +82,7 @@
                 <h4 style="margin: 0 0 10px 0; text-align: center; color: #d32f2f;">Δφ (Change in Scalar Potential)</h4>
                 <canvas id="dphi-canvas" width="300" height="300" style="border: 2px solid #d32f2f; width: 100%; display: block; background: white;"></canvas>
                 <div style="text-align: center; margin-top: 5px; font-size: 0.85rem; color: #d32f2f; font-weight: bold;">
-                    Gauge Dependent ✗
+                    Gauge dependent
                 </div>
             </div>
             
@@ -90,7 +90,7 @@
                 <h4 style="margin: 0 0 10px 0; text-align: center; color: #d32f2f;">ΔA (Change in Vector Potential)</h4>
                 <canvas id="dA-canvas" width="300" height="300" style="border: 2px solid #d32f2f; width: 100%; display: block; background: white;"></canvas>
                 <div style="text-align: center; margin-top: 5px; font-size: 0.85rem; color: #d32f2f; font-weight: bold;">
-                    Gauge Dependent ✗
+                    Gauge dependent
                 </div>
             </div>
             
@@ -108,7 +108,7 @@
                 <h4 style="margin: 0 0 10px 0; text-align: center; color: #388e3c;">Electric Field E (Gauge Invariant)</h4>
                 <canvas id="E-canvas" width="400" height="400" style="border: 2px solid #388e3c; width: 100%; display: block; background: white;"></canvas>
                 <div style="text-align: center; margin-top: 5px; font-size: 0.85rem; color: #388e3c; font-weight: bold;">
-                    ✓ UNCHANGED by gauge transformation!
+                    Unchanged by the gauge transformation
                 </div>
             </div>
             
@@ -116,14 +116,14 @@
                 <h4 style="margin: 0 0 10px 0; text-align: center; color: #388e3c;">Magnetic Field B (Gauge Invariant)</h4>
                 <canvas id="B-canvas" width="400" height="400" style="border: 2px solid #388e3c; width: 100%; display: block; background: white;"></canvas>
                 <div style="text-align: center; margin-top: 5px; font-size: 0.85rem; color: #388e3c; font-weight: bold;">
-                    ✓ UNCHANGED by gauge transformation!
+                    Unchanged by the gauge transformation
                 </div>
             </div>
         </div>
         
         <div style="margin-top: 15px; padding: 10px; background: #fff3e0; color: #000; border-radius: 5px; border-left: 4px solid #ff9800;">
             <strong>What you're seeing:</strong> The top panels show how much the potentials <em>change</em> when you apply a gauge transformation. 
-            The bottom panels show the physical E and B fields, which remain <strong>completely unchanged</strong> regardless of gauge choice—this is gauge invariance!
+            The bottom panels show the physical E and B fields, which do not change with the choice of gauge. That is what gauge invariance means.
             The middle panel shows the gauge function χ you've chosen.
         </div>
     `;
@@ -736,5 +736,4 @@
     updateChiDisplay();
     draw();
     
-    console.log('Gauge transformation demo loaded successfully!');
 })();

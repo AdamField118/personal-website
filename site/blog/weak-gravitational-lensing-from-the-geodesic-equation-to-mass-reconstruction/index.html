@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weak Gravitational Lensing: From the Geodesic Equation to Mass Reconstruction — Adam Field</title>
-<meta name="description" content="A rigorous derivation of weak gravitational lensing from first principles—starting with photon geodesics in curved spacetime and building to modern shear estimation techniques used in cosmological surveys.">
+<title>Weak Gravitational Lensing: From the Geodesic Equation to Mass Reconstruction | Adam Field</title>
+<meta name="description" content="Weak gravitational lensing from photon geodesics in curved spacetime up to the shear measurements used in cosmological surveys.">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/favicon.ico">
-<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field — Blog">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field: Blog">
 </head>
 <body>
 <header>
@@ -66,7 +66,7 @@
 <p>$ hat(alpha) = - (2 G M)/(c^2 b^2) integral_(-pi \/ 2)^(pi \/ 2) cos theta thin d theta = - (2 G M)/(c^2 b^2) [sin theta]_(-pi \/ 2)^(pi \/ 2) = - (4 G M)/(c^2 b) $</p>
 <p>The magnitude of the deflection angle is:</p>
 <p>$ boxed(hat(alpha) = (4 G M)/(c^2 b)) wide bold((11)) $</p>
-<p>This is <strong>Einstein’s result</strong> from 1915, which famously differs by a factor of 2 from the Newtonian prediction (which neglects the spatial metric perturbation $h_(i j)$).</p>
+<p>This is <strong>Einstein's result</strong> from 1915, which famously differs by a factor of 2 from the Newtonian prediction (which neglects the spatial metric perturbation $h_(i j)$).</p>
 <h3 id="extended-mass-distributions">2.5 Extended Mass Distributions</h3>
 <p>For a general mass distribution with density $rho(upright(bold(x)))$, we use the <strong>superposition principle</strong>. The deflection angle at transverse position $bold(xi)$ is:</p>
 <p>$ bold(hat(alpha))(bold(xi)) = (4 G)/(c^2) integral ((bold(xi) - bold(xi)') rho(bold(xi)' , z'))/(|bold(xi) - bold(xi)'|^2) d^2 xi' thin d z' wide bold((12)) $</p>
@@ -148,8 +148,8 @@
 <p>$ boxed(cal(A) = mat(1 - kappa - gamma_1, -gamma_2; - gamma_2, 1 - kappa + gamma_1)) wide bold((31)) $</p>
 <p><strong>Physical interpretation:</strong></p>
 <ul>
-<li>$kappa$: <strong>Convergence</strong> — isotropic magnification (conserves shape, changes size)</li>
-<li>$gamma_1 , gamma_2$: <strong>Shear components</strong> — anisotropic distortion (changes shape)</li>
+<li>$kappa$: <strong>Convergence</strong>: isotropic magnification (conserves shape, changes size)</li>
+<li>$gamma_1 , gamma_2$: <strong>Shear components</strong>: anisotropic distortion (changes shape)</li>
 <li>$gamma = sqrt(gamma_1^2 + gamma_2^2)$: <strong>Shear magnitude</strong></li>
 </ul>
 <h3 id="effect-on-source-shapes">5.3 Effect on Source Shapes</h3>
@@ -170,7 +170,7 @@
 <p>where $phi.alt$ is the azimuthal angle. This tangential alignment is the signature we observe.</p>
 <h2 id="reduced-shear-and-observables">6. Reduced Shear and Observables</h2>
 <h3 id="the-reduced-shear">6.1 The Reduced Shear</h3>
-<p>We cannot directly observe $kappa$ (we don’t know the unlensed size of galaxies). What we observe is the <strong>reduced shear</strong>:</p>
+<p>We cannot directly observe $kappa$ (we don't know the unlensed size of galaxies). What we observe is the <strong>reduced shear</strong>:</p>
 <p>$ g = gamma/(1 - kappa) wide bold((34)) $</p>
 <p><strong>Derivation from image ellipticity:</strong> An intrinsically circular source ($epsilon.alt^s = 0$) produces an image with ellipticity:</p>
 <p>$ epsilon.alt = (a - b)/(a + b) = ((1 - kappa + gamma) -(1 - kappa - gamma))/((1 - kappa + gamma) + (1 - kappa - gamma)) = (2 gamma)/(2(1 - kappa)) = gamma/(1 - kappa) = g $</p>
@@ -208,7 +208,7 @@
 <p>$ tilde(kappa) (upright(bold(k))) = - (k^2)/2 tilde(psi) (upright(bold(k))) $ $ tilde(gamma)_1 (upright(bold(k))) = - 1/2 (k_1^2 - k_2^2) tilde(psi) (upright(bold(k))) $ $ tilde(gamma)_2 (upright(bold(k))) = - k_1 k_2 tilde(psi) (upright(bold(k))) $</p>
 <p>Eliminating $tilde(psi)$:</p>
 <p>$ boxed(tilde(kappa) (upright(bold(k))) = (k_1^2 - k_2^2)/(k^2) tilde(gamma)_1 (upright(bold(k))) + (2 k_1 k_2)/(k^2) tilde(gamma)_2 (upright(bold(k)))) wide bold((42)) $</p>
-<p>This is the <strong>Kaiser-Squires (1993) inversion formula</strong>. Given the shear field, we can reconstruct the convergence (and thus mass) via Fourier transform!</p>
+<p>This is the <strong>Kaiser-Squires (1993) inversion formula</strong>. Given the shear field, we can reconstruct the convergence (and so the mass) with a Fourier transform.</p>
 <h3 id="real-space-inversion">7.2 Real-Space Inversion</h3>
 <p>Fourier transforming equation (42) back to real space gives an integral:</p>
 <p>$ kappa(bold(theta)) = 1/pi integral d^2 theta' thin cal(D) (bold(theta) - bold(theta)') gamma_+ (bold(theta)') wide bold((43)) $</p>
@@ -216,9 +216,9 @@
 <p><strong>In practice:</strong> Real-space methods are sensitive to survey boundaries; Fourier methods handle boundaries better but require windowing.</p>
 <h3 id="mass-reconstruction-demo">7.3 Mass Reconstruction Demo</h3>
 <div class="demo" data-src="mass-reconstruction-demo.js"></div>
-<p><strong>Note the smoothing!</strong> Real reconstructions balance:</p>
+<p>The smoothing matters. Real reconstructions balance:</p>
 <ul>
-<li><strong>Resolution:</strong> High $k$ modes → fine structure</li>
+<li><strong>Resolution:</strong> high-$k$ modes carry the fine structure</li>
 <li><strong>Noise:</strong> High $k$ amplifies measurement errors</li>
 </ul>
 <p>Optimal filtering (Wiener filtering) balances signal-to-noise.</p>
@@ -250,8 +250,8 @@
 </ul>
 <p>The observed image is:</p>
 <p>$ I^"obs" (bold(x)) = (I^"true" * "PSF")(bold(x)) + "noise" wide bold((47)) $</p>
-<p><strong>Problem:</strong> The PSF itself has ellipticity $e^"PSF"$, which mimics shear! Even if $e^"PSF" ~ 1 %$, this contaminates the lensing signal ($g ~ 1 %$).</p>
-<p><strong>Requirements:</strong> For Stage IV surveys (LSST, Euclid, Roman), PSF ellipticity must be known to $Delta e^"PSF" lt.tilde 10^(-4)$: a factor of 100 below the signal!</p>
+<p><strong>Problem:</strong> The PSF itself has ellipticity $e^"PSF"$, which mimics shear. Even if $e^"PSF" ~ 1 %$, this contaminates the lensing signal ($g ~ 1 %$).</p>
+<p><strong>Requirements:</strong> For Stage IV surveys (LSST, Euclid, Roman), PSF ellipticity must be known to $Delta e^"PSF" lt.tilde 10^(-4)$, a factor of 100 below the signal.</p>
 <h3 id="shape-measurement-methods">9.2 Shape Measurement Methods</h3>
 <p>Traditional methods (e.g., <strong>ngmix</strong>, <strong>im3shape</strong>):</p>
 <ol type="1">
@@ -300,11 +300,11 @@
 <h3 id="performance">10.3 Performance</h3>
 <p>Preliminary results on simulated data:</p>
 <ul>
-<li><strong>Speed:</strong> ~10,000 galaxies/minute on V100 GPU (vs. ~10/minute for ngmix)</li>
+<li><strong>Speed:</strong> ~10,000 galaxies/minute on V100 GPU (vs. ~10/minute for ngmix)</li>
 <li><strong>Shear bias:</strong> $|m|< 0.005$ (multiplicative), $|c|< 5 times 10^(-4)$ (additive) after metacalibration</li>
 <li><strong>Requirements for LSST:</strong> $|m|< 0.003$, $|c|< 2 times 10^(-4)$</li>
 </ul>
-<p>We’re close but not there yet! Current work focuses on:</p>
+<p>Current work focuses on:</p>
 <ul>
 <li>Improving calibration for faint galaxies (SNR &lt; 20)</li>
 <li>Handling blended galaxies (overlapping images)</li>
@@ -329,32 +329,32 @@
 <li><strong>Real-time analysis:</strong> Can we measure shear fast enough to guide observations (e.g., identify interesting clusters for spectroscopic follow-up)?</li>
 </ul>
 <h2 id="summary">12. Summary</h2>
-<p>We’ve derived weak gravitational lensing from first principles:</p>
+<p>We've derived weak gravitational lensing from first principles:</p>
 <ol type="1">
-<li><strong>Geodesic equation</strong> (GR) → photon deflection in curved spacetime</li>
-<li><strong>Weak-field limit</strong> → deflection angle $hat(alpha) = 4 G M \/ (c^2 b)$</li>
-<li><strong>Thin-lens approximation</strong> → lens equation $bold(beta) = bold(theta) - D_(L S) \/ D_S dot.op bold(alpha)$</li>
-<li><strong>Lensing potential</strong> $psi$ → convergence $kappa = 1/2 nabla^2 psi$, shear $gamma_i$ from second derivatives</li>
-<li><strong>Jacobian decomposition</strong> → $cal(A) = (1 - kappa) II - gamma dot.op ("traceless part")$</li>
+<li><strong>Geodesic equation</strong> (GR): photon deflection in curved spacetime</li>
+<li><strong>Weak-field limit</strong>: deflection angle $hat(alpha) = 4 G M \/ (c^2 b)$</li>
+<li><strong>Thin-lens approximation</strong>: lens equation $bold(beta) = bold(theta) - D_(L S) \/ D_S dot.op bold(alpha)$</li>
+<li><strong>Lensing potential</strong> $psi$: convergence $kappa = 1/2 nabla^2 psi$, shear $gamma_i$ from second derivatives</li>
+<li><strong>Jacobian decomposition</strong>: $cal(A) = (1 - kappa) II - gamma dot.op ("traceless part")$</li>
 <li><strong>Reduced shear</strong> $g = gamma \/ (1 - kappa)$ is the observable (from galaxy ellipticities)</li>
-<li><strong>Kaiser-Squires inversion</strong> → reconstruct $kappa(bold(theta))$ from $gamma(bold(theta))$ via Fourier transform</li>
-<li><strong>Cosmological application</strong> → constrain matter power spectrum, dark energy</li>
-<li><strong>Systematics</strong> → PSF correction, shear calibration (metacalibration), intrinsic alignments</li>
-<li><strong>Neural networks</strong> (ShearNet) → fast, accurate shear estimation for next-generation surveys</li>
+<li><strong>Kaiser-Squires inversion</strong>: reconstruct $kappa(bold(theta))$ from $gamma(bold(theta))$ via Fourier transform</li>
+<li><strong>Cosmological application</strong>: constrain matter power spectrum, dark energy</li>
+<li><strong>Systematics</strong>: PSF correction, shear calibration (metacalibration), intrinsic alignments</li>
+<li><strong>Neural networks</strong> (ShearNet): fast, accurate shear estimation for next-generation surveys</li>
 </ol>
-<p>Weak lensing connects general relativity, cosmology, statistics, and machine learning—a truly interdisciplinary field at the frontier of astrophysics.</p>
-<h2 id="challenge-reconstruct-a-cluster">13. Challenge: Reconstruct a Cluster!</h2>
+<p>Weak lensing draws on general relativity, cosmology, statistics, and machine learning.</p>
+<h2 id="challenge-reconstruct-a-cluster">13. Challenge: Reconstruct a Cluster</h2>
 <div class="demo" data-src="lensing-challenge.js"></div>
-<p><strong>Your task:</strong> Design a galaxy cluster, measure the shear from background galaxies, and see if you can recover the mass distribution!</p>
+<p><strong>Your task:</strong> Design a galaxy cluster, measure the shear from background galaxies, and see if you can recover the mass distribution.</p>
 <h2 id="references">References</h2>
 <ol type="1">
-<li><strong>Schneider, P., Ehlers, J., &amp; Falco, E. E. (1992).</strong> <em>Gravitational Lenses</em>. Springer. — The definitive textbook.</li>
-<li><strong>Bartelmann, M., &amp; Schneider, P. (2001).</strong> “Weak gravitational lensing.” <em>Physics Reports</em>, 340(4-5), 291-472. <a href="https://arxiv.org/abs/astro-ph/9912508">arXiv:astro-ph/9912508</a> — Comprehensive review.</li>
+<li><strong>Schneider, P., Ehlers, J., &amp; Falco, E. E. (1992).</strong> <em>Gravitational Lenses</em>. Springer.</li>
+<li><strong>Bartelmann, M., &amp; Schneider, P. (2001).</strong> "Weak gravitational lensing." <em>Physics Reports</em>, 340(4-5), 291-472. <a href="https://arxiv.org/abs/astro-ph/9912508">arXiv:astro-ph/9912508</a></li>
 <li><strong>Dodelson, S. (2003).</strong> <em>Modern Cosmology</em>. Academic Press. Chapter 9: Gravitational Lensing.</li>
-<li><strong>Kaiser, N., &amp; Squires, G. (1993).</strong> “Mapping the dark matter with weak gravitational lensing.” <em>ApJ</em>, 404, 441. — Original inversion formula.</li>
-<li><strong>Mandelbaum, R. (2018).</strong> “Weak Lensing for Precision Cosmology.” <em>ARAA</em>, 56, 393. <a href="https://arxiv.org/abs/1710.03235">arXiv:1710.03235</a></li>
-<li><strong>Huff, E., &amp; Mandelbaum, R. (2017).</strong> “Metacalibration: Direct Self-Calibration of Biases in Shear Measurement.” <a href="https://arxiv.org/abs/1702.02600">arXiv:1702.02600</a></li>
-<li><strong>Kilbinger, M. (2015).</strong> “Cosmology with cosmic shear observations: a review.” <em>Rep. Prog. Phys.</em>, 78, 086901. <a href="https://arxiv.org/abs/1411.0115">arXiv:1411.0115</a></li>
+<li><strong>Kaiser, N., &amp; Squires, G. (1993).</strong> "Mapping the dark matter with weak gravitational lensing." <em>ApJ</em>, 404, 441.</li>
+<li><strong>Mandelbaum, R. (2018).</strong> "Weak Lensing for Precision Cosmology." <em>ARAA</em>, 56, 393. <a href="https://arxiv.org/abs/1710.03235">arXiv:1710.03235</a></li>
+<li><strong>Huff, E., &amp; Mandelbaum, R. (2017).</strong> "Metacalibration: Direct Self-Calibration of Biases in Shear Measurement." <a href="https://arxiv.org/abs/1702.02600">arXiv:1702.02600</a></li>
+<li><strong>Kilbinger, M. (2015).</strong> "Cosmology with cosmic shear observations: a review." <em>Rep. Prog. Phys.</em>, 78, 086901. <a href="https://arxiv.org/abs/1411.0115">arXiv:1411.0115</a></li>
 <li><strong>Weinberg, S. (1972).</strong> <em>Gravitation and Cosmology</em>. Wiley. Section 11.8: Light deflection.</li>
 <li><strong>Software:</strong> <a href="https://github.com/s-Sayan/ShearNet">github.com/s-Sayan/ShearNet</a></li>
 </ol>
@@ -364,7 +364,7 @@
 </article>
 </main>
 <footer>
-<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/feed.xml">RSS</a></p>
+<p><a href="/">Adam Field</a> | <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> | <a href="/feed.xml">RSS</a></p>
 </footer>
 </body>
 </html>

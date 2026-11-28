@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orthogonal Polynomials: From Theory to Your Name — Adam Field</title>
-<meta name="description" content="A systematic derivation of orthogonal polynomials and their completeness, with an interactive tool to approximate your name using a complete set.">
+<title>Orthogonal Polynomials: From Theory to Your Name | Adam Field</title>
+<meta name="description" content="Orthogonal polynomials and their completeness, with a tool that approximates your name with Legendre polynomials.">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/favicon.ico">
-<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field — Blog">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field: Blog">
 </head>
 <body>
 <header>
@@ -20,8 +20,8 @@
 <p class="byline"><time datetime="2025-11-15">November 15, 2025</time></p>
 
 <h2 id="introduction">Introduction</h2>
-<p>Following our study of special functions, asymptotic series, and Stirling’s formula (Boas Chapter 11), we now explore one of the most powerful tools in mathematical physics: <strong>orthogonal polynomials</strong>. These functions form complete sets that can represent <em>any</em> reasonable function—including, as we’ll see, your name written as a mathematical object.</p>
-<p>This discussion follows the methodology of Boas’s <em>Mathematical Methods in the Physical Sciences</em> (3rd Edition), Chapter 12.</p>
+<p>Following our study of special functions, asymptotic series, and Stirling's formula (Boas Chapter 11), this post covers <strong>orthogonal polynomials</strong>. They form complete sets that can represent any reasonable function, including, as the demo below shows, your name drawn as a function.</p>
+<p>This discussion follows the methodology of Boas's <em>Mathematical Methods in the Physical Sciences</em> (3rd Edition), Chapter 12.</p>
 <h2 id="inner-products-and-orthogonality">1. Inner Products and Orthogonality</h2>
 <h3 id="the-inner-product">1.1 The Inner Product</h3>
 <p>Following Boas (Section 12.1), we begin by defining an <strong>inner product</strong> for functions. For two functions $f(x)$ and $g(x)$ on an interval $[a, b]$ with weight function $w(x) > 0$, we define:</p>
@@ -39,7 +39,7 @@
 <p>The normalization constant involves integrals often expressible in terms of the Gamma function we studied in Chapter 11.</p>
 <h2 id="the-legendre-polynomials">2. The Legendre Polynomials</h2>
 <h3 id="definition">2.1 Definition</h3>
-<p>The <strong>Legendre polynomials</strong> $P_n (x)$ are orthogonal on $[- 1, 1]$ with weight function $w(x) = 1$. Following Boas (Section 12.2), they can be defined by <strong>Rodrigues’ formula</strong>:</p>
+<p>The <strong>Legendre polynomials</strong> $P_n (x)$ are orthogonal on $[- 1, 1]$ with weight function $w(x) = 1$. Following Boas (Section 12.2), they can be defined by <strong>Rodrigues' formula</strong>:</p>
 <p>$ P_n (x) = 1/(2^n n!) (d^n)/(d x^n) [(x^2 - 1)^n] $</p>
 <p>The first few polynomials are:</p>
 <ul>
@@ -78,9 +78,9 @@
 <h3 id="properties-of-the-expansion">3.4 Properties of the Expansion</h3>
 <p>Following Boas (Section 12.5):</p>
 <ol type="1">
-<li><p><strong>Best approximation</strong>: The partial sum $S_N (x)$ minimizes the integral: $ integral_a^b [f(x) - p_N (x)]^2 w(x) thin d x $ over all polynomials $p_N (x)$ of degree at most $N$.</p></li>
-<li><p><strong>Parseval’s relation</strong>: For a complete orthonormal set: $ integral_a^b|f(x)|^2 w(x) thin d x = sum_(n = 0)^infinity|a_n|^2 $</p></li>
-<li><p><strong>Gibbs phenomenon</strong>: At discontinuities, the series may exhibit overshoot, analogous to Fourier series.</p></li>
+<li><p><em>Best approximation.</em> The partial sum $S_N (x)$ minimizes the integral: $ integral_a^b [f(x) - p_N (x)]^2 w(x) thin d x $ over all polynomials $p_N (x)$ of degree at most $N$.</p></li>
+<li><p><em>Parseval's relation.</em> For a complete orthonormal set: $ integral_a^b|f(x)|^2 w(x) thin d x = sum_(n = 0)^infinity|a_n|^2 $</p></li>
+<li><p><em>Gibbs phenomenon.</em> At discontinuities, the series may exhibit overshoot, analogous to Fourier series.</p></li>
 </ol>
 <h2 id="two-dimensional-extensions">4. Two-Dimensional Extensions</h2>
 <p>To represent images or text, we extend to two dimensions using <strong>tensor products</strong>. Following the same methodology:</p>
@@ -100,7 +100,7 @@
 <li>Reconstructs the image using partial sums up to degree $N$</li>
 <li>Displays your personal complete set of coefficients</li>
 </ol>
-<p>This demonstrates that orthogonal polynomials truly form a complete set—capable of representing even arbitrary text!</p>
+<p>This is completeness in practice: with enough terms, even a drawing of text can be represented.</p>
 <div class="demo" data-src="orthogonal-name.js"></div>
 <h2 id="physical-applications">6. Physical Applications</h2>
 <p>Orthogonal polynomials appear throughout physics (Boas, Chapter 12):</p>
@@ -131,7 +131,7 @@
 <p>$ integral_(-infinity)^infinity H_n^2 (x) e^(-x^2) thin d x = 2^n n! sqrt(pi) $</p>
 <p>The $sqrt(pi)$ factor comes from the Gaussian integral $Gamma(1 \/ 2) = sqrt(pi)$.</p>
 <h3 id="asymptotic-series-chapter-11">7.2 Asymptotic Series (Chapter 11)</h3>
-<p>For large $n$, Stirling’s formula gives the asymptotic behavior:</p>
+<p>For large $n$, Stirling's formula gives the asymptotic behavior:</p>
 <p>$ n! ~ sqrt(2 pi n) (n/e)^n $</p>
 <p>This allows us to estimate the normalization for high-degree polynomials and understand convergence rates.</p>
 <h3 id="error-function">7.3 Error Function</h3>
@@ -161,7 +161,7 @@
 <li>Connect deeply to special functions through normalization</li>
 <li>Arise naturally in physical problems</li>
 </ol>
-<p>The interactive demonstration shows this isn’t just abstract mathematics—these functions can literally reconstruct arbitrary patterns, including your name! Each coefficient $a_(m n)$ in your complete set represents how much of that particular polynomial “mode” is needed to build your unique pattern.</p>
+<p>The demo shows the same thing numerically: the functions can reconstruct an arbitrary pattern, such as your name. Each coefficient $a_(m n)$ in your complete set represents how much of that particular polynomial "mode" is needed to build your unique pattern.</p>
 <p>As Boas emphasizes throughout Chapter 12, orthogonal polynomials are not merely mathematical curiosities but essential tools for solving differential equations, evaluating integrals, and approximating functions in physics and engineering.</p>
 <h2 id="references">References</h2>
 <ol type="1">
@@ -176,7 +176,7 @@
 </article>
 </main>
 <footer>
-<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/feed.xml">RSS</a></p>
+<p><a href="/">Adam Field</a> | <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> | <a href="/feed.xml">RSS</a></p>
 </footer>
 </body>
 </html>

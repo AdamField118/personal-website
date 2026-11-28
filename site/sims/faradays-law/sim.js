@@ -17,14 +17,14 @@ sim.select('mode', {
   value: 'pass',
 });
 sim.slider('speed', { label: 'Speed', unit: 'm/s', min: 0.05, max: 1, step: 0.05, value: 0.2 });
-sim.slider('m', { label: 'Magnet strength m', unit: 'A·m²', min: 0.2, max: 3, step: 0.1, value: 1 });
+sim.slider('m', { label: 'Magnet strength m', unit: 'A m²', min: 0.2, max: 3, step: 0.1, value: 1 });
 sim.slider('N', { label: 'Turns in the coil', min: 10, max: 500, step: 10, value: 200 });
 sim.slider('R', { label: 'Circuit resistance', unit: 'Ω', min: 1, max: 100, step: 1, value: 10 });
 sim.checkbox('flip', { label: 'Flip the magnet (south pole first)', value: false });
 
 const scene = sim.canvas('The dark arrow on the front turn is the induced current. The meter reads the current in the closed circuit.', 16 / 6, 4 / 3);
 const fluxPlot = sim.canvas('Flux linkage NΦ through the coil.', 5 / 2);
-const emfPlot = sim.canvas('Induced EMF = −N dΦ/dt: it follows the slope of the flux curve, with the sign flipped.', 5 / 2);
+const emfPlot = sim.canvas('Induced EMF = -N dΦ/dt: it follows the slope of the flux curve, with the sign flipped.', 5 / 2);
 sim.addReadouts({
   z: ['Magnet position', 'cm', 1],
   v: ['Velocity', 'm/s', 2],
@@ -118,13 +118,13 @@ sim.draw = () => {
   for (let k = 0; k < rings; k++) {
     ctx.beginPath(); ctx.ellipse(x0 + k * pitch, axisY, r * 0.28, r, 0, -Math.PI / 2, Math.PI / 2); ctx.stroke();
   }
-  const Imax = sim.v.N * 6e-4 * sim.v.m * sim.v.speed / sim.v.R;   // about the peak current: max dΦ/dz ≈ 6e-4 Wb/m per A·m²
+  const Imax = sim.v.N * 6e-4 * sim.v.m * sim.v.speed / sim.v.R;   // about the peak current: max dΦ/dz ≈ 6e-4 Wb/m per A m²
   if (Math.abs(I) > Imax * 0.02) {
     // positive current circulates right-handed about +z: up on the near side
     // drawn on the front of the outermost turn, so it rides on the wire itself
     const dir = I > 0 ? -1 : 1, xa = x0 + (rings - 1) * pitch + r * 0.28;
     Sim.arrow(ctx, xa, axisY - dir * r * 0.45, xa, axisY + dir * r * 0.45, c.fg, { width: 3 });
-    Sim.text(ctx, scene.narrow ? `${Math.abs(I * 1000).toFixed(1)} mA ${I > 0 ? '↑' : '↓'}` : `induced ${Math.abs(I * 1000).toFixed(1)} mA ${I > 0 ? '↑' : '↓'} on the near side`, x0 - r * 0.28 - 8, axisY - r + 4, { color: c.fg, align: 'right', size: 11 });
+    Sim.text(ctx, scene.narrow ? `${Math.abs(I * 1000).toFixed(1)} mA ${I > 0 ? 'up' : 'down'}` : `induced ${Math.abs(I * 1000).toFixed(1)} mA, flowing ${I > 0 ? 'up' : 'down'} on the near side`, x0 - r * 0.28 - 8, axisY - r + 4, { color: c.fg, align: 'right', size: 11 });
   }
 
   // the circuit: coil ends -> down to an ammeter and a resistor, closed loop

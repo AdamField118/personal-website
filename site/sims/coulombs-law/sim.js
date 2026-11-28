@@ -152,7 +152,7 @@ sim.draw = () => {
   const curve = [];
   for (let x = 0.1; x <= 2.0001; x += 0.01) curve.push([x, Math.abs(F12(x))]);
   const top = both ? Math.abs(F12(Math.max(r / 2, 0.1))) * 1.25 : 1;
-  const series = [{ points: both ? curve : [], color: c.series[1], label: '|F| = k|q₁q₂| / r²' }];
+  const series = [{ points: both ? curve : [], color: c.series[1], label: '|F| = k|q1q2| / r²' }];
   const P = Sim.plot(plot, {
     colors: c, x: { label: 'Distance r (m)', min: 0, max: 2 }, y: { label: 'Force (N)', min: 0, max: top }, series,
   });

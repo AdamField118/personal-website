@@ -6,7 +6,7 @@
 (function() {
     const container = document.currentScript.previousElementSibling;
     if (!container) {
-        console.error('Code container not found!');
+        console.error('demo container not found');
         return;
     }
 
@@ -14,16 +14,16 @@
         <h3>Choosing λ Automatically: Morozov's Discrepancy Principle</h3>
         <p>Mass inversion is ill-posed: too little regularisation fits the noise, too much
         washes out the mass. Morozov's principle picks the λ where the residual equals the
-        known noise level — no hand-tuning. Drag λ, or let FEMMI choose it.</p>
+        known noise level, with no hand-tuning. Drag λ, or let FEMMI choose it.</p>
 
         <div class="controls">
             <div style="display:flex; gap:10px; justify-content:center; margin-bottom:12px; flex-wrap:wrap;">
-                <button id="auto-btn" style="width:210px;">⚙️ Auto λ (Morozov)</button>
-                <button id="noise-btn" style="width:150px;">🎲 New noise</button>
+                <button id="auto-btn" style="width:210px;">Auto λ (Morozov)</button>
+                <button id="noise-btn" style="width:150px;">New noise</button>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; max-width:520px; margin:0 auto;">
                 <label style="display:flex; flex-direction:column;">
-                    log₁₀ λ: <span id="lam-val" style="font-weight:bold;">-3.0</span>
+                    log10 λ: <span id="lam-val" style="font-weight:bold;">-3.0</span>
                     <input type="range" id="lam-slider" min="-7" max="1" step="0.1" value="-3" style="width:100%;" />
                 </label>
                 <label style="display:flex; flex-direction:column;">
@@ -45,7 +45,7 @@
         </div>
 
         <div style="margin-top:12px; padding:10px; background:#f0f0f0; color:#000; border-radius:5px;">
-            <strong>Status:</strong> <span id="status-label">—</span><br>
+            <strong>Status:</strong> <span id="status-label">-</span><br>
             <span id="note-label">Left: true mass (grey), noisy data (light), reconstruction (blue).
             Right: the residual D(λ) crossing the noise floor (dashed) marks the Morozov choice.</span>
         </div>
@@ -68,7 +68,7 @@
     const sigmas = [];
     for (let k = 0; k < n; k++) sigmas.push(Math.exp(-((k * 0.16) ** 2) / 2) + 1e-6);
 
-    // DCT-II and its inverse (DCT-III), O(n^2) — plenty fast for n = 64
+    // DCT-II and its inverse (DCT-III), O(n^2) - plenty fast for n = 64
     function dct(x) {
         const X = new Float64Array(n);
         for (let k = 0; k < n; k++) {
@@ -228,7 +228,7 @@
         discCtx.beginPath(); discCtx.arc(cx, fy(discrepancy(curLam)), 5, 0, 2 * Math.PI); discCtx.fill();
 
         discCtx.fillStyle = '#666'; discCtx.textAlign = 'center';
-        discCtx.fillText('log₁₀ λ  (under-reg ← → over-reg)', W / 2, H - 8);
+        discCtx.fillText('log10 λ  (left: under-regularized, right: over-regularized)', W / 2, H - 8);
     }
 
     function update() {
@@ -244,7 +244,7 @@
         const near = Math.abs(Math.log10(lam) - Math.log10(mLam)) < 0.2;
         statusLabel.textContent =
             `λ = ${lam.toExponential(1)} · reconstruction error ${rel.toFixed(0)}% · `
-            + (near ? 'at the Morozov optimum ✓' : `Morozov λ ≈ ${mLam.toExponential(1)}`);
+            + (near ? 'at the Morozov optimum' : `Morozov λ ≈ ${mLam.toExponential(1)}`);
     }
 
     lamSlider.addEventListener('input', () => {
@@ -267,5 +267,4 @@
 
     regenNoise();
     update();
-    console.log('FEMMI Morozov demo loaded!');
 })();

@@ -4,14 +4,14 @@
 (function() {
     const container = document.currentScript.previousElementSibling;
     if (!container) {
-        console.error('Code container not found!');
+        console.error('demo container not found');
         return;
     }
     
     // Create the HTML structure
     container.innerHTML = `
         <h3>Your Name in Orthogonal Polynomials</h3>
-        <p>Enter your name below to see it approximated by a complete set of Legendre polynomials!</p>
+        <p>Enter your name below to see it approximated by Legendre polynomials.</p>
         
         <div class="controls">
             <label>
@@ -224,7 +224,7 @@
             }
         }
         
-        progressDisplay.textContent = 'Coefficients computed!';
+        progressDisplay.textContent = 'Coefficients computed';
         
         return coeffs;
     }
@@ -337,7 +337,7 @@
         let html = `Total coefficients: ${(N+1) * (N+1)}\n`;
         html += `Showing top ${Math.min(topK, coeffList.length)} by magnitude:\n\n`;
         html += `  m   n      Coefficient a_mn\n`;
-        html += `────────────────────────────────\n`;
+        html += `--------------------------------\n`;
         
         for (let i = 0; i < Math.min(topK, coeffList.length); i++) {
             const c = coeffList[i];
@@ -361,7 +361,7 @@
     function computeBasis() {
         const name = nameInput.value.trim().toUpperCase();
         if (!name) {
-            alert('Please enter a name!');
+            alert('Please enter a name');
             return;
         }
         
@@ -430,5 +430,4 @@
     // Initial computation
     computeBasis();
     
-    console.log('Orthogonal polynomial approximator loaded successfully!');
 })();

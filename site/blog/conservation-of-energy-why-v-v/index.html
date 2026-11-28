@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conservation of Energy: Why Δ(v²) ≠ (Δv)² — Adam Field</title>
-<meta name="description" content="A rigorous demonstration of a common misconception in applying conservation of energy to moving particles.">
+<title>Conservation of Energy: Why Δ(v²) ≠ (Δv)² | Adam Field</title>
+<meta name="description" content="A common mistake when applying conservation of energy to a moving particle, and why it gives the wrong answer.">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/favicon.ico">
-<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field — Blog">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Adam Field: Blog">
 </head>
 <body>
 <header>
@@ -20,7 +20,7 @@
 <p class="byline"><time datetime="2025-11-17">November 17, 2025</time></p>
 
 <h2 id="the-problem">The Problem</h2>
-<p>Consider an electron moving from point A with initial speed v₀ to point B in an electric field created by two point charges (+Q and -q) placed at opposite corners of a rectangle with dimensions l (height) × 2l (width):</p>
+<p>Consider an electron moving from point A with initial speed v<sub>0</sub> to point B in an electric field created by two point charges (+Q and -q) placed at opposite corners of a rectangle with dimensions l (height) × 2l (width):</p>
 <figure>
 <img src="energy-conservation-setup.jpg" alt="Physical Setup">
 <figcaption aria-hidden="true">Physical Setup</figcaption>
@@ -32,7 +32,7 @@
 <li>Point A is at (0, l) - top-left (electron starts here)</li>
 <li>Point B is at (2l, 0) - bottom-right (electron ends here)</li>
 </ul>
-<p><strong>Question:</strong> What is the electron’s speed when it reaches point B?</p>
+<p><strong>Question:</strong> What is the electron's speed when it reaches point B?</p>
 <h2 id="solution-using-conservation-of-energy">Solution Using Conservation of Energy</h2>
 <p>Energy conservation states that the total mechanical energy remains constant:</p>
 <p>$ U_A + K_A = U_B + K_B $</p>
@@ -84,7 +84,7 @@
 <p>$ Delta K limits(=)^? 1/2 m_e (v_B - v_A)^2 = 1/2 m_e dot (Delta v)^2 $</p>
 <p>For these to be equal, we would need:</p>
 <p>$ v_B^2 - v_A^2 = (v_B - v_A)^2 $</p>
-<p>Let’s expand both sides:</p>
+<p>Expanding both sides:</p>
 <p><strong>Left side (correct):</strong> $ v_B^2 - v_A^2 = (v_B - v_A)(v_B + v_A) $</p>
 <p><strong>Right side (incorrect):</strong> $ (v_B - v_A)^2 = v_B^2 - 2 v_A v_B + v_A^2 $</p>
 <p>Setting them equal:</p>
@@ -93,17 +93,17 @@
 <p>$ v_B^2 - v_A^2 = v_B^2 - 2 v_A v_B + v_A^2 $</p>
 <p>$ 0 = - 2 v_A v_B $</p>
 <p><strong>This is only true when v_A = 0 or v_B = 0.</strong></p>
-<p>Since our electron starts with v₀ ≠ 0 and ends with some non-zero velocity, these two expressions give <strong>completely different numerical results</strong>.</p>
+<p>Since our electron starts with v<sub>0</sub> ≠ 0 and ends with some non-zero velocity, these two expressions give <strong>completely different numerical results</strong>.</p>
 <h2 id="interactive-demonstration">Interactive Demonstration</h2>
 <p>The simulation below demonstrates this difference quantitatively. It shows both methods side-by-side with the same initial conditions, so you can see that they predict different final velocities.</p>
 <div class="demo" data-src="energy-conservation-demo.js"></div>
-<p>Adjust the sliders to explore different scenarios. You’ll see that except when the initial velocity is zero, the two methods <strong>always disagree</strong>.</p>
+<p>Adjust the sliders to explore different scenarios. You'll see that except when the initial velocity is zero, the two methods <strong>always disagree</strong>.</p>
 <h2 id="conclusion">Conclusion</h2>
 <p>The correct change in kinetic energy is:</p>
 <p>$ Delta K = 1/2 m_e (v_B^2 - v_A^2) = 1/2 m_e dot.op Delta(v^2) $</p>
 <p>NOT:</p>
 <p>$ Delta K != 1/2 m_e (v_B - v_A)^2 = 1/2 m_e dot.op (Delta v)^2 $</p>
-<p>The distinction between <strong>Δ(v²)</strong> and <strong>(Δv)²</strong> is not mathematical pedantry—it leads to quantitatively different predictions. The simulation above proves this beyond doubt: the two methods give different numerical answers for the same physical situation.</p>
+<p>The distinction between <strong>Δ(v²)</strong> and <strong>(Δv)²</strong> matters: the two give different predictions. In the simulation above, the two methods give different numbers for the same situation.</p>
 <p>This is a fundamental principle that applies to all applications of conservation of energy in mechanics.</p>
 <h2 id="references">References</h2>
 <ol type="1">
@@ -117,7 +117,7 @@
 </article>
 </main>
 <footer>
-<p><a href="/">Adam Field</a> · <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> · <a href="/feed.xml">RSS</a></p>
+<p><a href="/">Adam Field</a> | <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> | <a href="/feed.xml">RSS</a></p>
 </footer>
 </body>
 </html>

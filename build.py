@@ -67,7 +67,7 @@ def typst(*args, cwd):
     return run.returncode, run.stdout, run.stderr
 
 
-# ── Math ─────────────────────────────────────────────────────────────────────
+# -- Math ---------------------------------------------------------------------
 
 def text_spans(page):
     """(start, end) of each run of text outside tags and NOT_TEXT regions."""
@@ -221,7 +221,7 @@ def build_math(pages):
     print(f'math: {len(equations)} equation(s)')
 
 
-# ── Pages ────────────────────────────────────────────────────────────────────
+# -- Pages --------------------------------------------------------------------
 
 DEMO_LOADER = '''<script>
 // Fetch each demo's script only once it is within about a screen of view.
@@ -278,7 +278,7 @@ def posts(pages):
             continue
         out.append({
             'url': f'/blog/{rel.parts[1]}/',
-            'title': meta(text, r'<title>(.*?)</title>').rsplit(' — ', 1)[0],
+            'title': meta(text, r'<title>(.*?)</title>').rsplit(' | ', 1)[0],
             'date': meta(text, r'<time datetime="([\d-]+)"'),
             'description': meta(text, r'<meta name="description" content="(.*?)">'),
         })
@@ -299,7 +299,7 @@ def write_feed(items, out):
     (out / 'feed.xml').write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
-  <title>Adam Field — Blog</title>
+  <title>Adam Field: Blog</title>
   <link>{SITE_URL}/blog/</link>
   <description>Physics and mathematics notes by Adam Field.</description>
   <language>en-us</language>{entries}
@@ -335,7 +335,7 @@ def check_links(pages, items, out):
         raise BuildError('\n'.join(broken))
 
 
-# ── Releases ─────────────────────────────────────────────────────────────────
+# -- Releases -----------------------------------------------------------------
 
 def publish(release):
     """Point public at `release` with one atomic rename. Keeps the release that

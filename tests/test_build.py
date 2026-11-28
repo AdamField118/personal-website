@@ -90,7 +90,7 @@ class Site(unittest.TestCase):
                                                      extra='<time datetime="2026-01-01">x</time>'))
 
     def page(self, body, title='Home', extra=''):
-        return (f'<!doctype html><html><head><title>{title} — Adam Field</title>'
+        return (f'<!doctype html><html><head><title>{title} | Adam Field</title>'
                 f'<meta name="description" content="d"><link rel="stylesheet" href="/style.css">'
                 f'</head><body>{extra}{body}</body></html>')
 
