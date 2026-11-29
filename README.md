@@ -75,7 +75,9 @@ only one build can run at a time.
    and copy the `typst` binary to `/usr/local/bin/`. Or: `cargo install --locked typst-cli`.
 2. Clone this repo and run `./deploy.sh`.
 3. Install `deploy/nginx.conf` (instructions at its top), with `root` pointing
-   at this repo's `public`.
+   at this repo's `public`, and remove any older adamfield.org configs from
+   `/etc/nginx/sites-enabled/`: the first server block that matches a hostname
+   on port 8080 wins, so an old one would keep serving the old folder.
 
 After that, publishing is `./deploy.sh`. The previous release stays in
 `releases/`; to roll back, `ln -sfn releases/<previous-id> public`.
@@ -86,9 +88,9 @@ Upgrading from the old site with its FastAPI backend: back up `server/data/`
 
 ## Cloudflare
 
-- If Cloudflare reaches the Pi through a tunnel (`cloudflared`), point it at
-  `http://localhost:80`. Otherwise use SSL mode **Full (strict)** with an
-  origin certificate.
+- Cloudflare reaches the Pi through a tunnel (`cloudflared`). Its ingress rules
+  in `/etc/cloudflared/config.yml` send each adamfield.org hostname to
+  `http://localhost:8080`, which is where nginx listens.
 - **Caching → Browser Cache TTL: Respect Existing Headers.** nginx already sets
   the right lifetimes: HTML revalidates on every visit; CSS and JS are cached
   for a year (the build adds `?v=<hash>` to their URLs, so changes still show
