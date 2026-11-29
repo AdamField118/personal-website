@@ -245,17 +245,6 @@ body > footer a { color: inherit; }
 .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding: 0; margin: 0.5rem 0 0; list-style: none; }
 .home .content > p:first-child { margin-top: 1.5rem; }
 
-<<<<<<< HEAD
-@media (min-width: 48em) {
-  .profile { grid-template-columns: 22% 1fr; grid-template-areas: "photo who" "photo links"; column-gap: 4%; margin-top: 2.5rem; }
-}
-@media (min-width: 64em) {
-  .home { display: grid; grid-template-columns: 24% minmax(0, 1fr); column-gap: 6%; align-items: start; }
-  .profile { position: sticky; top: 2rem; grid-template-columns: 1fr; grid-template-areas: "photo" "who" "links"; row-gap: 1rem; }
-  .profile .links { flex-direction: column; gap: 0.35rem; }
-  .home .content { max-width: 82ch; }
-  .home .content > p:first-child { margin-top: 2.5rem; }
-=======
 /* Contact links on the About page as a row of icons */
 .links.icons { gap: 0.5rem 1.1rem; align-items: center; margin-top: 0.75rem; }
 .links.icons a { display: flex; align-items: center; justify-content: center; min-width: 2rem; height: 2rem; color: var(--fg); text-decoration: none; }
@@ -265,7 +254,7 @@ body > footer a { color: inherit; }
 
 @media (min-width: 48em) {
   .profile { grid-template-columns: 22% 1fr; grid-template-areas: "photo who" "photo links"; column-gap: 4%; margin-top: 2.5rem; }
->>>>>>> temp_import
+
 }
 @media (min-width: 64em) {
   .home { display: grid; grid-template-columns: 24% minmax(0, 1fr); column-gap: 6%; align-items: start; }
