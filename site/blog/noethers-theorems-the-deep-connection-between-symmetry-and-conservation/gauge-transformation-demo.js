@@ -59,7 +59,7 @@
             </div>
         </div>
         
-        <div style="margin: 15px 0; padding: 12px; background: #e3f2fd; color: #000; border-radius: 5px; border-left: 4px solid #2196F3;">
+        <div style="margin: 15px 0; padding: 12px; background: color-mix(in srgb, #2196f3 14%, transparent); color: var(--fg); border-radius: 5px; border-left: 4px solid #2196F3;">
             <strong>Gauge Transformation Rules:</strong><br>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; font-family: 'Courier New', monospace;">
                 <div>
@@ -95,9 +95,9 @@
             </div>
             
             <div>
-                <h4 style="margin: 0 0 10px 0; text-align: center; color: #000;">Gauge Function χ</h4>
+                <h4 style="margin: 0 0 10px 0; text-align: center; color: var(--fg);">Gauge Function χ</h4>
                 <canvas id="chi-canvas" width="300" height="300" style="border: 2px solid #666; width: 100%; display: block; background: white;"></canvas>
-                <div style="text-align: center; margin-top: 5px; font-size: 0.85rem; color: #666;">
+                <div style="text-align: center; margin-top: 5px; font-size: 0.85rem; color: var(--muted);">
                     Current: <span id="chi-display" style="font-weight: bold;">χ = 0</span>
                 </div>
             </div>
@@ -121,7 +121,7 @@
             </div>
         </div>
         
-        <div style="margin-top: 15px; padding: 10px; background: #fff3e0; color: #000; border-radius: 5px; border-left: 4px solid #ff9800;">
+        <div style="margin-top: 15px; padding: 10px; background: color-mix(in srgb, #ff9800 14%, transparent); color: var(--fg); border-radius: 5px; border-left: 4px solid #ff9800;">
             <strong>What you're seeing:</strong> The top panels show how much the potentials <em>change</em> when you apply a gauge transformation. 
             The bottom panels show the physical E and B fields, which do not change with the choice of gauge. That is what gauge invariance means.
             The middle panel shows the gauge function χ you've chosen.

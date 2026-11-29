@@ -40,7 +40,7 @@
         
         <div style="margin-top: 20px;">
             <h4>Your Complete Set of Orthogonal Polynomials</h4>
-            <p style="font-size: 0.9rem; color: #666;">
+            <p style="font-size: 0.9rem; color: var(--muted);">
                 These coefficients a<sub>mn</sub> represent how much of each basis function P<sub>m</sub>(x)P<sub>n</sub>(y) 
                 is needed to reconstruct your name. Showing top 20 by magnitude:
             </p>
@@ -49,7 +49,7 @@
             </div>
         </div>
         
-        <div id="progress-display" style="margin-top: 15px; font-style: italic; color: #666;"></div>
+        <div id="progress-display" style="margin-top: 15px; font-style: italic; color: var(--muted);"></div>
     `;
     
     // Get DOM elements

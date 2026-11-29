@@ -14,9 +14,9 @@
         
         <div class="controls">
             <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 15px; flex-wrap: wrap;">
-                <button id="reconstruct-btn" style="width: 140px;">Reconstruct</button>
-                <button id="clear-btn" style="width: 140px;">Clear</button>
-                <button id="add-noise-btn" style="width: 140px;">Add Noise</button>
+                <button id="reconstruct-btn" style="">Reconstruct</button>
+                <button id="clear-btn" style="">Clear</button>
+                <button id="add-noise-btn" style="">Add Noise</button>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
                 <label style="display: flex; flex-direction: column;">
@@ -41,7 +41,7 @@
             </div>
         </div>
         
-        <div style="margin-top: 15px; padding: 10px; background: #f0f0f0; color: #000; border-radius: 5px;">
+        <div style="margin-top: 15px; padding: 10px; background: var(--surface); color: var(--fg); border-radius: 5px;">
             <strong>Instructions:</strong><br>
             - Click on the left canvas to place masses<br>
             - Click "Reconstruct" to invert the shear field<br>

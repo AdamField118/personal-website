@@ -24,19 +24,19 @@
                     <button id="pos-space-btn" style="padding: 10px 20px; cursor: pointer; background: #00458b; color: white; border: none; border-radius: 4px;">Position Space</button>
                 </div>
                 <div>
-                    <button id="mom-space-btn" style="padding: 10px 20px; cursor: pointer; background: #ccc; color: #333; border: none; border-radius: 4px;">Momentum Space</button>
+                    <button id="mom-space-btn" style="padding: 10px 20px; cursor: pointer; background: var(--rule); color: var(--fg); border: none; border-radius: 4px;">Momentum Space</button>
                 </div>
             </div>
             
             <canvas id="propagator-canvas" width="800" height="500" style="border: 1px solid #ddd; width: 100%; max-width: 800px; display: block; margin: 20px auto; background: white;"></canvas>
             
-            <div id="info-box" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px; color: #000;">
+            <div id="info-box" style="margin-top: 15px; padding: 15px; background: var(--surface); border-radius: 5px; color: var(--fg);">
                 <strong>Position Space:</strong> Real part of Δ_F(r, t=0) vs. distance r<br>
                 <strong>Key feature:</strong> The propagator oscillates with wavelength λ = 2π/m and decays exponentially at large distances.
                 The Compton wavelength λ_C = 1/m sets the characteristic scale.
             </div>
             
-            <div style="margin-top: 15px; padding: 10px; background: #f9f9f9; border-left: 4px solid #00458b; color: #000;">
+            <div style="margin-top: 15px; padding: 10px; background: var(--bg); border-left: 4px solid var(--accent); color: var(--fg);">
                 <strong>Physical interpretation:</strong><br>
                 <strong>Position space:</strong> Amplitude decreases exponentially beyond r ∼ 1/m (Compton wavelength). 
                 Massive particles have finite-range propagation.<br>

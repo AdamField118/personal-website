@@ -20,8 +20,8 @@
 
         <div class="controls">
             <div style="display:flex; gap:10px; justify-content:center; margin-bottom:12px; flex-wrap:wrap;">
-                <button id="dirichlet-btn" class="active" style="width:190px;">Dirichlet ψ=0 (truncated)</button>
-                <button id="bem-btn" style="width:190px;">Ideal exterior (reference)</button>
+                <button id="dirichlet-btn" class="active" style="">Dirichlet ψ=0 (truncated)</button>
+                <button id="bem-btn" style="">Ideal exterior (reference)</button>
             </div>
             <label style="display:flex; flex-direction:column; max-width:420px; margin:0 auto;">
                 Box half-size L: <span id="box-val" style="font-weight:bold;">2.5</span>
@@ -33,7 +33,7 @@
             <canvas id="err-canvas" width="360" height="360" style="border:1px solid #ddd; width:100%; max-width:360px; background:white;"></canvas>
         </div>
 
-        <div style="margin-top:12px; padding:10px; background:#f0f0f0; color:#000; border-radius:5px;">
+        <div style="margin-top:12px; padding:10px; background: var(--surface); color: var(--fg); border-radius:5px;">
             <strong>Mode:</strong> <span id="mode-label">Dirichlet ψ=0</span>  | 
             <strong>Interior contamination:</strong> <span id="cont-label">-</span><br>
             <span id="note-label">Blue/red is the boundary-induced error in ψ. The dashed circle marks the lens.</span>

@@ -1,4 +1,10 @@
-/* The whole site's styling. System fonts, one column, light/dark automatic. */
+/* The whole site's styling. System fonts, light/dark automatic.
+
+   Layout is fluid: the page is a percentage of the window, and the root font
+   size steps up at each breakpoint, so everything sized in rem grows with the
+   screen. Breakpoints: 30em (large phones), 48em (tablets), 64em (laptops),
+   80em (desktops), 100em (large monitors). Prose keeps a readable line length
+   (in ch) however wide the window gets. */
 
 :root {
   color-scheme: light dark;
@@ -7,6 +13,7 @@
   --bg: #fff;
   --rule: #e2e4e7;
   --accent: #00458b;
+  --surface: #f4f5f7;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -16,22 +23,36 @@
     --bg: #16181b;
     --rule: #33373c;
     --accent: #7db3f0;
+    --surface: #202327;
   }
 }
 
 * { box-sizing: border-box; }
 
+html { font-size: 100%; }
+@media (min-width: 48em)  { html { font-size: 106.25%; } }
+@media (min-width: 80em)  { html { font-size: 112.5%; } }
+@media (min-width: 100em) { html { font-size: 118.75%; } }
+
 body {
-  max-width: 46rem;
+  width: 92%;
+  max-width: 120rem;
   margin: 0 auto;
-  padding: 0 1.25rem;
   font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   color: var(--fg);
   background: var(--bg);
   overflow-wrap: break-word;
 }
 
-body.wide { max-width: 72rem; }
+@media (min-width: 30em)  { body { width: 90%; } }
+@media (min-width: 64em)  { body { width: 88%; } }
+@media (min-width: 80em)  { body { width: 85%; } }
+@media (min-width: 100em) { body { width: 80%; } }
+
+/* Running text: a comfortable measure, centred in the page */
+article, .prose, .notes { max-width: 78ch; margin-inline: auto; }
+main > p { max-width: 78ch; }
+.notes { margin-inline: 0; }
 
 a { color: var(--accent); text-underline-offset: 0.15em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -87,20 +108,29 @@ body > footer a { color: inherit; }
 
 /* Home */
 
-/* name and affiliation first, then the portrait beside them; the text below */
-.intro { display: grid; grid-template-columns: 1fr 11rem; grid-template-areas: "head photo" "body photo";
-         column-gap: 2rem; align-items: start; margin-top: 2.5rem; }
-.intro .head { grid-area: head; }
-.intro .body { grid-area: body; }
-.intro img { grid-area: photo; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; margin-top: 0.4rem; }
-.intro h1 { margin: 0; }
-.affiliation { margin: 0.25rem 0 1rem; color: var(--muted); }
-.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding: 0; list-style: none; }
+/* Phones: name and affiliation with a small portrait beside them, links under.
+   Tablets: a larger portrait to the left of the name.
+   Laptops and up: a sticky profile column beside the content, like an
+   academic CV page. */
+.profile { display: grid; grid-template-columns: 1fr 26%; grid-template-areas: "who photo" "links links";
+           column-gap: 5%; align-items: center; margin-top: 1.5rem; }
+.profile img { grid-area: photo; display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.profile .who { grid-area: who; }
+.profile .links { grid-area: links; }
+.profile h1 { margin: 0; }
+.affiliation { margin: 0.25rem 0 0.75rem; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding: 0; margin: 0.5rem 0 0; list-style: none; }
+.home .content > p:first-child { margin-top: 1.5rem; }
 
-@media (max-width: 40rem) {
-  /* on phones the portrait shrinks to sit beside the name, so research is reached sooner */
-  .intro { grid-template-columns: 1fr 5.5rem; grid-template-areas: "head photo" "body body"; column-gap: 1rem; margin-top: 1.5rem; }
-  .intro img { margin-top: 0; }
+@media (min-width: 48em) {
+  .profile { grid-template-columns: 22% 1fr; grid-template-areas: "photo who" "photo links"; column-gap: 4%; margin-top: 2.5rem; }
+}
+@media (min-width: 64em) {
+  .home { display: grid; grid-template-columns: 24% minmax(0, 1fr); column-gap: 6%; align-items: start; }
+  .profile { position: sticky; top: 2rem; grid-template-columns: 1fr; grid-template-areas: "photo" "who" "links"; row-gap: 1rem; }
+  .profile .links { flex-direction: column; gap: 0.35rem; }
+  .home .content { max-width: 82ch; }
+  .home .content > p:first-child { margin-top: 2.5rem; }
 }
 
 /* One line tying the research projects together */
@@ -141,33 +171,41 @@ svg.math { overflow: visible; fill: currentColor; }
 svg.math.display { display: block; margin: 1rem auto; max-width: 100%; height: auto; }
 .math-glyphs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-/* Interactive demos in posts: always a light panel, whatever the page theme */
+/* Interactive demos in posts. They follow the page theme: their HTML uses
+   the variables above, and their canvases, drawn dark-on-white, are inverted
+   in dark mode (hue-rotate keeps red red and blue blue). Canvases that are
+   already dark, or that show images, opt out with class="keep". */
 
 .demo {
-  color-scheme: light;
   margin: 2rem 0;
-  padding: 1rem;
-  overflow-x: auto;
-  color: #1d1f21;
-  background: #fafbfc;
-  border: 1px solid #e2e4e7;
+  padding: 4%;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--rule);
   border-radius: 8px;
 }
-.demo h3 { margin-top: 0; color: #00458b; }
-.demo canvas { display: block; margin: 1rem auto; border: 1px solid #e2e4e7; background: #fff; }
+@media (min-width: 48em) { .demo { padding: 1rem 1.25rem; } }
+.demo h3, .demo h4 { margin-top: 0; color: var(--accent); }
+.demo canvas { display: block; max-width: 100%; height: auto; margin: 1rem auto; border: 1px solid var(--rule); background: #fff; }
 .demo .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 1rem 0; }
+.demo [style*="display: flex"], .demo [style*="display:flex"] { flex-wrap: wrap; }
 .demo button { font: inherit; padding: 0.4rem 0.9rem; border: 0; border-radius: 5px; color: #fff; background: #00458b; cursor: pointer; }
-.demo button:hover { background: #003366; }
+.demo button:hover { filter: brightness(1.15); }
 .demo input, .demo select { font: inherit; max-width: 100%; }
-.demo .output { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; padding: 0.75rem; background: #fff; border: 1px solid #e2e4e7; border-radius: 4px; }
-@media (max-width: 40rem) {
+.demo select, .demo input[type="number"], .demo input[type="text"] { color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; }
+.demo input[type="range"] { accent-color: var(--accent); }
+.demo .output { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; padding: 0.75rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; }
+@media (prefers-color-scheme: dark) {
+  .demo canvas:not(.keep) { filter: invert(0.9) hue-rotate(180deg); }
+}
+@media (max-width: 48em) {
   /* demos lay themselves out with inline grids; stack them on phones */
   .demo [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
 }
 
 /* Simulations */
 
-.sim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.5rem; padding: 0; list-style: none; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(13rem, 22%), 1fr)); gap: 1.5rem 2%; padding: 0; list-style: none; }
 .sim-grid a { display: block; color: inherit; text-decoration: none; }
 .sim-grid img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--rule); border-radius: 6px; }
 .sim-grid .title { display: block; margin-top: 0.5rem; font-weight: 600; color: var(--accent); }
@@ -175,7 +213,7 @@ svg.math.display { display: block; margin: 1rem auto; max-width: 100%; height: a
 
 /* A simulation (built by sims/kit.js): canvases on the left, panel on the right;
    on narrow screens the canvases come first and the panel follows. */
-.sim { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.5rem; align-items: start; margin: 1.5rem 0 2.5rem; }
+.sim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 26%); gap: 1.5rem 3%; align-items: start; margin: 1.5rem 0 2.5rem; }
 .sim-stage { display: grid; gap: 1rem; min-width: 0; }
 .sim-stage figure { margin: 0; text-align: left; }
 .sim-stage canvas { display: block; width: 100%; border: 1px solid var(--rule); border-radius: 6px; touch-action: none; }
@@ -195,5 +233,4 @@ svg.math.display { display: block; margin: 1rem auto; max-width: 100%; height: a
 .sim-readouts:empty { display: none; }
 .sim-readouts dt { color: var(--muted); }
 .sim-readouts dd { margin: 0; text-align: right; }
-@media (max-width: 50rem) { .sim { grid-template-columns: 1fr; } }
-.notes { max-width: 46rem; }
+@media (max-width: 48em) { .sim { grid-template-columns: 1fr; } }

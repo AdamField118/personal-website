@@ -27,7 +27,7 @@
                        style="width:100%;max-width:440px;" />
             </label>
         </div>
-        <canvas id="ld-cv" width="700" height="380"
+        <canvas class="keep" id="ld-cv" width="700" height="380"
             style="width:100%;max-width:700px;display:block;border-radius:6px;">
         </canvas>
     `;

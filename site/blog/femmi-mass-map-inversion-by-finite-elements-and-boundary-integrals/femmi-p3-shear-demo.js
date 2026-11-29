@@ -18,9 +18,9 @@
 
         <div class="controls">
             <div style="display:flex; gap:10px; justify-content:center; margin-bottom:12px; flex-wrap:wrap;">
-                <button id="p1-btn" style="width:130px;">P1 (linear)</button>
-                <button id="p2-btn" style="width:130px;">P2 (quadratic)</button>
-                <button id="p3-btn" class="active" style="width:130px;">P3 (cubic)</button>
+                <button id="p1-btn" style="">P1 (linear)</button>
+                <button id="p2-btn" style="">P2 (quadratic)</button>
+                <button id="p3-btn" class="active" style="">P3 (cubic)</button>
             </div>
             <label style="display:flex; flex-direction:column; max-width:420px; margin:0 auto;">
                 Mesh elements: <span id="nel-val" style="font-weight:bold;">5</span>
@@ -39,7 +39,7 @@
             </div>
         </div>
 
-        <div style="margin-top:12px; padding:10px; background:#f0f0f0; color:#000; border-radius:5px;">
+        <div style="margin-top:12px; padding:10px; background: var(--surface); color: var(--fg); border-radius:5px;">
             <strong>Element order:</strong> <span id="order-label">P3 (cubic)</span>  | 
             <strong>Shear L² error:</strong> <span id="err-label">-</span><br>
             <span id="note-label"></span>

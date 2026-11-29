@@ -18,8 +18,8 @@
 
         <div class="controls">
             <div style="display:flex; gap:10px; justify-content:center; margin-bottom:12px; flex-wrap:wrap;">
-                <button id="auto-btn" style="width:210px;">Auto λ (Morozov)</button>
-                <button id="noise-btn" style="width:150px;">New noise</button>
+                <button id="auto-btn" style="">Auto λ (Morozov)</button>
+                <button id="noise-btn" style="">New noise</button>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; max-width:520px; margin:0 auto;">
                 <label style="display:flex; flex-direction:column;">
@@ -44,7 +44,7 @@
             </div>
         </div>
 
-        <div style="margin-top:12px; padding:10px; background:#f0f0f0; color:#000; border-radius:5px;">
+        <div style="margin-top:12px; padding:10px; background: var(--surface); color: var(--fg); border-radius:5px;">
             <strong>Status:</strong> <span id="status-label">-</span><br>
             <span id="note-label">Left: true mass (grey), noisy data (light), reconstruction (blue).
             Right: the residual D(λ) crossing the noise floor (dashed) marks the Morozov choice.</span>

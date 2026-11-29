@@ -59,20 +59,20 @@
             </div>
             
             <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
-                <button id="play-btn" style="width: 120px;">Play</button>
-                <button id="pause-btn" style="width: 120px;">Pause</button>
-                <button id="reset-btn" style="width: 120px;">Reset</button>
+                <button id="play-btn" style="">Play</button>
+                <button id="pause-btn" style="">Pause</button>
+                <button id="reset-btn" style="">Reset</button>
             </div>
         </div>
         
         <canvas id="wave-canvas" width="600" height="600" style="border: 1px solid #ddd; width: 100%; display: block; margin-top: 20px; background: white;"></canvas>
         
-        <div style="margin-top: 15px; padding: 10px; background: #f0f0f0; color: #000; border-radius: 5px;">
-            <strong>Visualization:</strong> Color represents displacement (blue = negative, white = zero, red = positive)<br>
+        <div style="margin-top: 15px; padding: 10px; background: var(--surface); color: var(--fg); border-radius: 5px;">
+            <strong>Visualization:</strong> Color represents displacement (blue = negative, red = positive)<br>
             <strong>Current Mode Energy Distribution:</strong> <span id="mode-info">Loading...</span>
         </div>
         
-        <div id="frequency-display" style="margin-top: 10px; padding: 10px; background: #e6f2ff; color: #000; border-radius: 5px;">
+        <div id="frequency-display" style="margin-top: 10px; padding: 10px; background: color-mix(in srgb, #2196f3 14%, transparent); color: var(--fg); border-radius: 5px;">
             <strong>Fundamental Frequency:</strong> <span id="omega-11">--</span> rad/s<br>
             <strong>Active Modes:</strong> <span id="active-modes">--</span>
         </div>

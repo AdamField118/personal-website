@@ -27,15 +27,15 @@
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:700px;margin:0 auto;">
             <div>
-                <div style="font-size:0.85rem;color:#aaa;text-align:center;margin-bottom:6px;">
+                <div style="font-size:0.85rem;color: var(--muted);text-align:center;margin-bottom:6px;">
                     Single exposure</div>
-                <canvas id="ca-single" width="${W}" height="${W}"
+                <canvas class="keep" id="ca-single" width="${W}" height="${W}"
                     style="width:100%;display:block;border-radius:5px;"></canvas>
             </div>
             <div>
-                <div style="font-size:0.85rem;color:#aaa;text-align:center;margin-bottom:6px;">
+                <div style="font-size:0.85rem;color: var(--muted);text-align:center;margin-bottom:6px;">
                     Co-add (<span id="ca-nl">1</span> frames)</div>
-                <canvas id="ca-stack" width="${W}" height="${W}"
+                <canvas class="keep" id="ca-stack" width="${W}" height="${W}"
                     style="width:100%;display:block;border-radius:5px;"></canvas>
             </div>
         </div>

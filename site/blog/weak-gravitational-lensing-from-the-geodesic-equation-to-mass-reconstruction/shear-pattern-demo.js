@@ -18,7 +18,7 @@
             </label>
         </div>
 
-        <canvas id="sp-cv" width="${SZ}" height="${SZ}"
+        <canvas class="keep" id="sp-cv" width="${SZ}" height="${SZ}"
             style="width:100%;max-width:${SZ}px;display:block;
                    border-radius:6px;margin:0 auto;">
         </canvas>

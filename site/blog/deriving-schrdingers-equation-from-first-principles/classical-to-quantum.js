@@ -34,21 +34,21 @@
             </div>
             
             <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
-                <button id="play-btn" style="width: 120px;">Play</button>
-                <button id="pause-btn" style="width: 120px;">Pause</button>
-                <button id="reset-btn" style="width: 120px;">Reset</button>
+                <button id="play-btn" style="">Play</button>
+                <button id="pause-btn" style="">Pause</button>
+                <button id="reset-btn" style="">Reset</button>
             </div>
         </div>
         
         <canvas id="quantum-canvas" width="800" height="400" style="border: 1px solid #ddd; width: 100%; max-width: 800px; display: block; margin: 20px auto; background: white;"></canvas>
         
-        <div style="margin-top: 15px; padding: 10px; background: #f0f0f0; color: #000; border-radius: 5px;">
+        <div style="margin-top: 15px; padding: 10px; background: var(--surface); color: var(--fg); border-radius: 5px;">
             <strong>Probability Distribution:</strong> <span id="prob-type">Quantum wave packet</span><br>
             <strong>Position Uncertainty (Δx):</strong> <span id="delta-x">--</span><br>
             <strong>Momentum Uncertainty (Δp):</strong> <span id="delta-p">--</span><br>
             <strong>Uncertainty Product (ΔxΔp):</strong> <span id="uncertainty-product">--</span><br>
             <strong>Heisenberg Limit (ℏ/2):</strong> <span id="heisenberg-limit">--</span><br><br>
-            <span style="color: #00458b; font-weight: bold;">Note:</span> As ℏ goes to 0, the wave packet approaches a classical point particle (delta function). The uncertainty principle ΔxΔp ≥ ℏ/2 is always satisfied.
+            <span style="color: var(--accent); font-weight: bold;">Note:</span> As ℏ goes to 0, the wave packet approaches a classical point particle (delta function). The uncertainty principle ΔxΔp ≥ ℏ/2 is always satisfied.
         </div>
     `;
     

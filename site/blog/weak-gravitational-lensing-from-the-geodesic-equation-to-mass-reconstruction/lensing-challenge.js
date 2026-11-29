@@ -14,10 +14,10 @@
         
         <div class="controls">
             <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 15px; flex-wrap: wrap;">
-                <button id="measure-btn" style="width: 160px;">Measure Shear</button>
-                <button id="reconstruct-btn" style="width: 160px;">Reconstruct</button>
-                <button id="check-btn" style="width: 160px;">Check answer</button>
-                <button id="reset-btn" style="width: 160px;">New Challenge</button>
+                <button id="measure-btn" style="">Measure Shear</button>
+                <button id="reconstruct-btn" style="">Reconstruct</button>
+                <button id="check-btn" style="">Check answer</button>
+                <button id="reset-btn" style="">New Challenge</button>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
                 <label style="display: flex; flex-direction: column;">
@@ -33,12 +33,12 @@
         
         <canvas id="challenge-canvas" width="600" height="600" style="border: 1px solid #ddd; width: 100%; max-width: 600px; display: block; margin: 20px auto; background: white;"></canvas>
         
-        <div id="results-display" style="margin-top: 15px; padding: 15px; background: #e6f2ff; color: #000; border-radius: 5px; display: none;">
+        <div id="results-display" style="margin-top: 15px; padding: 15px; background: color-mix(in srgb, #2196f3 14%, transparent); color: var(--fg); border-radius: 5px; display: none;">
             <strong>Results:</strong><br>
             <div id="results-text"></div>
         </div>
         
-        <div style="margin-top: 15px; padding: 10px; background: #f0f0f0; color: #000; border-radius: 5px;">
+        <div style="margin-top: 15px; padding: 10px; background: var(--surface); color: var(--fg); border-radius: 5px;">
             <strong>Your Mission:</strong><br>
             1. Click "Measure Shear" to simulate observing background galaxies<br>
             2. More galaxies give better statistics but take longer.<br>

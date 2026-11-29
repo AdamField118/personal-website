@@ -51,9 +51,9 @@
             </div>
             
             <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
-                <button id="start-btn" style="width: 120px;">Start</button>
-                <button id="pause-btn" style="width: 120px;">Pause</button>
-                <button id="reset-btn" style="width: 120px;">Reset</button>
+                <button id="start-btn" style="">Start</button>
+                <button id="pause-btn" style="">Pause</button>
+                <button id="reset-btn" style="">Reset</button>
             </div>
         </div>
         
@@ -69,14 +69,14 @@
             </div>
         </div>
         
-        <div style="margin-top: 15px; padding: 10px; background: #f0f0f0; color: #000; border-radius: 5px;">
+        <div style="margin-top: 15px; padding: 10px; background: var(--surface); color: var(--fg); border-radius: 5px;">
             <strong>Current Symmetry:</strong> <span id="symmetry-info">Time translation</span><br>
             <strong>Conserved Quantity:</strong> <span id="conserved-info">Energy E</span><br>
             <strong>Conservation Status:</strong> <span id="conservation-status" style="font-weight: bold; color: #4CAF50;">Conserved</span><br>
             <strong>Relative Change:</strong> <span id="relative-change">0.00%</span>
         </div>
         
-        <div style="margin-top: 10px; padding: 10px; background: #e6f2ff; color: #000; border-radius: 5px; font-size: 0.9rem;">
+        <div style="margin-top: 10px; padding: 10px; background: color-mix(in srgb, #2196f3 14%, transparent); color: var(--fg); border-radius: 5px; font-size: 0.9rem;">
             <strong>Theory:</strong> Noether's theorem states that for each continuous symmetry of the Lagrangian, there exists a conserved quantity.
             The simulation shows this in action: when the selected symmetry is present in the potential, the corresponding quantity remains constant.
         </div>

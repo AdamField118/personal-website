@@ -33,13 +33,13 @@
         </div>
         
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
-            <div style="border: 2px solid #00458b; border-radius: 8px; padding: 15px;">
-                <h4 style="margin-top: 0; color: #00458b; text-align: center;">Correct Method</h4>
+            <div style="border: 2px solid var(--accent); border-radius: 8px; padding: 15px;">
+                <h4 style="margin-top: 0; color: var(--accent); text-align: center;">Correct Method</h4>
                 <p style="font-size: 0.9rem; text-align: center; font-style: italic;">
                     Δ(v²) = v²_B - v²_A
                 </p>
                 <canvas id="canvas-correct" width="350" height="250" style="border: 1px solid #ccc; width: 100%; display: block; background: white;"></canvas>
-                <div id="result-correct" style="color: #000; margin-top: 10px; padding: 10px; background: #e6f2ff; border-radius: 5px;">
+                <div id="result-correct" style="color: var(--fg); margin-top: 10px; padding: 10px; background: color-mix(in srgb, #2196f3 14%, transparent); border-radius: 5px;">
                     <strong>Final Speed:</strong> <span id="vb-correct">--</span> m/s
                 </div>
             </div>
@@ -50,15 +50,15 @@
                     (Δv)² = (v_B - v_A)²
                 </p>
                 <canvas id="canvas-incorrect" width="350" height="250" style="border: 1px solid #ccc; width: 100%; display: block; background: white;"></canvas>
-                <div id="result-incorrect" style="color: #000; margin-top: 10px; padding: 10px; background: #ffe6e6; border-radius: 5px;">
+                <div id="result-incorrect" style="color: var(--fg); margin-top: 10px; padding: 10px; background: color-mix(in srgb, #d32f2f 14%, transparent); border-radius: 5px;">
                     <strong>Final Speed:</strong> <span id="vb-incorrect">--</span> m/s
                 </div>
             </div>
         </div>
         
-        <div id="comparison" style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 5px; border: 2px solid #ffc107; color: #000;">
-            <h4 style="margin-top: 0; color: #000;">Comparison</h4>
-            <div id="comparison-text" style="color: #000;">
+        <div id="comparison" style="margin-top: 20px; padding: 15px; background: color-mix(in srgb, #ffc107 16%, transparent); border-radius: 5px; border: 2px solid #ffc107; color: var(--fg);">
+            <h4 style="margin-top: 0; color: var(--fg);">Comparison</h4>
+            <div id="comparison-text" style="color: var(--fg);">
                 Click "Start Animation" to see the difference.
             </div>
         </div>

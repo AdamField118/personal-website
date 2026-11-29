@@ -357,11 +357,25 @@ def publish(release):
             shutil.rmtree(old)
 
 
+IMAGE_LIMIT = 400_000   # bytes; a photo on this site never needs to be bigger
+
+
+def warn_large_images():
+    """Point out images that will make pages slow. A 2048 px phone photo is a
+    few megabytes; the site never shows one wider than about 600 px."""
+    for p in sorted(SRC.rglob('*')):
+        if p.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp', '.gif'} and p.stat().st_size > IMAGE_LIMIT:
+            print(f'warning: {p.relative_to(ROOT)} is {p.stat().st_size / 1e6:.1f} MB; '
+                  f'resize it to about 640 px wide (for example: convert {p.name} -resize 640x640 {p.name})',
+                  file=sys.stderr)
+
+
 def build():
     RELEASES.mkdir(exist_ok=True)
     for stale in ROOT.glob('.public-*'):  # left by an interrupted publish
         stale.unlink()
     release = RELEASES / f'{time.strftime("%Y%m%d-%H%M%S")}-{os.getpid()}'
+    warn_large_images()
     shutil.copytree(SRC, release)
     try:
         pages = {p: p.read_text() for p in sorted(SRC.rglob('*.html'))}

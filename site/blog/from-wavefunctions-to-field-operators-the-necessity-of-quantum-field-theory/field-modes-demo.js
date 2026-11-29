@@ -17,7 +17,7 @@
                     <h4>Mode Occupation Numbers</h4>
                     <div id="mode-controls" style="display: flex; flex-direction: column; gap: 10px;">
                         <label style="display: flex; flex-direction: column;">
-                            Mode k1 (low momentum): <span id="n1-val" style="font-weight: bold; color: #00458b;">0</span>
+                            Mode k1 (low momentum): <span id="n1-val" style="font-weight: bold; color: var(--accent);">0</span>
                             <input type="range" id="n1-slider" min="0" max="5" step="1" value="0" style="width: 100%;" />
                         </label>
                         <label style="display: flex; flex-direction: column;">
@@ -33,7 +33,7 @@
                 
                 <div>
                     <h4>State Information</h4>
-                    <div style="background: #f0f0f0; padding: 15px; border-radius: 5px; color: #000;">
+                    <div style="background: var(--surface); padding: 15px; border-radius: 5px; color: var(--fg);">
                         <strong>Total particles:</strong> <span id="total-particles">0</span><br>
                         <strong>Total energy:</strong> <span id="total-energy">0.00</span> (in units of m)<br>
                         <strong>State representation:</strong><br>
@@ -57,7 +57,7 @@
             
             <canvas id="field-canvas" width="800" height="400" style="border: 1px solid #ddd; width: 100%; max-width: 800px; display: block; margin: 20px auto; background: white;"></canvas>
             
-            <div style="margin-top: 15px; padding: 10px; background: #f9f9f9; border-left: 4px solid #00458b; color: #000;">
+            <div style="margin-top: 15px; padding: 10px; background: var(--bg); border-left: 4px solid var(--accent); color: var(--fg);">
                 Each particle corresponds to one quantum of excitation in a specific momentum mode. 
                 The field φ(x,t) is a superposition of all occupied modes, each oscillating at its characteristic frequency ω_k = √(k² + m²).
             </div>

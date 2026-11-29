@@ -34,17 +34,17 @@
             </div>
             
             <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
-                <button id="play-btn" style="width: 120px;">Play</button>
-                <button id="pause-btn" style="width: 120px;">Pause</button>
-                <button id="reset-btn" style="width: 120px;">Reset</button>
+                <button id="play-btn" style="">Play</button>
+                <button id="pause-btn" style="">Pause</button>
+                <button id="reset-btn" style="">Reset</button>
             </div>
         </div>
         
         <canvas id="action-canvas" width="600" height="600" style="border: 1px solid #ddd; width: 100%; max-width: 600px; display: block; margin: 20px auto; background: white;"></canvas>
         
-        <div style="margin-top: 15px; padding: 10px; background: #f0f0f0; color: #000; border-radius: 5px;">
+        <div style="margin-top: 15px; padding: 10px; background: var(--surface); color: var(--fg); border-radius: 5px;">
             <strong>Legend:</strong><br>
-            <span style="color: #00458b;">---</span> Wavefronts of constant action S(r,t)<br>
+            <span style="color: var(--accent);">---</span> Wavefronts of constant action S(r,t)<br>
             <span style="display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#FFD700"></span> Particle position (follows ∇S)<br>
             <span style="display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#FF6B6B"></span> Start point A<br>
             <span style="display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#4CAF50"></span> End point B<br><br>
