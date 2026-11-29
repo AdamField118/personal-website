@@ -245,6 +245,93 @@ def add_demo_loader(pages):
             pages[path] = text.replace('</body>', DEMO_LOADER + '</body>', 1)
 
 
+# -- Header and search ---------------------------------------------------------
+
+NAV = [('/', 'About'), ('/research/', 'Research'), ('/publications/', 'Publications'),
+       ('/outreach/', 'Outreach'), ('/blog/', 'Blog'), ('/sims/', 'Simulations'), ('/cv.pdf', 'CV')]
+
+SEARCH_BUTTON = ('<button class="search-open" type="button" hidden aria-label="Search the site" '
+                 'aria-keyshortcuts="Control+K Meta+K">'
+                 '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" '
+                 'stroke="currentColor" stroke-width="2.2" stroke-linecap="round">'
+                 '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'
+                 '<kbd>Ctrl K</kbd></button>')
+
+# Links that are not pages but should still turn up in a search
+SEARCH_LINKS = [('CV (PDF)', '/cv.pdf'), ('Email: adfield@wpi.edu', 'mailto:adfield@wpi.edu'),
+                ('GitHub', 'https://github.com/AdamField118'),
+                ('ORCID', 'https://orcid.org/0009-0007-7393-2983'),
+                ('LinkedIn', 'https://www.linkedin.com/in/adfield/'),
+                ('Google Scholar', 'https://scholar.google.com/citations?user=ghcqp2AAAAAJ&hl=en'),
+                ('RSS feed', '/feed.xml')]
+SEARCH_TEXT_LIMIT = 12000  # characters of body text indexed per page
+
+
+def page_url(path):
+    rel = path.relative_to(SRC).as_posix()
+    return '/' + rel.removesuffix('index.html')
+
+
+def header_for(url):
+    """The one site header, with the current section marked."""
+    current = '/' if url == '/' else max((h for h, _ in NAV[1:] if url.startswith(h)), key=len, default=None)
+    links = '\n'.join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{name}</a>'
+                      for h, name in NAV)
+    return (f'<header>\n<a class="name" href="/">Adam Field</a>\n'
+            f'<nav aria-label="Site">\n{links}\n</nav>\n{SEARCH_BUTTON}\n</header>')
+
+
+def set_headers(pages):
+    """Every page with a <header> gets the canonical one and the search script,
+    so the navigation lives in one place."""
+    for path, text in pages.items():
+        if '<header>' not in text:
+            continue
+        text = re.sub(r'<header>.*?</header>', lambda m: header_for(page_url(path)), text, count=1, flags=re.S)
+        pages[path] = text.replace('</head>', '<script src="/search.js" defer></script>\n</head>', 1)
+
+
+def plain(fragment):
+    """Visible text of an HTML fragment, for the search index."""
+    fragment = re.sub(r'<(script|style|svg|header|footer|nav|button)\b.*?</\1\s*>', ' ', fragment, flags=re.S)
+    return ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', fragment)).split())
+
+
+def search_kind(url):
+    parts = url.strip('/').split('/')
+    if len(parts) == 2 and url.endswith('/'):
+        return {'research': 'Research', 'blog': 'Blog', 'sims': 'Simulation'}.get(parts[0], 'Page')
+    return 'Page'
+
+
+def write_search_index(pages, out):
+    """search.json: every page, plus each <li data-kind=".." id=".."> entry
+    (papers, talks, outreach) as its own result, plus a few outside links."""
+    items = []
+    for path, text in pages.items():
+        url = page_url(path)
+        if url == '/404.html':
+            continue
+        main = re.search(r'<main\b.*?</main>', text, re.S)
+        kind = search_kind(url)
+        if kind == 'Page' and url != '/':
+            main = None   # a listing: its entries are indexed on their own
+        items.append({'k': kind,
+                      't': 'About' if url == '/' else meta(text, r'<title>(.*?)</title>').rsplit(' | ', 1)[0],
+                      'u': url,
+                      'd': meta(text, r'<meta name="description" content="(.*?)">'),
+                      'x': plain(main.group(0))[:SEARCH_TEXT_LIMIT] if main else ''})
+        for m in re.finditer(r'<li data-kind="(\w+)" id="([\w-]+)">(.*?)</li>', text, re.S):
+            title = re.search(r'class="title"[^>]*>(.*?)</(?:a|span)>', m.group(3), re.S)
+            if not title:
+                raise BuildError(f'{path.relative_to(SRC)}: #{m.group(2)} has data-kind but no class="title"')
+            t = plain(title.group(1))
+            items.append({'k': m.group(1), 't': t, 'u': f'{url}#{m.group(2)}',
+                          'x': plain(m.group(3)).replace(t, '', 1).strip(' ,.')})
+    items += [{'k': 'Link', 't': t, 'u': u} for t, u in SEARCH_LINKS]
+    (out / 'search.json').write_text(json.dumps(items, ensure_ascii=False, separators=(',', ':')))
+
+
 def resolve(out, page, url):
     """The file a local URL on `page` points to inside the release `out`."""
     target = out / url.lstrip('/') if url.startswith('/') else out / page.parent.relative_to(SRC) / url
@@ -380,6 +467,7 @@ def build():
     try:
         pages = {p: p.read_text() for p in sorted(SRC.rglob('*.html'))}
         build_math(pages)
+        set_headers(pages)
         add_demo_loader(pages)
         fingerprint(pages, release)
         for path, text in pages.items():
@@ -387,6 +475,7 @@ def build():
         items = posts(pages)
         write_feed(items, release)
         write_sitemap(pages, release)
+        write_search_index(pages, release)
         check_links(pages, items, release)
     except BaseException:
         shutil.rmtree(release, ignore_errors=True)

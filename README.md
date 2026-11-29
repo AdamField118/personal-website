@@ -34,7 +34,7 @@ and leaves the live site untouched.
 easiest). The build reads the title, date, and description straight from it:
 
 ```html
-<title>Post title — Adam Field</title>
+<title>Post title | Adam Field</title>
 <meta name="description" content="One-sentence summary for search and RSS.">
 ...
 <h1>Post title</h1>
@@ -51,10 +51,30 @@ feed and sitemap update themselves.
 ```
 
 The script finds its container with `document.currentScript.previousElementSibling`.
-It is downloaded only when the reader scrolls near it.
+It is downloaded only when the reader scrolls near it. For dark mode, colour its
+HTML with the theme variables (`var(--fg)`, `var(--muted)`, `var(--bg)`,
+`var(--surface)`, `var(--rule)`, `var(--accent)`) rather than fixed colours.
+Canvases are drawn dark-on-white and inverted in dark mode; give a canvas that
+is already dark `class="keep"`.
 
 **A simulation.** Make `site/sims/<slug>/` with `index.html`, `sim.js`, and a
 thumbnail, and add a card to `site/sims/index.html`.
+
+**The header and tabs** are written by the build: `NAV` in `build.py` lists
+the tabs, and every page that has a `<header>` gets the same one, with the
+current tab marked. To add a tab, add a line to `NAV` and make the page.
+
+**Search** (Ctrl+K, or `/`) uses `search.json`, which the build writes from
+every page's title, description and text. A list entry gets its own search
+result when it has a kind, an id and a `class="title"` element:
+
+```html
+<li data-kind="Talk" id="aas-249"><span class="title">Talk title</span> ...</li>
+```
+
+The kinds are Research, Publication, Talk, Outreach and Writing; blog posts and
+simulations are found by their folder. Links that are not pages (GitHub,
+Scholar, ...) are in `SEARCH_LINKS` in `build.py`.
 
 ## Building
 

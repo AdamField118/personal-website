@@ -75,6 +75,21 @@ class CacheKey(unittest.TestCase):
         self.assertNotEqual(build.math_key('x', False, salt), build.math_key('x', True, salt))
 
 
+class Header(unittest.TestCase):
+    def current(self, url):
+        return re.findall(r'<a href="([^"]+)" aria-current="page">', build.header_for(url))
+
+    def test_marks_the_section_a_page_is_in(self):
+        self.assertEqual(self.current('/'), ['/'])
+        self.assertEqual(self.current('/blog/'), ['/blog/'])
+        self.assertEqual(self.current('/blog/some-post/'), ['/blog/'])
+        self.assertEqual(self.current('/research/shearnet/'), ['/research/'])
+
+    def test_pages_outside_the_tabs_mark_nothing(self):
+        self.assertEqual(self.current('/404.html'), [])
+        self.assertEqual(self.current('/papers/essay.pdf'), [])
+
+
 @unittest.skipUnless(HAS_TYPST, 'typst CLI not installed')
 class Site(unittest.TestCase):
     def setUp(self):
@@ -118,6 +133,27 @@ class Site(unittest.TestCase):
         self.assertEqual(self.live().count('role="img"'), 2)
         self.assertIn('/style.css?v=', self.live())
         self.assertIn('/blog/post/', self.live('feed.xml'))
+
+    def test_search_index(self):
+        self.write('blog/post/index.html', self.page(
+            '<main><h1>Post</h1><p>Gravitational lensing by clusters.</p></main>', title='Post',
+            extra='<time datetime="2026-01-01">x</time>'))
+        self.write('talks.html', self.page(
+            '<ul><li data-kind="Talk" id="aas"><span class="title">ShearNet</span> at AAS</li></ul>'))
+        self.assertEqual(self.run_build().returncode, 0)
+        import json
+        items = {i['u']: i for i in json.loads(self.live('search.json'))}
+        self.assertEqual(items['/blog/post/']['k'], 'Blog')
+        self.assertIn('lensing', items['/blog/post/']['x'])
+        self.assertEqual(items['/talks.html#aas']['k'], 'Talk')
+        self.assertEqual(items['/talks.html#aas']['t'], 'ShearNet')
+        self.assertEqual(items['/']['t'], 'About')
+
+    def test_entry_without_a_title_fails_the_build(self):
+        self.write('talks.html', self.page('<ul><li data-kind="Talk" id="aas">ShearNet</li></ul>'))
+        r = self.run_build()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('no class="title"', r.stderr)
 
     def test_replaced_image_gets_a_new_url(self):
         self.run_build()

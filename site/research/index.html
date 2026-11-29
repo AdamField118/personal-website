@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Adam Field</title>
+<meta name="description" content="Research projects of Adam Field: neural shape measurement for weak lensing (ShearNet), mass mapping with finite and boundary elements (FEMMI), and SuperBIT.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header>
+<a class="name" href="/">Adam Field</a>
+<nav aria-label="Site">
+<a href="/">About</a>
+<a href="/research/" aria-current="page">Research</a>
+<a href="/publications/">Publications</a>
+<a href="/outreach/">Outreach</a>
+<a href="/blog/">Blog</a>
+<a href="/sims/">Simulations</a>
+<a href="/cv.pdf">CV</a>
+</nav>
+<button class="search-open" type="button" hidden aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><kbd>Ctrl K</kbd></button>
+</header>
+<main class="prose">
+<h1>Research</h1>
+<p class="lede">ShearNet turns galaxy images into shear measurements; FEMMI turns shear into projected mass.</p>
+<ul class="entries">
+<li>
+<a class="title" href="/research/shearnet/">ShearNet: neural shape measurement for weak lensing</a>
+<span class="detail">Northeastern University, with Dr. Sayan Saha and Prof. Jacqueline McCleary, 2025-present. First author, paper in preparation.</span>
+On simulations with SuperBIT PSFs, ShearNet's PSF leakage without any PSF correction is 5-10 times smaller than ngmix's and comparable to ngmix after its metacalibration correction; its multiplicative bias is consistent with zero, and its size and flux errors are about half of ngmix's.
+<a href="/research/shearnet/">Results and method</a> | <a href="https://github.com/s-Sayan/ShearNet">Code</a>
+</li>
+<li>
+<a class="title" href="/research/femmi/">FEMMI: mass maps by finite and boundary elements</a>
+<span class="detail">Worcester Polytechnic Institute, with Prof. William Sanguinet, 2026-present</span>
+A catalogue-native mass-mapping code that models the region outside the survey field with boundary elements instead of the periodic boundary implicit in FFT methods. Against exact solutions, its quintic elements recover shear at fourth order. First comparisons with Kaiser-Squires are mixed: better at the field edge for an isolated halo, worse for low-noise fields with several halos.
+<a href="/research/femmi/">Method and verification</a> | <a href="https://github.com/AdamField118/FEMMI">Code</a> | <a href="/blog/femmi-mass-map-inversion-by-finite-elements-and-boundary-integrals/">Write-up (July 2026)</a>
+</li>
+<li data-kind="Research" id="superbit">
+<span class="title">SuperBIT Collaboration</span>
+<span class="detail">Northeastern University, with Prof. Jacqueline McCleary's group, 2026-present</span>
+Made Fig. 9 of <i>Lensing in the Blue III</i>, which tests SuperBIT's CMOS detectors for brighter-fatter and brighter-rounder effects using stars, and contributed to the PSF-leakage analysis for Papers III and IV.
+<a href="/publications/">Papers</a>
+</li>
+<li data-kind="Research" id="plck-g287">
+<span class="title">A weak-lensing analysis of PLCK G287.0+32.9 with SuperBIT</span>
+<span class="detail">Worcester Polytechnic Institute, independent study with Prof. Källan Berglund, 2024-2025</span>
+Took SuperBIT data on one galaxy cluster from calibration and coaddition through ngmix metacalibration shapes to a Kaiser-Squires mass map with an E/B-mode split.
+<a href="/blog/weak-lensing-investigating-dark-matter-in-galaxy-clusters/">Talk companion post</a>
+</li>
+<li data-kind="Research" id="strategy-evolution">
+<span class="title">Thermodynamic strategy evolution</span>
+<span class="detail">Worcester Polytechnic Institute, with Dr. Jackson Henry, 2025-present</span>
+Zero-sum extensions of wealth-mediated thermodynamic strategy evolution: new characterisations of the system's entropy, new network topologies, and GPU-accelerated simulation.
+<a href="https://github.com/jacksonhenry3/RPS_GPU_webui">Code</a> | <a href="/blog/quantum-games-research/">Notes</a>
+</li>
+<li data-kind="Research" id="black-hole-vision">
+<span class="title">Real-time black hole lensing</span>
+<span class="detail">Harvard Black Hole Initiative, with Dr. Dominic Chang, 2024-2025</span>
+GPU-shader gravitational lensing for a camera filter in the iOS app <i>Black Hole Vision</i>.
+</li>
+</ul>
+</main>
+<footer>
+<p><a href="/">Adam Field</a> | <a href="mailto:adfield@wpi.edu">adfield@wpi.edu</a> | <a href="/feed.xml">RSS</a></p>
+</footer>
+</body>
+</html>
