@@ -20,6 +20,10 @@ deploy/nginx.conf  nginx server blocks, including redirects from old URLs
 
 ## Writing
 
+Everything under `site/` is the source; `public/` is rebuilt from it on every
+deploy, so edit or replace files in `site/` (the photo is `site/img/adam.jpg`,
+the CV `site/cv.pdf`), commit, and run `./deploy.sh`. Never edit `public/`.
+
 **Math.** Inside any page, `$E = m c^2$` is inline math and `$ E = m c^2 $`
 (spaces just inside the dollars) is display math, exactly as in a `.typ` file.
 Put reusable definitions in `math.typ`. Write `\$` for a literal dollar sign.
@@ -92,9 +96,10 @@ Upgrading from the old site with its FastAPI backend: back up `server/data/`
   in `/etc/cloudflared/config.yml` send each adamfield.org hostname to
   `http://localhost:8080`, which is where nginx listens.
 - **Caching → Browser Cache TTL: Respect Existing Headers.** nginx already sets
-  the right lifetimes: HTML revalidates on every visit; CSS and JS are cached
-  for a year (the build adds `?v=<hash>` to their URLs, so changes still show
-  up immediately); images and PDFs are cached for a week.
+  the right lifetimes: HTML revalidates on every visit; CSS, JS, images and
+  PDFs are cached for a year, because the build adds `?v=<hash>` to their URLs
+  and a changed file gets a new URL. `/cv.pdf` opened from a link elsewhere
+  always revalidates.
 - Turn off features that inject requests into every page:
   **Scrape Shield → Email Address Obfuscation** (adds `email-decode.min.js` to
   any page with an email link), **Web Analytics** automatic setup (adds the

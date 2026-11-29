@@ -4,7 +4,7 @@ The Site tests copy build.py into a temporary directory with a small fixture
 site and run it as a subprocess, exactly as deploy.sh does. They need the
 typst CLI and are skipped without it.
 """
-import importlib.util, shutil, subprocess, sys, tempfile, unittest
+import importlib.util, re, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 try:
@@ -83,8 +83,9 @@ class Site(unittest.TestCase):
         shutil.copy(REPO / 'build.py', self.tmp)
         shutil.copy(REPO / 'math.typ', self.tmp)
         self.write('style.css', 'body {}')
+        self.write('img/me.jpg', 'photo one')
         self.write('index.html', self.page('<p>Energy $E = m c^2$ and $ integral_0^1 x dif x $.</p>'
-                                           '<a href="/blog/">blog</a>'))
+                                           '<a href="/blog/">blog</a><img src="/img/me.jpg" alt="">'))
         self.write('blog/index.html', self.page('<a href="/blog/post/">Post</a>'))
         self.write('blog/post/index.html', self.page('<h1>Post</h1>', title='Post',
                                                      extra='<time datetime="2026-01-01">x</time>'))
@@ -117,6 +118,14 @@ class Site(unittest.TestCase):
         self.assertEqual(self.live().count('role="img"'), 2)
         self.assertIn('/style.css?v=', self.live())
         self.assertIn('/blog/post/', self.live('feed.xml'))
+
+    def test_replaced_image_gets_a_new_url(self):
+        self.run_build()
+        before = re.search(r'/img/me\.jpg\?v=\w+', self.live()).group()
+        self.write('img/me.jpg', 'photo two')
+        self.assertEqual(self.run_build().returncode, 0)
+        after = re.search(r'/img/me\.jpg\?v=\w+', self.live()).group()
+        self.assertNotEqual(before, after)
 
     def test_bad_math_publishes_nothing(self):
         self.run_build()

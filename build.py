@@ -252,15 +252,16 @@ def resolve(out, page, url):
 
 
 def fingerprint(pages, out):
-    """Append ?v=<content hash> to local .css/.js references, so nginx can let
-    browsers cache them for a year and still pick up every change."""
+    """Append ?v=<content hash> to local stylesheets, scripts, images and PDFs,
+    so nginx can let browsers cache them for a year and still pick up every
+    change: replacing a file changes its URL."""
     def tag(path, m):
         target = resolve(out, path, m.group(2))
         if not target.is_file():
             return m.group(0)
         return f'{m.group(1)}="{m.group(2)}?v={hashlib.sha1(target.read_bytes()).hexdigest()[:10]}"'
     for path, text in pages.items():
-        pages[path] = re.sub(r'\b(href|src|data-src)="((?![a-z]+:)[^"?#]+\.(?:css|js))"',
+        pages[path] = re.sub(r'\b(href|src|data-src)="((?![a-z]+:)[^"?#]+\.(?:css|js|jpe?g|png|gif|webp|svg|ico|pdf))"',
                              lambda m: tag(path, m), text)
 
 
